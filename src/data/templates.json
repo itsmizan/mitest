@@ -1,0 +1,290 @@
+[
+  {
+    "slug": "whatsapp-auto-reply",
+    "name": "WhatsApp Auto-Reply",
+    "category": "Messaging",
+    "icon": "💬",
+    "tagline": "Instantly answer common customer questions on WhatsApp.",
+    "description": "Customers message at all hours and expect a quick answer. This automation listens for new WhatsApp messages, checks them against your FAQ list, and replies instantly with the right answer. Anything it cannot answer is passed to you with a friendly summary so nothing gets lost.",
+    "steps": [
+      "Watch your connected WhatsApp Business number for new messages",
+      "Match the message against your saved FAQ keywords",
+      "Send the best matching answer automatically",
+      "Forward unmatched conversations to your inbox with a summary",
+      "Log every conversation in your weekly report"
+    ],
+    "requirements": [
+      "A WhatsApp Business account",
+      "Your top 10 frequently asked questions and answers",
+      "About 15 minutes to review the welcome message"
+    ],
+    "price": 99,
+    "billing": "one-time",
+    "setupTime": "15 min",
+    "popularity": 98
+  },
+  {
+    "slug": "invoice-reminder-chaser",
+    "name": "Invoice Reminder Chaser",
+    "category": "Invoicing",
+    "icon": "🧾",
+    "tagline": "Politely chase unpaid invoices so you don't have to.",
+    "description": "Late payments hurt small businesses. This automation keeps an eye on your invoice list and sends friendly reminders before, on, and after the due date. You can pause reminders for any customer and get a weekly list of everything still outstanding.",
+    "steps": [
+      "Import your open invoices from a spreadsheet or your accounting tool",
+      "Send a friendly reminder 3 days before the due date",
+      "Send a follow-up on the due date if still unpaid",
+      "Send a firmer final notice 7 days after the due date",
+      "Email you a weekly outstanding payments summary"
+    ],
+    "requirements": [
+      "A list of invoices with customer emails and due dates",
+      "Your preferred reminder tone (friendly or formal)",
+      "A sender email address"
+    ],
+    "price": 149,
+    "billing": "one-time",
+    "setupTime": "20 min",
+    "popularity": 94
+  },
+  {
+    "slug": "order-tracking-updates",
+    "name": "Order Tracking Updates",
+    "category": "Orders",
+    "icon": "📦",
+    "tagline": "Keep customers posted from checkout to doorstep.",
+    "description": "Stop answering \"where is my order?\" all day. Connect your order sheet and this automation sends customers a heads-up when their order is packed, shipped, and delivered, with tracking details included automatically.",
+    "steps": [
+      "Read new orders from your order sheet or store export",
+      "Send a confirmation message when the order is packed",
+      "Send tracking details when the parcel is handed to the courier",
+      "Send a delivery confirmation and a thank-you note",
+      "Flag delayed parcels to you for a manual follow-up"
+    ],
+    "requirements": [
+      "An order list with customer phone numbers or emails",
+      "Courier tracking numbers for each parcel",
+      "Your shop name and support contact"
+    ],
+    "price": 129,
+    "billing": "one-time",
+    "setupTime": "25 min",
+    "popularity": 91
+  },
+  {
+    "slug": "daily-report-digest",
+    "name": "Daily Report Digest",
+    "category": "Reporting",
+    "icon": "📊",
+    "tagline": "A quick summary of the numbers that matter, every morning.",
+    "description": "You do not need another dashboard login. This automation pulls yesterday's sales, orders, and enquiries into one short digest and sends it to your inbox or WhatsApp at 8am, so you start the day knowing exactly where things stand.",
+    "steps": [
+      "Collect yesterday's sales and order numbers from your sheet",
+      "Count new enquiries and open requests",
+      "Highlight anything unusual compared with the last 30 days",
+      "Write a short plain-English summary",
+      "Send it to your email or WhatsApp every morning at 8am"
+    ],
+    "requirements": [
+      "Access to a sales, orders, or enquiries spreadsheet",
+      "A recipient email address or phone number",
+      "Your preferred send time"
+    ],
+    "price": 79,
+    "billing": "one-time",
+    "setupTime": "10 min",
+    "popularity": 89
+  },
+  {
+    "slug": "abandoned-cart-nudge",
+    "name": "Abandoned Cart Nudge",
+    "category": "Marketing",
+    "icon": "🛒",
+    "tagline": "Turn window shoppers into paying customers.",
+    "description": "When someone adds a product to their cart and leaves, this automation waits a little and sends a gentle reminder with a link back to their cart. If they still do not check out, a second nudge can offer a small discount code you control.",
+    "steps": [
+      "Detect a cart that has been idle for 60 minutes",
+      "Send a friendly reminder email with a checkout link",
+      "Wait 24 hours and send a second reminder if needed",
+      "Optionally include a one-time discount code",
+      "Report recovered carts in the weekly summary"
+    ],
+    "requirements": [
+      "A connected online store or cart export",
+      "An email sender verified for your domain",
+      "An optional discount code for the second nudge"
+    ],
+    "price": 119,
+    "billing": "one-time",
+    "setupTime": "20 min",
+    "popularity": 86
+  },
+  {
+    "slug": "appointment-confirmation",
+    "name": "Appointment Confirmation",
+    "category": "Messaging",
+    "icon": "📅",
+    "tagline": "Cut no-shows with automatic reminders and confirmations.",
+    "description": "Salons, clinics, and tutors lose time to no-shows. This automation confirms every booking instantly, reminds customers the day before, and lets you know straight away when someone needs to reschedule.",
+    "steps": [
+      "Send a confirmation message as soon as a booking is made",
+      "Remind the customer 24 hours before the appointment",
+      "Ask them to reply YES to confirm or RESCHEDULE to change",
+      "Update your booking sheet with the reply",
+      "Alert you when a slot opens up"
+    ],
+    "requirements": [
+      "A booking sheet or calendar export",
+      "Your opening hours and cancellation policy",
+      "Customer phone numbers or emails"
+    ],
+    "price": 89,
+    "billing": "one-time",
+    "setupTime": "15 min",
+    "popularity": 84
+  },
+  {
+    "slug": "low-stock-alert",
+    "name": "Low Stock Alert",
+    "category": "Operations",
+    "icon": "⚠️",
+    "tagline": "Know what is running out before you sell out.",
+    "description": "Keep your best sellers on the shelf. This automation checks your inventory sheet every evening and messages you when any item drops below its reorder point, with a ready-to-send restock request for your supplier.",
+    "steps": [
+      "Check inventory levels every evening",
+      "Compare each item against its reorder point",
+      "Group low items by supplier",
+      "Send you a restock list on WhatsApp",
+      "Optionally draft a purchase order email to the supplier"
+    ],
+    "requirements": [
+      "An inventory sheet with item names and stock counts",
+      "A reorder point for each product",
+      "Supplier contact details for restock drafts"
+    ],
+    "price": 69,
+    "billing": "one-time",
+    "setupTime": "10 min",
+    "popularity": 82
+  },
+  {
+    "slug": "payment-receipt-sender",
+    "name": "Payment Receipt Sender",
+    "category": "Invoicing",
+    "icon": "💳",
+    "tagline": "Send receipts automatically the moment a payment lands.",
+    "description": "As soon as a payment is marked as received, this automation sends the customer a clean receipt with your business details and a thank-you note. No more copying and pasting receipt numbers by hand.",
+    "steps": [
+      "Watch for new paid entries in your payment sheet",
+      "Generate a numbered receipt for each payment",
+      "Email the receipt to the customer",
+      "Save a copy of the receipt to your records folder",
+      "Send you a daily total of payments received"
+    ],
+    "requirements": [
+      "A payment log or bank notification export",
+      "Your business registration details",
+      "A receipt email template"
+    ],
+    "price": 59,
+    "billing": "one-time",
+    "setupTime": "10 min",
+    "popularity": 80
+  },
+  {
+    "slug": "review-request-follow-up",
+    "name": "Review Request Follow-Up",
+    "category": "Marketing",
+    "icon": "⭐",
+    "tagline": "Collect more Google reviews from happy customers.",
+    "description": "Ask for reviews at the right moment. Two days after an order is marked delivered, this automation sends a friendly request linking straight to your review page. Customers who leave 4 or 5 stars get a small thank-you message.",
+    "steps": [
+      "Wait 2 days after an order is marked delivered",
+      "Send a short review request with your review link",
+      "Thank customers who leave a positive review",
+      "Route unhappy replies to you for a personal response",
+      "Send you a monthly review summary"
+    ],
+    "requirements": [
+      "Your Google or Facebook review link",
+      "A delivered orders list",
+      "Customer email addresses or phone numbers"
+    ],
+    "price": 69,
+    "billing": "one-time",
+    "setupTime": "10 min",
+    "popularity": 78
+  },
+  {
+    "slug": "weekly-sales-summary",
+    "name": "Weekly Sales Summary",
+    "category": "Reporting",
+    "icon": "📈",
+    "tagline": "A clear weekly overview for you and your team.",
+    "description": "Every Monday morning this automation compiles last week's sales, top products, and busiest days into a one-page summary, then sends it to you and up to five team members. Perfect for a quick weekly huddle.",
+    "steps": [
+      "Gather last week's orders and revenue",
+      "Rank your top 5 products and slowest movers",
+      "Compare the week against the one before",
+      "Format a one-page summary",
+      "Send it to your team every Monday at 9am"
+    ],
+    "requirements": [
+      "A sales sheet with dates and amounts",
+      "A list of team email addresses",
+      "Your preferred weekday for the summary"
+    ],
+    "price": 79,
+    "billing": "one-time",
+    "setupTime": "15 min",
+    "popularity": 76
+  },
+  {
+    "slug": "supplier-po-follow-up",
+    "name": "Supplier PO Follow-Up",
+    "category": "Operations",
+    "icon": "🚚",
+    "tagline": "Make sure supplier orders arrive on time.",
+    "description": "Chasing suppliers eats up afternoons. This automation tracks open purchase orders, sends suppliers a polite reminder when an order is close to or past its promised date, and keeps you posted on every reply.",
+    "steps": [
+      "Read open purchase orders and promised delivery dates",
+      "Send a reminder 2 days before the promised date",
+      "Send a follow-up the day after a missed date",
+      "Record supplier replies on your purchase order sheet",
+      "Alert you to any order more than 5 days late"
+    ],
+    "requirements": [
+      "A purchase order sheet with order and delivery dates",
+      "Supplier email addresses",
+      "Your standard reminder wording"
+    ],
+    "price": 129,
+    "billing": "one-time",
+    "setupTime": "20 min",
+    "popularity": 72
+  },
+  {
+    "slug": "new-lead-router",
+    "name": "New Lead Router",
+    "category": "Operations",
+    "icon": "📥",
+    "tagline": "Make sure every new enquiry reaches the right person.",
+    "description": "New enquiries should never sit in a shared inbox. This automation picks up new leads from your form or WhatsApp, tags them by service and location, and sends each one to the right team member with a short summary.",
+    "steps": [
+      "Collect new leads from your website form and WhatsApp",
+      "Tag each lead by service type and location",
+      "Assign the lead to the right team member",
+      "Send them a message with the lead summary",
+      "Remind the owner if a lead has no reply in 24 hours"
+    ],
+    "requirements": [
+      "A website form or WhatsApp Business number",
+      "A list of team members and their specialities",
+      "Your lead routing rules"
+    ],
+    "price": 109,
+    "billing": "one-time",
+    "setupTime": "20 min",
+    "popularity": 70
+  }
+]

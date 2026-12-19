@@ -1,0 +1,14 @@
+[
+  { "id": "run_9101", "template": "WhatsApp Auto-Reply", "templateSlug": "whatsapp-auto-reply", "trigger": "WhatsApp message", "status": "success", "duration": "2.4s", "startedAt": "2026-12-18T08:12:00.000Z" },
+  { "id": "run_9100", "template": "Invoice Reminder Chaser", "templateSlug": "invoice-reminder-chaser", "trigger": "Schedule", "status": "success", "duration": "4.1s", "startedAt": "2026-12-18T07:30:00.000Z" },
+  { "id": "run_9099", "template": "Order Tracking Updates", "templateSlug": "order-tracking-updates", "trigger": "New order", "status": "success", "duration": "1.9s", "startedAt": "2026-12-18T06:48:00.000Z" },
+  { "id": "run_9098", "template": "Daily Report Digest", "templateSlug": "daily-report-digest", "trigger": "Schedule", "status": "success", "duration": "6.3s", "startedAt": "2026-12-18T00:00:00.000Z" },
+  { "id": "run_9097", "template": "Appointment Confirmation", "templateSlug": "appointment-confirmation", "trigger": "Form submission", "status": "failed", "duration": "0.8s", "startedAt": "2026-12-17T15:22:00.000Z" },
+  { "id": "run_9096", "template": "WhatsApp Auto-Reply", "templateSlug": "whatsapp-auto-reply", "trigger": "WhatsApp message", "status": "success", "duration": "2.1s", "startedAt": "2026-12-17T13:05:00.000Z" },
+  { "id": "run_9095", "template": "Review Request Follow-Up", "templateSlug": "review-request-follow-up", "trigger": "New order", "status": "success", "duration": "3.4s", "startedAt": "2026-12-17T10:40:00.000Z" },
+  { "id": "run_9094", "template": "Low Stock Alert", "templateSlug": "low-stock-alert", "trigger": "Schedule", "status": "success", "duration": "5.0s", "startedAt": "2026-12-16T22:00:00.000Z" },
+  { "id": "run_9093", "template": "WhatsApp Auto-Reply", "templateSlug": "whatsapp-auto-reply", "trigger": "Webhook", "status": "success", "duration": "1.7s", "startedAt": "2026-12-16T16:30:00.000Z" },
+  { "id": "run_9092", "template": "Payment Receipt Sender", "templateSlug": "payment-receipt-sender", "trigger": "New invoice", "status": "success", "duration": "2.8s", "startedAt": "2026-12-16T11:10:00.000Z" },
+  { "id": "run_9091", "template": "New Lead Router", "templateSlug": "new-lead-router", "trigger": "Form submission", "status": "running", "duration": "—", "startedAt": "2026-12-16T09:02:00.000Z" },
+  { "id": "run_9090", "template": "Weekly Sales Summary", "templateSlug": "weekly-sales-summary", "trigger": "Schedule", "status": "success", "duration": "7.6s", "startedAt": "2026-12-15T01:00:00.000Z" }
+]

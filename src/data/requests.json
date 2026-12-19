@@ -1,0 +1,50 @@
+[
+  {
+    "id": "req_1001",
+    "name": "Farah Ismail",
+    "business": "Bloom Florist Studio",
+    "email": "farah@example.com",
+    "phone": "012-555 0101",
+    "template": "whatsapp-auto-reply",
+    "details": "We get the same 20 questions about delivery areas and opening hours. Would love to auto-reply to those.",
+    "startDate": "2026-12-22",
+    "status": "active",
+    "createdAt": "2026-12-10T09:14:00.000Z"
+  },
+  {
+    "id": "req_1002",
+    "name": "Daniel Tan",
+    "business": "Tan & Sons Hardware",
+    "email": "daniel@example.com",
+    "phone": "016-555 0148",
+    "template": "invoice-reminder-chaser",
+    "details": "We send invoices to contractors and often forget to follow up. Please chase anything over 14 days.",
+    "startDate": "2026-12-28",
+    "status": "pending",
+    "createdAt": "2026-12-11T14:42:00.000Z"
+  },
+  {
+    "id": "req_1003",
+    "name": "Priya Nair",
+    "business": "Nair Tutoring Centre",
+    "email": "priya@example.com",
+    "phone": "019-555 0177",
+    "template": "appointment-confirmation",
+    "details": "Parents forget lesson times. We want a reminder the day before every class.",
+    "startDate": "2027-01-05",
+    "status": "active",
+    "createdAt": "2026-12-12T11:05:00.000Z"
+  },
+  {
+    "id": "req_1004",
+    "name": "Hafiz Rahman",
+    "business": "Rahman Auto Parts",
+    "email": "hafiz@example.com",
+    "phone": "013-555 0112",
+    "template": "daily-report-digest",
+    "details": "Just want a simple 8am WhatsApp with yesterday's sales and orders.",
+    "startDate": "2027-01-03",
+    "status": "pending",
+    "createdAt": "2026-12-14T08:20:00.000Z"
+  }
+]
