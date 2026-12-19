@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Agent Loop (coming soon) — miAuto"
+  description="The Agent Loop page is a placeholder for the finale trial of the miTest project."
+  page="agent-loop"
+>
+  <section class="agent-loop">
+    <span class="eyebrow">Finale trial · placeholder</span>
+    <h1>Agent Loop</h1>
+    <p style="color: var(--muted); font-size: 17px;">
+      This page is a placeholder for the last trial in the miTest roadmap. It is not built yet, on purpose.
+      The finale will run specialist agents in a loop, with a hard cap of three rounds.
+    </p>
+
+    <div class="loop-diagram" aria-label="Planned agent loop">
+      <div class="loop-step">
+        <div style="font-size: 24px;" aria-hidden="true">🛠️</div>
+        <strong>Builder</strong>
+        <span>Implements the requested change from the brief</span>
+      </div>
+      <div class="loop-step">
+        <div style="font-size: 24px;" aria-hidden="true">🔍</div>
+        <strong>Reviewer</strong>
+        <span>Checks design quality, copy and accessibility</span>
+      </div>
+      <div class="loop-step">
+        <div style="font-size: 24px;" aria-hidden="true">🔐</div>
+        <strong>Security checker</strong>
+        <span>Looks for the planted weaknesses and new ones</span>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 22px;">
+      <h2 style="font-size: 20px;">Planned loop rules</h2>
+      <ul class="check-list">
+        <li>Each round: builder makes a change, reviewer and security checker leave findings.</li>
+        <li>The loop stops after at most three rounds, even if findings remain.</li>
+        <li>Every round is recorded with what was fixed and what was left.</li>
+        <li>The result is compared against the <code>baseline</code> tag and documented in <code>PROOF.md</code>.</li>
+      </ul>
+    </div>
+
+    <div class="card" style="margin-top: 18px;">
+      <h2 style="font-size: 20px;">Scaffolding in this repo</h2>
+      <p style="color: var(--muted); margin-bottom: 8px;">
+        The agent instructions and roles live in the <code>agents/</code> folder. See
+        <code>agents/README.md</code> for the current outline. Nothing in the folder runs automatically yet.
+      </p>
+      <a class="btn btn-secondary btn-sm" href="/">← Back to home</a>
+      <a class="btn btn-ghost btn-sm" href="/templates">Browse templates</a>
+    </div>
+  </section>
+</Base>
