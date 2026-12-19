@@ -1,80 +1,67 @@
 # miAuto on Cloudflare Pages — deployment notes
 
-> These steps are for the **site owner** to run in the Cloudflare dashboard. The repo does not (and should not) contain Cloudflare credentials. DNS and hosting settings are intentionally left untouched by the agent.
+Cloudflare Pages projects were created through the Cloudflare MCP on 2026-12-19 (account `46210349a21f4d0e9026281b34e21a91`, GitHub repo `itsmizan/mitest`).
 
-## What is already ready
+## Live URLs
 
-- Static Astro build: `npm run build` outputs to `dist/`.
-- Static JSON endpoints: `/api/templates.json`, `/api/runs.json`, `/api/requests.json`.
-- Cloudflare Pages Functions in `functions/`:
-  - `POST /api/webhook` — triggers a fake run (GET returns recent runs)
-  - `POST /api/contact` — stores a contact message in isolate memory (GET lists messages)
-- No environment variables or secrets are needed.
-- Auth, requests, runs, uploads and API keys are all mocked in the browser with `localStorage`, so no Node server is required.
+| What | Pages project | Production branch | pages.dev URL | Custom domain | Custom domain status |
+| --- | --- | --- | --- | --- | --- |
+| Latest trial | `mitest` | `main` | https://mitest-5yj.pages.dev | https://mitest.hamizan.my.id | **pending DNS** — CNAME record not set |
+| Baseline | `mitest-baseline` | `baseline` | https://mitest-baseline.pages.dev | https://baseline.mitest.hamizan.my.id | **pending DNS** — CNAME record not set |
 
-## 1. Create the production project (`mitest`)
+> The project is named `mitest`, but its `pages.dev` subdomain is `mitest-5yj.pages.dev` because plain `mitest.pages.dev` was already taken globally. Use `mitest-5yj.pages.dev` as the CNAME target.
 
-1. Cloudflare dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-2. Authorise GitHub and pick **itsmizan/mitest**.
-3. Project name: `mitest` → production URL `https://mitest.pages.dev`.
-4. Build settings:
-   - Framework preset: **Astro**
-   - Build command: `npm run build`
-   - Build output directory: `dist`
-   - Root directory: `/`
-   - Leave Functions directory at the default (Cloudflare detects `functions/` at the repo root).
-5. Environment variables: none required. The repo has `.nvmrc` (`24`) and `package.json` `engines.node` (`>=22.23.4`). If the build logs show an unsupported Node version, add an environment variable `NODE_VERSION=24`.
-6. **Save and Deploy**.
-7. Settings → **Builds & deployments**: confirm **Preview deployments** (branch builds) are enabled for all non-production branches.
+## Build settings (both projects)
 
-Branch preview URLs follow this pattern:
+- Git repository: `itsmizan/mitest` (GitHub, via the **Cloudflare Workers and Pages** GitHub App)
+- Build command: `npm run build`
+- Build output directory: `dist`
+- Root directory: `/`
+- Environment variable: `NODE_VERSION=24` (the repo also has `.nvmrc` = 24 and `engines.node` >= 22.23.4)
+- Functions directory: `functions/` at repo root is detected automatically
+- No secrets or other environment variables are needed
 
-```
-https://<branch-name>.mitest.pages.dev
-```
+Per-project Git settings:
 
-For example, a trial branch `trial-01-hallmark` gets `https://trial-01-hallmark.mitest.pages.dev`.
+| Project | Production branch | Preview deployments |
+| --- | --- | --- |
+| `mitest` | `main` | all non-production branches (trial branches get preview URLs) |
+| `mitest-baseline` | `baseline` | none (only the `baseline` branch is built) |
 
-## 2. Create the baseline project (`mitest-baseline`)
+## Remaining step — add these DNS records at ArenHost
 
-The `baseline` tag is kept live on its own address so before/after can be opened side by side. Cloudflare Pages builds branches, so the repo also carries a branch named `baseline` pointing at the same commit as the `baseline` tag.
+`hamizan.my.id` is delegated to ArenHost nameservers (`srv1.arenhost.com`, `srv2.arenhost.com`), so it is **not** a zone in the Cloudflare account and Cloudflare cannot add these records automatically. Add them in ArenHost's DNS panel:
 
-1. Workers & Pages → Create → Pages → Connect to Git → same repo `itsmizan/mitest`.
-2. Project name: `mitest-baseline` → production URL `https://mitest-baseline.pages.dev`.
-3. Same build settings as above (Astro, `npm run build`, `dist`).
-4. Under **Settings → Builds & deployments → Production branch**, set it to **`baseline`**.
-5. Deploy. Add the custom domain `baseline.mitest.hamizan.my.id` (see DNS below).
-
-## 3. Custom domains and DNS records
-
-Add `mitest.hamizan.my.id` as a custom domain on the `mitest` project, and `baseline.mitest.hamizan.my.id` as a custom domain on the `mitest-baseline` project. If `hamizan.my.id` is already on Cloudflare, Cloudflare creates the CNAME records automatically. Otherwise add these records at your DNS provider:
-
-| Type | Name | Target / Value | Proxy |
-| --- | --- | --- | --- |
-| CNAME | `mitest` (i.e. `mitest.hamizan.my.id`) | `mitest.pages.dev` | Proxied (orange cloud) on Cloudflare |
-| CNAME | `baseline.mitest` (i.e. `baseline.mitest.hamizan.my.id`) | `mitest-baseline.pages.dev` | Proxied (orange cloud) on Cloudflare |
+| Type | Name | Target / Value |
+| --- | --- | --- |
+| CNAME | `mitest` (i.e. `mitest.hamizan.my.id`) | `mitest-5yj.pages.dev` |
+| CNAME | `baseline.mitest` (i.e. `baseline.mitest.hamizan.my.id`) | `mitest-baseline.pages.dev` |
 
 Notes:
 
-- If your DNS provider does not support CNAME on subdomains, use the records Cloudflare gives you after adding the custom domain in the Pages project.
-- Do **not** add a wildcard record. Each trial branch is shared via its `*.mitest.pages.dev` preview URL and recorded in `PROOF.md`.
-- The domain `hamizan.my.id` and `mitest.hamizan.my.id` must be in the Cloudflare account that owns the Pages projects for the automatic setup to work.
+- Both custom domains are already attached to the Pages projects and currently report `pending` / `CNAME record not set`. Once the CNAMEs resolve, Cloudflare validates the domains and issues certificates automatically (Google CA, HTTP validation). If validation does not clear within a few minutes, retry it from the Cloudflare dashboard or the API.
+- Do **not** add a wildcard record. Each trial branch is shared via its `*.mitest-5yj.pages.dev` preview URL and recorded in `PROOF.md`.
+- Some DNS providers disallow a record for `baseline.mitest` when `mitest` is a CNAME. If ArenHost rejects it, tell me and we can move the baseline site to another hostname.
 
-## 4. How "latest trial" and "baseline" stay live
+## How "latest trial" and "baseline" stay live
 
-- `baseline.mitest.hamizan.my.id` → `mitest-baseline` project tracks the `baseline` branch, which never changes.
-- `mitest.hamizan.my.id` → `mitest` project tracks `main`. After each trial, the winning trial branch is merged into `main` (or main is fast-forwarded to it) and pushed, so the root domain always serves the latest accepted trial.
-- Each trial branch is pushed and left in place, so its preview URL (`trial-NN-name.mitest.pages.dev`) stays available alongside the root domain.
+- `baseline.mitest.hamizan.my.id` → project `mitest-baseline`, production branch `baseline` (matches tag `baseline`; the branch does not change).
+- `mitest.hamizan.my.id` → project `mitest`, production branch `main`. After each trial, merge or fast-forward the winning trial into `main` and push; Cloudflare rebuilds automatically and the root domain serves the latest accepted trial.
+- Each trial branch is pushed and left in place, so its preview URL (`https://<trial-branch>.mitest-5yj.pages.dev`) stays available alongside the root domain.
 
-## 5. After each trial
+## After each trial
 
 1. Push the trial branch and its tag.
-2. Wait for the branch preview build, then copy `https://trial-NN-name.mitest.pages.dev` into `PROOF.md` next to the trial name, date, and before/after screenshots.
+2. Wait for the branch preview build, then copy its preview URL into `PROOF.md` next to the trial name, date, and before/after screenshots.
 3. Merge/ff the winning branch into `main` to publish it at `https://mitest.hamizan.my.id`.
 
 ## Status
 
-- [ ] Cloudflare Pages project `mitest` created and connected
-- [ ] Cloudflare Pages project `mitest-baseline` created and connected
-- [ ] DNS records for `mitest.hamizan.my.id` and `baseline.mitest.hamizan.my.id` confirmed
-- [ ] Baseline live at both addresses
+- [x] GitHub App **Cloudflare Workers and Pages** linked to the Cloudflare account with access to `itsmizan/mitest`
+- [x] Cloudflare Pages project `mitest` created (production branch `main`, previews on)
+- [x] Cloudflare Pages project `mitest-baseline` created (production branch `baseline`, previews off)
+- [x] First production deployments succeeded for both projects (`mitest-5yj.pages.dev`, `mitest-baseline.pages.dev`)
+- [x] Functions live on both (`POST /api/webhook`, `POST /api/contact`) and static JSON endpoints return 200
+- [x] Custom domains attached: `mitest.hamizan.my.id` → `mitest`, `baseline.mitest.hamizan.my.id` → `mitest-baseline`
+- [ ] CNAME records added at ArenHost (owner action — see table above)
+- [ ] Custom domains validated and certificates issued

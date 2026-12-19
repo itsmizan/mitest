@@ -5,9 +5,10 @@ miTest is a small, deliberately average web app built as a **baseline** for AI d
 > **Everything is fictional.** Every name, business, testimonial, price, API key and account is made up. No real secrets are stored in this repo or on the live site. Data entered in the browser stays in that browser's `localStorage`.
 
 - Baseline tag: `baseline` (on `main`)
-- Live URLs (once the owner connects Cloudflare Pages — see `DEPLOY.md`):
-  - Latest trial: `https://mitest.hamizan.my.id`
-  - Baseline: `https://baseline.mitest.hamizan.my.id`
+- Live URLs:
+  - Latest trial: `https://mitest.hamizan.my.id` (custom domain pending CNAME) · currently live at `https://mitest-5yj.pages.dev`
+  - Baseline: `https://baseline.mitest.hamizan.my.id` (custom domain pending CNAME) · currently live at `https://mitest-baseline.pages.dev`
+- Cloudflare Pages setup details and the remaining DNS records are in `DEPLOY.md`.
 
 ## Stack
 
