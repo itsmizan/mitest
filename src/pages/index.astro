@@ -1,0 +1,356 @@
+---
+import Base from '../layouts/Base.astro';
+import templates from '../data/templates.json';
+
+const popular = [...templates].sort((a, b) => b.popularity - a.popularity).slice(0, 3);
+
+const steps = [
+  {
+    title: 'Pick a template',
+    text: 'Browse our library of ready-made automations and choose the one that fits your business.',
+  },
+  {
+    title: 'Send a request',
+    text: 'Tell us a little about your business and what you want to automate. It takes about two minutes.',
+  },
+  {
+    title: 'Watch it run',
+    text: 'Once it is set up you can follow every run, check results, and download reports from your dashboard.',
+  },
+];
+
+const features = [
+  {
+    icon: '⚡',
+    title: 'Set up in minutes',
+    text: 'No code, no complicated setup. Most automations are live within one working day of your request.',
+  },
+  {
+    icon: '🧩',
+    title: 'Works with your tools',
+    text: 'Connect the sheets, inbox and messaging apps you already use. No new software for your team to learn.',
+  },
+  {
+    icon: '🛡️',
+    title: 'Always on, 24/7',
+    text: 'Your automations keep running in the background while you focus on customers, not copy-paste.',
+  },
+];
+
+const testimonials = [
+  {
+    quote: 'We used to answer the same WhatsApp questions every day. Now the auto-reply handles most of them and we only step in for the tricky ones.',
+    name: 'Aina Rahman',
+    role: 'Kopi Setia Cafe',
+    initials: 'AR',
+    avatarClass: '',
+  },
+  {
+    quote: 'The invoice reminders alone paid for themselves in the first month. I no longer spend Friday afternoons chasing payments.',
+    name: 'Daniel Tan',
+    role: 'Tan & Sons Hardware',
+    initials: 'DT',
+    avatarClass: 'alt',
+  },
+  {
+    quote: 'I get yesterday\'s sales summary on my phone before I open the shop. It is a small thing but it changed my mornings.',
+    name: 'Priya Nair',
+    role: 'Nair Tutoring Centre',
+    initials: 'PN',
+    avatarClass: 'alt2',
+  },
+];
+
+const pricing = [
+  {
+    name: 'Starter',
+    price: '$0',
+    period: '/month',
+    note: 'For trying things out',
+    featured: false,
+    features: ['1 active automation', '100 runs per month', 'Email support', 'Basic run history'],
+    cta: 'Start free',
+    href: '/signup',
+  },
+  {
+    name: 'Growth',
+    price: '$29',
+    period: '/month',
+    note: 'For growing businesses',
+    featured: true,
+    features: ['5 active automations', '5,000 runs per month', 'Priority email support', 'Usage dashboard and reports'],
+    cta: 'Get Growth',
+    href: '/signup',
+  },
+  {
+    name: 'Scale',
+    price: '$79',
+    period: '/month',
+    note: 'For busy teams',
+    featured: false,
+    features: ['Unlimited automations', '50,000 runs per month', 'Dedicated onboarding call', 'API access and webhooks'],
+    cta: 'Talk to us',
+    href: '/contact',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Do I need any technical skills to use miAuto?',
+    a: 'No. You pick a template from the library, fill in a short request form, and we set everything up for you. If you can use a spreadsheet, you can use miAuto.',
+  },
+  {
+    q: 'How long does it take to get an automation running?',
+    a: 'Most requests are reviewed within one working day. Simple automations like auto-replies and report digests are usually live on the same day they are approved.',
+  },
+  {
+    q: 'Can I change or cancel an automation later?',
+    a: 'Yes. You can pause or change any automation from your dashboard, or send us a message and we will adjust it for you. There is no long-term contract.',
+  },
+  {
+    q: 'What happens if something goes wrong?',
+    a: 'Every run is logged with its status. If a run fails, it is flagged on your dashboard so you can see what happened. Our support team is happy to help you sort it out.',
+  },
+  {
+    q: 'Is my business data safe?',
+    a: 'We only access the information an automation needs to do its job. You can ask us to delete your data at any time. This demo site stores sample data in your browser only.',
+  },
+];
+---
+
+<Base
+  title="miAuto — Automate the busywork. Grow your business on autopilot."
+  description="miAuto offers ready-made automations for small businesses: WhatsApp auto-replies, invoice reminders, order tracking updates and report digests. Pick a template and watch it run."
+  page="landing"
+>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-badge">✨ AI-powered automation for small businesses</span>
+        <h1>Automate the busywork. <span class="gradient-text">Grow your business on autopilot.</span></h1>
+        <p class="hero-sub">
+          miAuto gives small businesses ready-made automations for WhatsApp replies, invoices, order updates
+          and reports. Pick a template, send a request, and watch it run.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="/templates">Browse templates</a>
+          <a class="btn btn-secondary" href="#how-it-works">See how it works</a>
+        </div>
+        <div class="hero-meta">
+          <span>✓ No code required</span>
+          <span>✓ Live in a day</span>
+          <span>✓ Cancel anytime</span>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <!-- Deliberate weakness: large remote image, empty alt, no width/height, eager loading. -->
+        <img
+          src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=2400&q=90"
+          alt=""
+          loading="eager"
+        />
+        <div class="hero-float">
+          128 runs today
+          <span>All systems operational</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular templates preview -->
+  <section class="section-tight">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Popular right now</span>
+        <h2>Start with a proven automation</h2>
+        <p>These are the templates small businesses request most often.</p>
+      </div>
+      <div class="grid-3">
+        {
+          popular.map((t) => (
+            <a
+              href={`/templates/${t.slug}`}
+              class="card feature-card reveal"
+              style="text-decoration: none; color: inherit; display: block;"
+            >
+              <span class="feature-icon" aria-hidden="true">{t.icon}</span>
+              <h3>{t.name}</h3>
+              <p>{t.tagline}</p>
+              <p style="margin-top: 12px; font-weight: 700; color: var(--purple);">
+                ${t.price} {t.billing} →
+              </p>
+            </a>
+          ))
+        }
+      </div>
+      <p style="text-align: center; margin-top: 22px;">
+        <a class="btn btn-secondary" href="/templates">View all 12 automations</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section section-soft" id="how-it-works">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>Three simple steps to automation</h2>
+        <p>From browsing to running in less time than it takes to drink your coffee.</p>
+      </div>
+      <div class="steps">
+        {
+          steps.map((step, i) => (
+            <div class="card step reveal">
+              <div class="step-num">{i + 1}</div>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section section-loose" id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Why miAuto</span>
+        <h2>Everything you need to automate with confidence</h2>
+        <p>Built for busy owners who want results without a technical team.</p>
+      </div>
+      <div class="grid-3">
+        {
+          features.map((f) => (
+            <div class="card feature-card reveal">
+              <span class="feature-icon" aria-hidden="true">{f.icon}</span>
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Testimonials</span>
+        <h2>Loved by small businesses everywhere</h2>
+        <p>Trusted by 2,000+ business owners (in this fictional universe).</p>
+      </div>
+      <div class="grid-3">
+        {
+          testimonials.map((t) => (
+            <div class="card testimonial reveal">
+              <div class="stars" aria-hidden="true">★★★★★</div>
+              <blockquote>“{t.quote}”</blockquote>
+              <div class="testimonial-person">
+                <span class={`avatar ${t.avatarClass}`} aria-hidden="true">{t.initials}</span>
+                <div>
+                  <strong>{t.name}</strong>
+                  <span>{t.role}</span>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Pricing</span>
+        <h2>Simple, transparent pricing</h2>
+        <p>Start free, upgrade when your automations start paying for themselves.</p>
+      </div>
+
+      <div class="pricing-grid">
+        {
+          pricing.map((plan) => (
+            <div class={`card price-card reveal ${plan.featured ? 'featured' : ''}`}>
+              {plan.featured && <span class="price-badge">Most popular</span>}
+              <h3>{plan.name}</h3>
+              <p class="plan-note">{plan.note}</p>
+              <div class="price">{plan.price} <small>{plan.period}</small></div>
+              <ul>
+                {plan.features.map((feat) => (
+                  <li><span class="tick" aria-hidden="true">✓</span> {feat}</li>
+                ))}
+              </ul>
+              <a class={`btn ${plan.featured ? 'btn-primary' : 'btn-secondary'}`} href={plan.href}>{plan.cta}</a>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="card table-wrap" style="margin-top: 26px; padding: 10px 20px;">
+        <table class="data-table" aria-label="Plan comparison">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Starter</th>
+              <th>Growth</th>
+              <th>Scale</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Active automations</td><td>1</td><td>5</td><td>Unlimited</td></tr>
+            <tr><td>Runs per month</td><td>100</td><td>5,000</td><td>50,000</td></tr>
+            <tr><td>Team members</td><td>1</td><td>3</td><td>10</td></tr>
+            <tr><td>Support</td><td>Email</td><td>Priority email</td><td>Priority + onboarding call</td></tr>
+            <tr><td>API access and webhooks</td><td>—</td><td>—</td><td>✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-soft" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Frequently asked questions</h2>
+        <p>Still have questions? <a href="/contact">Get in touch</a> and we will help.</p>
+      </div>
+
+      <div class="faq-list">
+        {
+          faqs.map((item, i) => (
+            /* Deliberate a11y gap: the question is a clickable div, not a button, so it is not keyboard focusable. */
+            <div class={`faq-item ${i === 0 ? 'open' : ''}`}>
+              <div class="faq-q">
+                <span>{item.q}</span>
+                <span class="chev" aria-hidden="true">▾</span>
+              </div>
+              <div class="faq-a">
+                <p style="margin: 0;">{item.a}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing CTA -->
+  <section class="section-tight">
+    <div class="container">
+      <div class="card" style="text-align: center; padding: 40px 24px; background: var(--grad); color: #fff; border: 0;">
+        <h2 style="font-size: clamp(24px, 3.4vw, 34px); color: #fff;">Ready to reclaim your time?</h2>
+        <p style="max-width: 520px; margin: 0 auto 20px; opacity: 0.92;">
+          Pick an automation from the library and send us a request today. Your future self will thank you.
+        </p>
+        <a class="btn" href="/templates" style="background: #fff; color: #4c1d95;">Find your automation</a>
+      </div>
+    </div>
+  </section>
+</Base>
