@@ -6,9 +6,9 @@ miTest is a small, deliberately average web app built as a **baseline** for AI d
 
 - Baseline tag: `baseline` (on `main`)
 - Live URLs:
-  - Latest trial: `https://mitest.hamizan.my.id` (custom domain pending CNAME) · currently live at `https://mitest-5yj.pages.dev`
-  - Baseline: `https://baseline.mitest.hamizan.my.id` (custom domain pending CNAME) · currently live at `https://mitest-baseline.pages.dev`
-- Cloudflare Pages setup details and the remaining DNS records are in `DEPLOY.md`.
+  - Latest trial: `https://mitest.hamizan.my.id` (Pages project `mitest`, branch `main`) · fallback `https://mitest-5yj.pages.dev`
+  - Baseline: `https://baseline.mitest.hamizan.my.id` (Pages project `mitest-baseline`, branch `baseline`) · fallback `https://mitest-baseline.pages.dev`
+- Both custom domains are active with HTTPS; DNS records live at ArenHost. Cloudflare Pages setup details are in `DEPLOY.md`.
 
 ## Stack
 

@@ -6,8 +6,8 @@ Cloudflare Pages projects were created through the Cloudflare MCP on 2026-12-19 
 
 | What | Pages project | Production branch | pages.dev URL | Custom domain | Custom domain status |
 | --- | --- | --- | --- | --- | --- |
-| Latest trial | `mitest` | `main` | https://mitest-5yj.pages.dev | https://mitest.hamizan.my.id | **pending DNS** — CNAME record not set |
-| Baseline | `mitest-baseline` | `baseline` | https://mitest-baseline.pages.dev | https://baseline.mitest.hamizan.my.id | **pending DNS** — CNAME record not set |
+| Latest trial | `mitest` | `main` | https://mitest-5yj.pages.dev | **https://mitest.hamizan.my.id** | **active** — HTTPS issued 2026-12-19 (Google Trust Services) |
+| Baseline | `mitest-baseline` | `baseline` | https://mitest-baseline.pages.dev | **https://baseline.mitest.hamizan.my.id** | **active** — HTTPS issued 2026-12-19 (Google Trust Services) |
 
 > The project is named `mitest`, but its `pages.dev` subdomain is `mitest-5yj.pages.dev` because plain `mitest.pages.dev` was already taken globally. Use `mitest-5yj.pages.dev` as the CNAME target.
 
@@ -28,9 +28,9 @@ Per-project Git settings:
 | `mitest` | `main` | all non-production branches (trial branches get preview URLs) |
 | `mitest-baseline` | `baseline` | none (only the `baseline` branch is built) |
 
-## Remaining step — add these DNS records at ArenHost
+## DNS records (added at ArenHost)
 
-`hamizan.my.id` is delegated to ArenHost nameservers (`srv1.arenhost.com`, `srv2.arenhost.com`), so it is **not** a zone in the Cloudflare account and Cloudflare cannot add these records automatically. Add them in ArenHost's DNS panel:
+`hamizan.my.id` is delegated to ArenHost nameservers (`srv1.arenhost.com`, `srv2.arenhost.com`), so it is **not** a zone in the Cloudflare account. These records were added in ArenHost's DNS panel on 2026-12-19:
 
 | Type | Name | Target / Value |
 | --- | --- | --- |
@@ -39,9 +39,9 @@ Per-project Git settings:
 
 Notes:
 
-- Both custom domains are already attached to the Pages projects and currently report `pending` / `CNAME record not set`. Once the CNAMEs resolve, Cloudflare validates the domains and issues certificates automatically (Google CA, HTTP validation). If validation does not clear within a few minutes, retry it from the Cloudflare dashboard or the API.
+- Both custom domains are attached to the Pages projects, ownership-verified, HTTP-validated and **active** (`verification_data.status = active`, `validation_data.status = active`). Certificates are issued by Google Trust Services; HTTP automatically redirects to HTTPS.
 - Do **not** add a wildcard record. Each trial branch is shared via its `*.mitest-5yj.pages.dev` preview URL and recorded in `PROOF.md`.
-- Some DNS providers disallow a record for `baseline.mitest` when `mitest` is a CNAME. If ArenHost rejects it, tell me and we can move the baseline site to another hostname.
+- Cloudflare MCP tools used: `pages_create`, `pages_get`, `pages_edit`, `pages_deployments_create`, `pages_deployments_list`, `pages_deployments_delete`, `pages_domains_create`, `pages_domains_list`, `pages_domains_validation_retry`.
 
 ## How "latest trial" and "baseline" stay live
 
@@ -63,5 +63,6 @@ Notes:
 - [x] First production deployments succeeded for both projects (`mitest-5yj.pages.dev`, `mitest-baseline.pages.dev`)
 - [x] Functions live on both (`POST /api/webhook`, `POST /api/contact`) and static JSON endpoints return 200
 - [x] Custom domains attached: `mitest.hamizan.my.id` → `mitest`, `baseline.mitest.hamizan.my.id` → `mitest-baseline`
-- [ ] CNAME records added at ArenHost (owner action — see table above)
-- [ ] Custom domains validated and certificates issued
+- [x] CNAME records added at ArenHost (2026-12-19)
+- [x] Custom domains validated and certificates issued (`active`, HTTPS returning 200 on both)
+- [x] Live checks passed on both custom domains: landing renders with CSS/JS, 12 template cards, `/api/templates.json` returns 200, `POST /api/webhook` returns `ok: true`, unknown paths return 404
