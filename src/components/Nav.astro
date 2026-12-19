@@ -1,0 +1,56 @@
+---
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/templates', label: 'Templates' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/contact', label: 'Contact' },
+  { href: '/dashboard', label: 'Dashboard' },
+  { href: '/agent-loop', label: 'Agent Loop' },
+];
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) =>
+  href === '/' ? current === '/' : current === href || current.startsWith(href + '/');
+---
+
+<header class="site-header" id="site-header">
+  <div class="container nav">
+    <a class="brand" href="/" aria-label="miAuto home">
+      <span class="brand-mark" aria-hidden="true">m</span>
+      <span>mi<em>Auto</em></span>
+    </a>
+
+    <ul class="nav-links" id="nav-links">
+      {
+        links.map((link) => (
+          <li>
+            <a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode"></button>
+
+      <div class="nav-auth">
+        <a class="btn btn-ghost btn-sm auth-out" href="/login">Log in</a>
+        <a class="btn btn-primary btn-sm auth-out" href="/signup">Sign up</a>
+        <a class="btn btn-secondary btn-sm auth-in" href="/dashboard">Dashboard</a>
+        <button class="btn btn-ghost btn-sm auth-in" id="logout-btn" type="button">Log out</button>
+      </div>
+
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        ☰
+      </button>
+    </div>
+  </div>
+</header>
