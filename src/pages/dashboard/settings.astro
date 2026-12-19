@@ -1,0 +1,122 @@
+---
+import Base from '../../layouts/Base.astro';
+import templates from '../../data/templates.json';
+---
+
+<Base
+  title="Settings — miAuto dashboard"
+  description="Manage your miAuto business details, notification preferences and default automation."
+  page="settings"
+  noindex={true}
+>
+  <div class="container dash-shell">
+    <div id="settings-locked" class="empty-state" hidden>
+      <span class="empty-icon" aria-hidden="true">🔒</span>
+      <h3>Please log in to view your settings</h3>
+      <p>Settings are saved per account in your browser.</p>
+      <a class="btn btn-primary btn-sm" href="/login?next=/dashboard/settings">Log in</a>
+      <a class="btn btn-secondary btn-sm" href="/signup">Create an account</a>
+    </div>
+
+    <div id="settings-app" hidden>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/dashboard">Dashboard</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Settings</span>
+      </nav>
+
+      <div class="dash-top">
+        <div>
+          <span class="eyebrow">Account</span>
+          <h1>Settings</h1>
+          <p>Update your business details and automation preferences.</p>
+        </div>
+        <div class="dash-actions">
+          <a class="btn btn-secondary btn-sm" href="/dashboard">← Back to dashboard</a>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+        <section class="card form-card" aria-labelledby="settings-heading">
+          <h2 id="settings-heading">Business profile</h2>
+          <p class="sub">These details are used in your automation messages and reports.</p>
+
+          <div id="settings-error" class="form-error" role="alert"></div>
+
+          <form id="settings-form" novalidate>
+            <div class="field">
+              <label for="set-business">Business name *</label>
+              <input id="set-business" name="businessName" type="text" autocomplete="organization" />
+              <span class="error-msg"></span>
+            </div>
+
+            <div class="field">
+              <label for="set-email">Account email</label>
+              <input id="set-email" name="email" type="email" disabled />
+              <span class="hint">Your login email. Contact support to change it.</span>
+            </div>
+
+            <div class="field">
+              <label for="set-timezone">Timezone</label>
+              <select id="set-timezone" name="timezone">
+                <option value="Asia/Kuala_Lumpur">Asia/Kuala_Lumpur (GMT+8)</option>
+                <option value="Asia/Singapore">Asia/Singapore (GMT+8)</option>
+                <option value="Asia/Jakarta">Asia/Jakarta (GMT+7)</option>
+                <option value="Asia/Bangkok">Asia/Bangkok (GMT+7)</option>
+                <option value="Asia/Manila">Asia/Manila (GMT+8)</option>
+                <option value="UTC">UTC</option>
+                <option value="Europe/London">Europe/London</option>
+                <option value="America/New_York">America/New_York</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="set-template">Default automation</label>
+              <select id="set-template" name="defaultTemplate">
+                <option value="">No default</option>
+                {templates.map((t) => <option value={t.slug}>{t.name}</option>)}
+              </select>
+              <span class="hint">Pre-selected when you open a new request form.</span>
+            </div>
+
+            <div class="toggle-row">
+              <div>
+                <label for="set-notify">Email notifications</label>
+                <span class="hint">Get a summary when a run fails or a request is approved.</span>
+              </div>
+              <input id="set-notify" name="notifyEmail" type="checkbox" />
+            </div>
+
+            <div class="form-actions" style="margin-top: 18px;">
+              <button class="btn btn-primary" id="settings-submit" type="submit">Save settings</button>
+            </div>
+          </form>
+        </section>
+
+        <div>
+          <section class="card panel" aria-labelledby="danger-heading">
+            <div class="panel-head">
+              <h2 id="danger-heading">Demo data</h2>
+            </div>
+            <p style="font-size: 14px; color: var(--muted);">
+              miTest keeps accounts, requests, runs and settings in this browser's local storage. Clearing the
+              demo data signs you out and restores the original sample records.
+            </p>
+            <button class="btn btn-danger btn-sm" id="clear-data-btn" type="button">Clear local demo data</button>
+          </section>
+
+          <section class="card panel" aria-labelledby="plan-heading">
+            <div class="panel-head">
+              <h2 id="plan-heading">Current plan</h2>
+              <span class="badge">Growth</span>
+            </div>
+            <p style="font-size: 14px; color: var(--muted); margin-bottom: 0;">
+              You are on the fictional Growth plan: 5 active automations, 5,000 runs per month. Billing is not
+              implemented in this demo.
+            </p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</Base>

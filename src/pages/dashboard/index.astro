@@ -1,0 +1,173 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+
+<Base
+  title="Dashboard — miAuto"
+  description="Track your miAuto automation runs, requests, usage and sample data uploads."
+  page="dashboard"
+  noindex={true}
+>
+  <div class="container dash-shell">
+    <div id="dash-locked" class="empty-state" hidden>
+      <span class="empty-icon" aria-hidden="true">🔒</span>
+      <h3>Please log in to view your dashboard</h3>
+      <p>Your runs, requests and settings are only visible when you are logged in.</p>
+      <a class="btn btn-primary btn-sm" href="/login?next=/dashboard">Log in</a>
+      <a class="btn btn-secondary btn-sm" href="/signup">Create an account</a>
+    </div>
+
+    <div id="dash-app" hidden>
+      <div class="dash-top">
+        <div>
+          <span class="eyebrow">Dashboard</span>
+          <h1>Welcome back, <span data-user-firstname>there</span> 👋</h1>
+          <p>Here is what your automations have been up to.</p>
+        </div>
+        <div class="dash-actions">
+          <button class="btn btn-secondary btn-sm" id="test-webhook-btn" type="button">Send test webhook</button>
+          <a class="btn btn-primary btn-sm" href="/request">Request an automation</a>
+        </div>
+      </div>
+
+      <div class="dash-cards">
+        <div class="card stat-card">
+          <div class="stat-label">Total runs</div>
+          <div class="stat-value" id="stat-total">—</div>
+          <div class="stat-delta">Last 30 days</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-label">Success rate</div>
+          <div class="stat-value" id="stat-success">—</div>
+          <div class="stat-delta" style="color: var(--muted);">Across all recorded runs</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-label">Active automations</div>
+          <div class="stat-value" id="stat-active">—</div>
+          <div class="stat-delta">Approved requests</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-label">Pending requests</div>
+          <div class="stat-value" id="stat-requests">—</div>
+          <div class="stat-delta" style="color: var(--warn);">Waiting for setup</div>
+        </div>
+      </div>
+
+      <div class="dash-cols">
+        <div>
+          <section class="card panel" aria-labelledby="chart-heading">
+            <div class="panel-head">
+              <h2 id="chart-heading">Usage — last 14 days</h2>
+              <span class="muted">Hover a bar to see the daily count</span>
+            </div>
+            <div class="chart" id="chart-bars" role="img" aria-label="Bar chart of automation runs per day over the last 14 days">
+              <div class="loading-row"><span class="spinner" aria-hidden="true"></span> Loading chart…</div>
+            </div>
+          </section>
+
+          <section class="card panel" aria-labelledby="runs-heading">
+            <div class="panel-head">
+              <h2 id="runs-heading">Recent runs</h2>
+              <span class="muted">Newest first</span>
+            </div>
+
+            <div id="runs-loading" class="loading-row">
+              <span class="spinner" aria-hidden="true"></span> Loading your runs…
+            </div>
+
+            <div id="runs-table-wrap" class="table-wrap" hidden>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Automation</th>
+                    <th scope="col">Trigger</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Duration</th>
+                    <th scope="col">Started</th>
+                  </tr>
+                </thead>
+                <tbody id="runs-body"></tbody>
+              </table>
+            </div>
+
+            <div id="runs-empty" class="empty-state" hidden>
+              <span class="empty-icon" aria-hidden="true">⚙️</span>
+              <h3>No runs yet</h3>
+              <p>When your automations start running, every run will show up here.</p>
+            </div>
+
+            <div id="runs-pagination" class="pagination" hidden>
+              <button class="page-btn" id="runs-prev" type="button">← Previous</button>
+              <span id="runs-page-info">Page 1 of 1</span>
+              <button class="page-btn" id="runs-next" type="button">Next →</button>
+            </div>
+          </section>
+        </div>
+
+        <div>
+          <section class="card panel" aria-labelledby="requests-heading">
+            <div class="panel-head">
+              <h2 id="requests-heading">My requests</h2>
+              <span class="muted">From this browser</span>
+            </div>
+
+            <div id="requests-loading" class="loading-row">
+              <span class="spinner" aria-hidden="true"></span> Loading your requests…
+            </div>
+
+            <div id="requests-list" hidden></div>
+
+            <div id="requests-empty" class="empty-state" hidden>
+              <span class="empty-icon" aria-hidden="true">📭</span>
+              <h3>No requests yet</h3>
+              <p>You have not requested an automation yet. Browse the templates and send your first request.</p>
+              <a class="btn btn-primary btn-sm" href="/templates">Browse templates</a>
+            </div>
+          </section>
+
+          <section class="card panel" aria-labelledby="upload-heading">
+            <div class="panel-head">
+              <h2 id="upload-heading">Sample data upload</h2>
+              <span class="muted">Demo only</span>
+            </div>
+            <div class="upload-zone">
+              <label for="sample-file" style="display: block; font-weight: 700; font-size: 14px; margin-bottom: 8px;">
+                Upload a CSV, Excel or JSON sample
+              </label>
+              <input id="sample-file" name="sampleFile" type="file" accept=".csv,.xlsx,.xls,.json,.txt" multiple />
+              <p class="hint" style="margin: 8px 0 0; font-size: 12px; color: var(--muted);">
+                Files are not uploaded anywhere. Only the file name and size are remembered in this browser.
+              </p>
+            </div>
+            <p id="file-empty" style="font-size: 13px; color: var(--muted); margin: 12px 0 0;">No sample files added yet.</p>
+            <ul id="file-list" class="file-list"></ul>
+          </section>
+
+          <section class="card panel" aria-labelledby="quick-heading">
+            <div class="panel-head">
+              <h2 id="quick-heading">Quick links</h2>
+            </div>
+            <div class="quick-links">
+              <a class="quick-link" href="/dashboard/api-keys">
+                <strong>API keys</strong>
+                <span>View and manage your key</span>
+              </a>
+              <a class="quick-link" href="/dashboard/settings">
+                <strong>Settings</strong>
+                <span>Business details and defaults</span>
+              </a>
+              <a class="quick-link" href="/templates">
+                <strong>Template library</strong>
+                <span>Browse all 12 automations</span>
+              </a>
+              <a class="quick-link" href="/contact">
+                <strong>Support</strong>
+                <span>Send us a message</span>
+              </a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</Base>
