@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Log in — miAuto"
+  description="Log in to your miAuto account to see your automation runs, requests and settings."
+  page="login"
+>
+  <div class="auth-wrap">
+    <div class="card auth-card">
+      <h1>Welcome back</h1>
+      <p class="sub">Log in to see your runs, requests and settings.</p>
+
+      <div id="login-error" class="form-error" role="alert"></div>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="login-email">Email address</label>
+          <input id="login-email" name="email" type="email" autocomplete="email" placeholder="you@business.com" />
+          <span class="error-msg"></span>
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Your password" />
+          <span class="error-msg"></span>
+        </div>
+
+        <button class="btn btn-primary btn-block" id="login-submit" type="submit">Log in</button>
+      </form>
+
+      <p class="auth-alt">New to miAuto? <a href="/signup">Create an account</a></p>
+      <p class="demo-note">
+        Demo account: <strong>demo@miauto.test</strong> / <strong>demo1234</strong>. All accounts are fake and stored only in this browser.
+      </p>
+    </div>
+  </div>
+</Base>
