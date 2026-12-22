@@ -1,4 +1,6 @@
 ---
+import Icon from './Icon.astro';
+
 const links = [
   { href: '/', label: 'Home' },
   { href: '/templates', label: 'Templates' },
@@ -32,7 +34,10 @@ const isActive = (href: string) =>
     </ul>
 
     <div class="nav-actions">
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode"></button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+        <Icon name="moon" size={18} class="icon-moon" />
+        <Icon name="sun" size={18} class="icon-sun" />
+      </button>
 
       <div class="nav-auth">
         <a class="btn btn-ghost btn-sm auth-out" href="/login">Log in</a>
@@ -49,7 +54,8 @@ const isActive = (href: string) =>
         aria-expanded="false"
         aria-controls="nav-links"
       >
-        ☰
+        <Icon name="menu" size={20} class="icon-menu" />
+        <Icon name="close" size={20} class="icon-close" />
       </button>
     </div>
   </div>

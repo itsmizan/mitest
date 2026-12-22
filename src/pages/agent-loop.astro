@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
 ---
 
 <Base
@@ -8,7 +9,6 @@ import Base from '../layouts/Base.astro';
   page="agent-loop"
 >
   <section class="agent-loop">
-    <span class="eyebrow">Finale trial · placeholder</span>
     <h1>Agent Loop</h1>
     <p style="color: var(--muted); font-size: 17px;">
       This page is a placeholder for the last trial in the miTest roadmap. It is not built yet, on purpose.
@@ -17,17 +17,17 @@ import Base from '../layouts/Base.astro';
 
     <div class="loop-diagram" aria-label="Planned agent loop">
       <div class="loop-step">
-        <div style="font-size: 24px;" aria-hidden="true">🛠️</div>
+        <div class="loop-icon"><Icon name="wrench" size={22} /></div>
         <strong>Builder</strong>
         <span>Implements the requested change from the brief</span>
       </div>
       <div class="loop-step">
-        <div style="font-size: 24px;" aria-hidden="true">🔍</div>
+        <div class="loop-icon"><Icon name="search" size={22} /></div>
         <strong>Reviewer</strong>
         <span>Checks design quality, copy and accessibility</span>
       </div>
       <div class="loop-step">
-        <div style="font-size: 24px;" aria-hidden="true">🔐</div>
+        <div class="loop-icon"><Icon name="lock" size={22} /></div>
         <strong>Security checker</strong>
         <span>Looks for the planted weaknesses and new ones</span>
       </div>

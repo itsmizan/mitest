@@ -59,15 +59,13 @@
     function close() {
       header.classList.remove('nav-open');
       toggle.setAttribute('aria-expanded', 'false');
-      toggle.textContent = '☰';
     }
     toggle.addEventListener('click', function () {
       var open = header.classList.toggle('nav-open');
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      toggle.textContent = open ? '✕' : '☰';
     });
     $all('#nav-links a').forEach(function (a) { a.addEventListener('click', close); });
-    window.addEventListener('resize', function () { if (window.innerWidth > 860) close(); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 900) close(); });
   }
 
   /* ---------------- session-aware nav ---------------- */
@@ -115,7 +113,9 @@
     $all('.faq-q').forEach(function (q) {
       q.addEventListener('click', function () {
         var item = q.closest('.faq-item');
-        if (item) item.classList.toggle('open');
+        if (!item) return;
+        var open = item.classList.toggle('open');
+        q.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
     });
   }

@@ -1,4 +1,7 @@
 ---
+import Icon from './Icon.astro';
+import { templateIcon } from '../lib/icons';
+
 interface Template {
   slug: string;
   name: string;
@@ -26,11 +29,11 @@ const { template, filterable = false } = Astro.props;
   data-search={`${template.name} ${template.category} ${template.tagline}`.toLowerCase()}
 >
   <div class="template-top">
-    <span class="template-icon" aria-hidden="true">{template.icon}</span>
+    <span class="template-icon"><Icon name={templateIcon(template.slug)} size={22} /></span>
     <span class="badge">{template.category}</span>
   </div>
   <h3>
-    <a href={`/templates/${template.slug}`} style="color: inherit; text-decoration: none;">{template.name}</a>
+    <a class="template-title-link" href={`/templates/${template.slug}`}>{template.name}</a>
   </h3>
   <p>{template.tagline}</p>
   <div class="template-foot">

@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
 ---
 
 <Base
@@ -10,7 +11,7 @@ import Base from '../../layouts/Base.astro';
 >
   <div class="container dash-shell">
     <div id="keys-locked" class="empty-state" hidden>
-      <span class="empty-icon" aria-hidden="true">🔒</span>
+      <span class="empty-icon" aria-hidden="true"><Icon name="lock" size={22} /></span>
       <h3>Please log in to view your API keys</h3>
       <p>API keys are only shown to logged-in accounts.</p>
       <a class="btn btn-primary btn-sm" href="/login?next=/dashboard/api-keys">Log in</a>
@@ -26,7 +27,6 @@ import Base from '../../layouts/Base.astro';
 
       <div class="dash-top">
         <div>
-          <span class="eyebrow">Developer</span>
           <h1>API keys</h1>
           <p>Use your key to call the miAuto API from your own scripts and tools.</p>
         </div>

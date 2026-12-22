@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
 import TemplateCard from '../../components/TemplateCard.astro';
 import templates from '../../data/templates.json';
 
@@ -12,7 +13,6 @@ const categories = [...new Set(templates.map((t) => t.category))].sort();
   page="templates"
 >
   <section class="page-head container">
-    <span class="eyebrow">Template library</span>
     <h1>Find your next automation</h1>
     <p>Twelve ready-made automations for small businesses. Search, filter by category, and send a request when you find one you like.</p>
   </section>
@@ -47,9 +47,9 @@ const categories = [...new Set(templates.map((t) => t.category))].sort();
       </div>
     </form>
 
-    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;">
-      <span id="tpl-count" style="font-size: 14px; color: var(--muted);">Showing {templates.length} of {templates.length} automations</span>
-      <span style="font-size: 13px; color: var(--muted);">All prices are one-time setup fees (fictional).</span>
+    <div class="tpl-toolbar">
+      <span id="tpl-count">Showing {templates.length} of {templates.length} automations</span>
+      <span>All prices are one-time setup fees (fictional).</span>
     </div>
 
     <div id="tpl-loading" class="loading-row" hidden>
@@ -61,18 +61,18 @@ const categories = [...new Set(templates.map((t) => t.category))].sort();
     </div>
 
     <div id="tpl-empty" class="empty-state" hidden>
-      <span class="empty-icon" aria-hidden="true">🔍</span>
+      <span class="empty-icon"><Icon name="search" size={22} /></span>
       <h3>No automations match your search</h3>
       <p>Try a different keyword or clear the filters to see all 12 templates.</p>
       <button class="btn btn-secondary btn-sm" id="tpl-reset" type="button">Clear filters</button>
     </div>
 
-    <div class="card" style="margin-top: 34px; text-align: center; padding: 28px 22px;">
-      <h2 style="font-size: 22px;">Don't see what you need?</h2>
-      <p style="color: var(--muted); max-width: 520px; margin: 0 auto 16px;">
-        Tell us what you want to automate and we will let you know if we can build it as a custom request.
-      </p>
-      <a class="btn btn-primary" href="/request">Send a custom request</a>
+    <div class="cta-band" style="margin-top: 36px;">
+      <div>
+        <h2>Don't see what you need?</h2>
+        <p>Tell us what you want to automate and we will let you know if we can build it as a custom request.</p>
+      </div>
+      <a class="btn" href="/request">Send a custom request</a>
     </div>
   </section>
 </Base>

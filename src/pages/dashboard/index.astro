@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
 ---
 
 <Base
@@ -10,7 +11,7 @@ import Base from '../../layouts/Base.astro';
 >
   <div class="container dash-shell">
     <div id="dash-locked" class="empty-state" hidden>
-      <span class="empty-icon" aria-hidden="true">🔒</span>
+      <span class="empty-icon"><Icon name="lock" size={22} /></span>
       <h3>Please log in to view your dashboard</h3>
       <p>Your runs, requests and settings are only visible when you are logged in.</p>
       <a class="btn btn-primary btn-sm" href="/login?next=/dashboard">Log in</a>
@@ -20,8 +21,7 @@ import Base from '../../layouts/Base.astro';
     <div id="dash-app" hidden>
       <div class="dash-top">
         <div>
-          <span class="eyebrow">Dashboard</span>
-          <h1>Welcome back, <span data-user-firstname>there</span> 👋</h1>
+          <h1>Welcome back, <span data-user-firstname>there</span></h1>
           <p>Here is what your automations have been up to.</p>
         </div>
         <div class="dash-actions">
@@ -91,7 +91,7 @@ import Base from '../../layouts/Base.astro';
             </div>
 
             <div id="runs-empty" class="empty-state" hidden>
-              <span class="empty-icon" aria-hidden="true">⚙️</span>
+              <span class="empty-icon"><Icon name="gear" size={22} /></span>
               <h3>No runs yet</h3>
               <p>When your automations start running, every run will show up here.</p>
             </div>
@@ -118,7 +118,7 @@ import Base from '../../layouts/Base.astro';
             <div id="requests-list" hidden></div>
 
             <div id="requests-empty" class="empty-state" hidden>
-              <span class="empty-icon" aria-hidden="true">📭</span>
+              <span class="empty-icon"><Icon name="inbox" size={22} /></span>
               <h3>No requests yet</h3>
               <p>You have not requested an automation yet. Browse the templates and send your first request.</p>
               <a class="btn btn-primary btn-sm" href="/templates">Browse templates</a>
