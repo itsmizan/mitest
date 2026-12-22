@@ -28,7 +28,7 @@
     "name": "Invoice Reminder Chaser",
     "category": "Invoicing",
     "icon": "🧾",
-    "tagline": "Politely chase unpaid invoices so you don't have to.",
+    "tagline": "Politely chase unpaid invoices so you don’t have to.",
     "description": "Late payments hurt small businesses. This automation keeps an eye on your invoice list and sends friendly reminders before, on, and after the due date. You can pause reminders for any customer and get a weekly list of everything still outstanding.",
     "steps": [
       "Import your open invoices from a spreadsheet or your accounting tool",
