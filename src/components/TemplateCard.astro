@@ -30,11 +30,13 @@ const { template, filterable = false } = Astro.props;
     <span class="badge">{template.category}</span>
   </div>
   <h3>
-    <a href={`/templates/${template.slug}`} style="color: inherit; text-decoration: none;">{template.name}</a>
+    <a href={`/templates/${template.slug}`}>{template.name}</a>
   </h3>
   <p>{template.tagline}</p>
   <div class="template-foot">
     <span class="template-price">${template.price} <small>{template.billing}</small></span>
-    <a class="btn btn-secondary btn-sm" href={`/templates/${template.slug}`}>View details</a>
+    <a class="template-link" href={`/templates/${template.slug}`}>
+      View details <span aria-hidden="true">→</span>
+    </a>
   </div>
 </article>

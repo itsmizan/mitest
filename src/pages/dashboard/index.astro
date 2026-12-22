@@ -21,7 +21,7 @@ import Base from '../../layouts/Base.astro';
       <div class="dash-top">
         <div>
           <span class="eyebrow">Dashboard</span>
-          <h1>Welcome back, <span data-user-firstname>there</span> 👋</h1>
+          <h1>Welcome back, <span data-user-firstname>there</span></h1>
           <p>Here is what your automations have been up to.</p>
         </div>
         <div class="dash-actions">
@@ -31,22 +31,22 @@ import Base from '../../layouts/Base.astro';
       </div>
 
       <div class="dash-cards">
-        <div class="card stat-card">
+        <div class="stat-card">
           <div class="stat-label">Total runs</div>
           <div class="stat-value" id="stat-total">—</div>
-          <div class="stat-delta">Last 30 days</div>
+          <div class="stat-delta" style="color: var(--muted);">Last 30 days</div>
         </div>
-        <div class="card stat-card">
+        <div class="stat-card">
           <div class="stat-label">Success rate</div>
           <div class="stat-value" id="stat-success">—</div>
           <div class="stat-delta" style="color: var(--muted);">Across all recorded runs</div>
         </div>
-        <div class="card stat-card">
+        <div class="stat-card">
           <div class="stat-label">Active automations</div>
           <div class="stat-value" id="stat-active">—</div>
-          <div class="stat-delta">Approved requests</div>
+          <div class="stat-delta" style="color: var(--muted);">Approved requests</div>
         </div>
-        <div class="card stat-card">
+        <div class="stat-card">
           <div class="stat-label">Pending requests</div>
           <div class="stat-value" id="stat-requests">—</div>
           <div class="stat-delta" style="color: var(--warn);">Waiting for setup</div>

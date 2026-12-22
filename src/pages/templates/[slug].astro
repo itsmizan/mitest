@@ -37,7 +37,6 @@ const related = templates
       <span aria-current="page">{template.name}</span>
     </nav>
 
-    <!-- Deliberate weakness: ?ref= is injected into this banner with innerHTML. -->
     <p id="ref-banner" class="notice-banner" hidden></p>
 
     <header class="detail-hero">
@@ -47,40 +46,36 @@ const related = templates
         <p>{template.tagline}</p>
         <div class="detail-meta">
           <span class="badge">{template.category}</span>
-          <span class="badge" style="background: rgba(16, 185, 129, 0.12); color: #047857;">
-            Popularity {template.popularity}/100
-          </span>
-          <span class="badge" style="background: rgba(245, 158, 11, 0.14); color: #92400e;">
-            Setup {template.setupTime}
-          </span>
+          <span class="badge badge-accent">Popularity {template.popularity}/100</span>
+          <span class="badge">Setup {template.setupTime}</span>
         </div>
       </div>
     </header>
 
     <div class="detail-grid">
-      <div style="display: grid; gap: 20px;">
-        <section class="card">
-          <h2 style="font-size: 22px;">About this automation</h2>
-          <p style="color: var(--muted); font-size: 16px; margin: 0;">{template.description}</p>
+      <div class="detail-main">
+        <section class="detail-block">
+          <h2>About this automation</h2>
+          <p>{template.description}</p>
         </section>
 
-        <section class="card">
-          <h2 style="font-size: 22px;">What it does, step by step</h2>
+        <section class="detail-block">
+          <h2>What it does, step by step</h2>
           <ol class="detail-steps">
             {template.steps.map((step) => <li>{step}</li>)}
           </ol>
         </section>
 
-        <section class="card">
-          <h2 style="font-size: 22px;">What you'll need</h2>
+        <section class="detail-block">
+          <h2>What you'll need</h2>
           <ul class="check-list">
             {template.requirements.map((item) => <li>{item}</li>)}
           </ul>
         </section>
 
-        <section class="card">
-          <h2 style="font-size: 22px;">What happens after you request</h2>
-          <p style="color: var(--muted); margin-bottom: 0;">
+        <section class="detail-block">
+          <h2>What happens after you request</h2>
+          <p>
             We review your request within one working day, confirm the details with you by email, and set the
             automation up in your dashboard. You can watch it run from day one. No payment is taken until you
             approve the setup.
@@ -88,7 +83,7 @@ const related = templates
         </section>
       </div>
 
-      <aside class="card price-box">
+      <aside class="price-box">
         <span class="eyebrow">One-time setup</span>
         <div class="big-price">${template.price} <small>{template.billing}</small></div>
         <p style="color: var(--muted); font-size: 13.5px; margin: 8px 0 14px;">
@@ -105,12 +100,12 @@ const related = templates
       </aside>
     </div>
 
-    <section style="padding-bottom: 70px;">
+    <section style="padding-bottom: 72px;">
       <div class="section-head" style="margin-bottom: 22px;">
         <h2 style="font-size: 26px;">You might also like</h2>
         <p>Other automations small businesses often request together with this one.</p>
       </div>
-      <div class="grid-3">
+      <div class="templates-grid related-grid">
         {related.map((t) => <TemplateCard template={t} />)}
       </div>
     </section>

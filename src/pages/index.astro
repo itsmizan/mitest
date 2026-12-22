@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import templates from '../data/templates.json';
 
 const popular = [...templates].sort((a, b) => b.popularity - a.popularity).slice(0, 3);
+const border = templates.find((t) => t.slug === 'order-tracking-updates');
+const digest = templates.find((t) => t.slug === 'daily-report-digest');
 
 const steps = [
   {
@@ -21,17 +23,17 @@ const steps = [
 
 const features = [
   {
-    icon: '⚡',
+    icon: '<path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/>',
     title: 'Set up in minutes',
     text: 'No code, no complicated setup. Most automations are live within one working day of your request.',
   },
   {
-    icon: '🧩',
+    icon: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
     title: 'Works with your tools',
     text: 'Connect the sheets, inbox and messaging apps you already use. No new software for your team to learn.',
   },
   {
-    icon: '🛡️',
+    icon: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/>',
     title: 'Always on, 24/7',
     text: 'Your automations keep running in the background while you focus on customers, not copy-paste.',
   },
@@ -126,8 +128,7 @@ const faqs = [
   <!-- Hero -->
   <section class="hero">
     <div class="container hero-grid">
-      <div>
-        <span class="hero-badge">✨ AI-powered automation for small businesses</span>
+      <div class="hero-copy">
         <h1>Automate the busywork. <span class="gradient-text">Grow your business on autopilot.</span></h1>
         <p class="hero-sub">
           miAuto gives small businesses ready-made automations for WhatsApp replies, invoices, order updates
@@ -137,24 +138,71 @@ const faqs = [
           <a class="btn btn-primary" href="/templates">Browse templates</a>
           <a class="btn btn-secondary" href="#how-it-works">See how it works</a>
         </div>
-        <div class="hero-meta">
-          <span>✓ No code required</span>
-          <span>✓ Live in a day</span>
-          <span>✓ Cancel anytime</span>
-        </div>
+        <p class="hero-kicker"><span class="dot" aria-hidden="true"></span>AI-powered automation for small businesses</p>
+        <ul class="hero-meta">
+          <li><span class="check" aria-hidden="true">✓</span> No code required</li>
+          <li><span class="check" aria-hidden="true">✓</span> Live in a day</li>
+          <li><span class="check" aria-hidden="true">✓</span> Cancel anytime</li>
+        </ul>
       </div>
 
-      <div class="hero-image">
-        <!-- Deliberate weakness: large remote image, empty alt, no width/height, eager loading. -->
-        <img
-          src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=2400&q=90"
-          alt=""
-          loading="eager"
-        />
-        <div class="hero-float">
-          128 runs today
-          <span>All systems operational</span>
-        </div>
+      <div class="hero-visual">
+        <figure class="trace-panel">
+          <div class="trace-head">
+            <span class="trace-live"><span class="dot" aria-hidden="true"></span>All systems operational</span>
+            <span>128 runs today</span>
+          </div>
+          <div class="trace-body">
+            <div class="trace-run">
+              <div class="trace-run-name">
+                <span class="trace-icon" aria-hidden="true">💬</span>
+                <div>
+                  <strong>WhatsApp Auto-Reply</strong>
+                  <span class="meta">Run #4821 · Completed in 0.8s</span>
+                </div>
+              </div>
+              <span class="status status-success">success</span>
+            </div>
+            <div class="trace-scrub" aria-hidden="true">
+              <span class="trace-scrub-fill"></span>
+              <span class="trace-scrub-dot"></span>
+            </div>
+            <p class="trace-time">Run frame · paused at 0.8s · 4 of 4 steps</p>
+            <ol class="trace-steps" aria-label="Sample run steps">
+              <li>
+                <span class="marker" aria-hidden="true"></span>
+                <span>Message received on WhatsApp Business</span>
+              </li>
+              <li>
+                <span class="marker" aria-hidden="true"></span>
+                <span>Matched message against saved FAQ keywords</span>
+              </li>
+              <li>
+                <span class="marker" aria-hidden="true"></span>
+                <span>Sent the best matching answer automatically</span>
+              </li>
+              <li>
+                <span class="marker" aria-hidden="true"></span>
+                <span>Logged conversation in the weekly report</span>
+              </li>
+            </ol>
+          </div>
+          <div class="trace-strip">
+            <div class="trace-row">
+              <span>{border?.name ?? 'Order Tracking Updates'}</span>
+              <span class="status status-running">running</span>
+            </div>
+            <div class="trace-row">
+              <span>{digest?.name ?? 'Daily Report Digest'}</span>
+              <span class="status status-success">success</span>
+            </div>
+            <div class="trace-row">
+              <span>Invoice Reminder Chaser</span>
+              <span class="status status-success">success</span>
+            </div>
+          </div>
+          <figcaption>Sample run trace · paused at the final step · miAuto is a fictional product</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -162,32 +210,29 @@ const faqs = [
   <!-- Popular templates preview -->
   <section class="section-tight">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Popular right now</span>
-        <h2>Start with a proven automation</h2>
-        <p>These are the templates small businesses request most often.</p>
+      <div class="section-head-row">
+        <div class="section-head">
+          <span class="eyebrow">Popular right now</span>
+          <h2>Start with a proven automation</h2>
+          <p>These are the templates small businesses request most often.</p>
+        </div>
+        <a class="btn btn-secondary btn-sm" href="/templates">View all 12 automations</a>
       </div>
-      <div class="grid-3">
+      <div class="popular-list">
         {
           popular.map((t) => (
-            <a
-              href={`/templates/${t.slug}`}
-              class="card feature-card reveal"
-              style="text-decoration: none; color: inherit; display: block;"
-            >
-              <span class="feature-icon" aria-hidden="true">{t.icon}</span>
-              <h3>{t.name}</h3>
-              <p>{t.tagline}</p>
-              <p style="margin-top: 12px; font-weight: 700; color: var(--purple);">
-                ${t.price} {t.billing} →
-              </p>
+            <a href={`/templates/${t.slug}`} class="popular-row">
+              <span class="template-icon" aria-hidden="true">{t.icon}</span>
+              <span class="popular-main">
+                <strong>{t.name}</strong>
+                <span>{t.tagline}</span>
+              </span>
+              <span class="popular-price">${t.price} <small>{t.billing}</small></span>
+              <span class="popular-go" aria-hidden="true">→</span>
             </a>
           ))
         }
       </div>
-      <p style="text-align: center; margin-top: 22px;">
-        <a class="btn btn-secondary" href="/templates">View all 12 automations</a>
-      </p>
     </div>
   </section>
 
@@ -202,8 +247,8 @@ const faqs = [
       <div class="steps">
         {
           steps.map((step, i) => (
-            <div class="card step reveal">
-              <div class="step-num">{i + 1}</div>
+            <div class="step">
+              <span class="step-num" aria-hidden="true">0{i + 1}</span>
               <h3>{step.title}</h3>
               <p>{step.text}</p>
             </div>
@@ -215,19 +260,23 @@ const faqs = [
 
   <!-- Features -->
   <section class="section section-loose" id="features">
-    <div class="container">
-      <div class="section-head">
+    <div class="container features-layout">
+      <div class="features-intro">
         <span class="eyebrow">Why miAuto</span>
         <h2>Everything you need to automate with confidence</h2>
         <p>Built for busy owners who want results without a technical team.</p>
       </div>
-      <div class="grid-3">
+      <div class="feature-list">
         {
           features.map((f) => (
-            <div class="card feature-card reveal">
-              <span class="feature-icon" aria-hidden="true">{f.icon}</span>
-              <h3>{f.title}</h3>
-              <p>{f.text}</p>
+            <div class="feature-item">
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" set:html={f.icon} />
+              </span>
+              <div>
+                <h3>{f.title}</h3>
+                <p>{f.text}</p>
+              </div>
             </div>
           ))
         }
@@ -236,17 +285,17 @@ const faqs = [
   </section>
 
   <!-- Testimonials -->
-  <section class="section section-soft">
+  <section class="section">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Testimonials</span>
         <h2>Loved by small businesses everywhere</h2>
         <p>Trusted by 2,000+ business owners (in this fictional universe).</p>
       </div>
-      <div class="grid-3">
+      <div class="quotes-layout">
         {
-          testimonials.map((t) => (
-            <div class="card testimonial reveal">
+          testimonials.slice(0, 1).map((t) => (
+            <div class="testimonial testimonial-lead">
               <div class="stars" aria-hidden="true">★★★★★</div>
               <blockquote>“{t.quote}”</blockquote>
               <div class="testimonial-person">
@@ -259,12 +308,29 @@ const faqs = [
             </div>
           ))
         }
+        <div class="quote-side">
+          {
+            testimonials.slice(1).map((t) => (
+              <div class="testimonial">
+                <div class="stars" aria-hidden="true">★★★★★</div>
+                <blockquote>“{t.quote}”</blockquote>
+                <div class="testimonial-person">
+                  <span class={`avatar ${t.avatarClass}`} aria-hidden="true">{t.initials}</span>
+                  <div>
+                    <strong>{t.name}</strong>
+                    <span>{t.role}</span>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Pricing -->
-  <section class="section" id="pricing">
+  <section class="section section-soft" id="pricing">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Pricing</span>
@@ -275,9 +341,11 @@ const faqs = [
       <div class="pricing-grid">
         {
           pricing.map((plan) => (
-            <div class={`card price-card reveal ${plan.featured ? 'featured' : ''}`}>
-              {plan.featured && <span class="price-badge">Most popular</span>}
-              <h3>{plan.name}</h3>
+            <div class={`price-card ${plan.featured ? 'featured' : ''}`}>
+              <div class="price-top">
+                <h3>{plan.name}</h3>
+                {plan.featured && <span class="price-badge">Most popular</span>}
+              </div>
               <p class="plan-note">{plan.note}</p>
               <div class="price">{plan.price} <small>{plan.period}</small></div>
               <ul>
@@ -291,7 +359,7 @@ const faqs = [
         }
       </div>
 
-      <div class="card table-wrap" style="margin-top: 26px; padding: 10px 20px;">
+      <div class="card table-wrap" style="margin-top: 24px; padding: 6px 18px;">
         <table class="data-table" aria-label="Plan comparison">
           <thead>
             <tr>
@@ -314,7 +382,7 @@ const faqs = [
   </section>
 
   <!-- FAQ -->
-  <section class="section section-soft" id="faq">
+  <section class="section" id="faq">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">FAQ</span>
@@ -325,12 +393,11 @@ const faqs = [
       <div class="faq-list">
         {
           faqs.map((item, i) => (
-            /* Deliberate a11y gap: the question is a clickable div, not a button, so it is not keyboard focusable. */
             <div class={`faq-item ${i === 0 ? 'open' : ''}`}>
-              <div class="faq-q">
+              <button class="faq-q" type="button" aria-expanded={i === 0 ? 'true' : 'false'}>
                 <span>{item.q}</span>
                 <span class="chev" aria-hidden="true">▾</span>
-              </div>
+              </button>
               <div class="faq-a">
                 <p style="margin: 0;">{item.a}</p>
               </div>
@@ -342,15 +409,15 @@ const faqs = [
   </section>
 
   <!-- Closing CTA -->
-  <section class="section-tight">
+  <section class="closing-cta">
     <div class="container">
-      <div class="card" style="text-align: center; padding: 40px 24px; background: var(--grad); color: #fff; border: 0;">
-        <h2 style="font-size: clamp(24px, 3.4vw, 34px); color: #fff;">Ready to reclaim your time?</h2>
-        <p style="max-width: 520px; margin: 0 auto 20px; opacity: 0.92;">
+      <div>
+        <h2>Ready to reclaim your time?</h2>
+        <p>
           Pick an automation from the library and send us a request today. Your future self will thank you.
         </p>
-        <a class="btn" href="/templates" style="background: #fff; color: #4c1d95;">Find your automation</a>
       </div>
+      <a class="btn btn-primary" href="/templates">Find your automation</a>
     </div>
   </section>
 </Base>
