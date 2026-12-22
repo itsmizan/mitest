@@ -1,0 +1,32 @@
+[
+ {
+  "date": "2026-12-22",
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "theme": "coral",
+  "genre": "modern-minimal",
+  "shape": "Marquee Hero",
+  "draw": "545ac1",
+  "axes": "light/grotesk-sans/warm",
+  "posture": "restrained",
+  "hero": "Settled",
+  "nav": "edge-aligned",
+  "footer": "colophon block",
+  "imagery": "stationery built in CSS from the template data; no photographs",
+  "entry": "the automation sheet on the desk",
+  "fingerprint": "warm paper desk, cotton stock sheets, coral pressed ready-to-run mark, Geist Mono figures",
+  "sections": [
+   "hero",
+   "popular templates",
+   "how it works",
+   "features",
+   "testimonials",
+   "pricing",
+   "faq",
+   "closing"
+  ],
+  "signature": "the automation sheet on the felt desk with a coral pressed \"Ready to run\" mark",
+  "prompt": "miLog trial 01 Hallmark full redesign of the miTest landing page and template catalog"
+ }
+]

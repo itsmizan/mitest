@@ -33,8 +33,16 @@ const canonical = new URL(canonicalPath, site).toString();
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#7c3aed" />
+    <meta name="theme-color" content="#f6f2ed" />
     <meta name="author" content="miAuto" />
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
+    <style is:global>
+      html, body { overflow-x: clip; }
+    </style>
 
     <!-- Open Graph / Twitter -->
     <meta property="og:type" content="website" />

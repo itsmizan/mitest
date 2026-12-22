@@ -4,75 +4,111 @@ import TemplateCard from '../../components/TemplateCard.astro';
 import templates from '../../data/templates.json';
 
 const categories = [...new Set(templates.map((t) => t.category))].sort();
+const byCategory = categories.map((cat) => ({
+  cat,
+  names: templates.filter((t) => t.category === cat).map((t) => t.name).join(', '),
+  count: templates.filter((t) => t.category === cat).length,
+}));
 ---
 
 <Base
-  title="Template library — 12 ready-made automations | miAuto"
+  title="Template library: 12 ready-made automations | miAuto"
   description="Browse the miAuto template library: WhatsApp auto-replies, invoice reminders, order tracking updates, report digests and more for small businesses."
   page="templates"
 >
-  <section class="page-head container">
-    <span class="eyebrow">Template library</span>
-    <h1>Find your next automation</h1>
-    <p>Twelve ready-made automations for small businesses. Search, filter by category, and send a request when you find one you like.</p>
+  <section class="page-head catalog-head">
+    <div class="container catalog-head-grid">
+      <div class="catalog-copy">
+        <h1>Find your next automation</h1>
+        <p class="catalog-sub">Twelve ready-made automations for small businesses. Search, filter by category, and send a request when you find one you like.</p>
+        <div class="catalog-ctas">
+          <a class="btn btn-primary" href="#catalog">Browse all 12 templates</a>
+        </div>
+      </div>
+
+      <div class="catalog-visual" aria-hidden="true">
+        <div class="sheet sheet-main catalog-sheet">
+          <div class="sheet-head">
+            <span class="sheet-title">Library index</span>
+            <span class="sheet-no fig">12 templates</span>
+          </div>
+          <ul class="catalog-index">
+            {byCategory.map((group) => (
+              <li>
+                <div class="catalog-index-head">
+                  <span class="row-name">{group.cat}</span>
+                  <span class="row-cat fig">{group.count}</span>
+                </div>
+                <span class="index-names">{group.names}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="sheet-foot">
+            <span>One-time setup fees</span>
+            <span class="paid-mark">Ready to run</span>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section class="container" style="padding-bottom: 72px;">
-    <form class="filters" role="search" aria-label="Filter automations" onsubmit="return false;">
-      <div class="field field-search">
-        <label for="tpl-search">Search automations</label>
-        <input
-          id="tpl-search"
-          name="q"
-          type="search"
-          placeholder="Try &quot;invoice&quot; or &quot;WhatsApp&quot;..."
-          autocomplete="off"
-        />
+  <section class="catalog" id="catalog">
+    <div class="container">
+      <form class="filters stock" role="search" aria-label="Filter automations" onsubmit="return false;">
+        <div class="field field-search">
+          <label for="tpl-search">Search automations</label>
+          <input
+            id="tpl-search"
+            name="q"
+            type="search"
+            placeholder='Try "invoice" or "WhatsApp"…'
+            autocomplete="off"
+          />
+        </div>
+        <div class="field">
+          <label for="tpl-category">Category</label>
+          <select id="tpl-category" name="category">
+            <option value="">All categories</option>
+            {categories.map((cat) => <option value={cat}>{cat}</option>)}
+          </select>
+        </div>
+        <div class="field">
+          <label for="tpl-sort">Sort by</label>
+          <select id="tpl-sort" name="sort">
+            <option value="popular">Most popular</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="name">Name A to Z</option>
+          </select>
+        </div>
+      </form>
+
+      <div class="catalog-meta">
+        <span id="tpl-count">Showing {templates.length} of {templates.length} automations</span>
+        <span>All prices are one-time setup fees (fictional).</span>
       </div>
-      <div class="field">
-        <label for="tpl-category">Category</label>
-        <select id="tpl-category" name="category">
-          <option value="">All categories</option>
-          {categories.map((cat) => <option value={cat}>{cat}</option>)}
-        </select>
+
+      <div id="tpl-loading" class="loading-row" hidden>
+        <span class="spinner" aria-hidden="true"></span> Loading automations…
       </div>
-      <div class="field">
-        <label for="tpl-sort">Sort by</label>
-        <select id="tpl-sort" name="sort">
-          <option value="popular">Most popular</option>
-          <option value="price-asc">Price: low to high</option>
-          <option value="price-desc">Price: high to low</option>
-          <option value="name">Name A–Z</option>
-        </select>
+
+      <div id="templates-grid" class="templates-grid">
+        {templates.map((template) => <TemplateCard template={template} />)}
       </div>
-    </form>
 
-    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;">
-      <span id="tpl-count" style="font-size: 14px; color: var(--muted);">Showing {templates.length} of {templates.length} automations</span>
-      <span style="font-size: 13px; color: var(--muted);">All prices are one-time setup fees (fictional).</span>
-    </div>
+      <div id="tpl-empty" class="empty-state" hidden>
+        <h3>No automations match your search</h3>
+        <p>Try a different keyword or clear the filters to see all 12 templates.</p>
+        <button class="btn btn-secondary btn-sm" id="tpl-reset" type="button">Clear filters</button>
+      </div>
 
-    <div id="tpl-loading" class="loading-row" hidden>
-      <span class="spinner" aria-hidden="true"></span> Loading automations…
-    </div>
-
-    <div id="templates-grid" class="templates-grid">
-      {templates.map((template) => <TemplateCard template={template} />)}
-    </div>
-
-    <div id="tpl-empty" class="empty-state" hidden>
-      <span class="empty-icon" aria-hidden="true">🔍</span>
-      <h3>No automations match your search</h3>
-      <p>Try a different keyword or clear the filters to see all 12 templates.</p>
-      <button class="btn btn-secondary btn-sm" id="tpl-reset" type="button">Clear filters</button>
-    </div>
-
-    <div class="card" style="margin-top: 34px; text-align: center; padding: 28px 22px;">
-      <h2 style="font-size: 22px;">Don't see what you need?</h2>
-      <p style="color: var(--muted); max-width: 520px; margin: 0 auto 16px;">
-        Tell us what you want to automate and we will let you know if we can build it as a custom request.
-      </p>
-      <a class="btn btn-primary" href="/request">Send a custom request</a>
+      <div class="catalog-cta stock">
+        <div>
+          <h2>Don’t see what you need?</h2>
+          <p>Tell us what you want to automate and we will let you know if we can build it as a custom request.</p>
+        </div>
+        <a class="btn btn-primary" href="/request">Send a custom request</a>
+      </div>
     </div>
   </section>
 </Base>
