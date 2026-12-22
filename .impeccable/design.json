@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-23T06:05:00Z",
+  "title": "Design System: miAuto",
+  "extensions": {
+    "colorMeta": {
+      "pine-ink": {
+        "role": "primary",
+        "displayName": "Pine Ink",
+        "canonical": "#0e2a22",
+        "tonalRamp": [
+          "#071712",
+          "#0b1f19",
+          "#0e2a22",
+          "#173b31",
+          "#275447",
+          "#437368",
+          "#86a39b",
+          "#d7e2de"
+        ]
+      },
+      "pine-deep": {
+        "role": "primary",
+        "displayName": "Pine Deep",
+        "canonical": "#081d17",
+        "tonalRamp": [
+          "#04100c",
+          "#061611",
+          "#081d17",
+          "#112e25",
+          "#1d4337",
+          "#356255",
+          "#7f9a91",
+          "#d5dfdb"
+        ]
+      },
+      "forest": {
+        "role": "primary",
+        "displayName": "Forest",
+        "canonical": "#145f48",
+        "tonalRamp": [
+          "#08271d",
+          "#0c3a2c",
+          "#114c39",
+          "#145f48",
+          "#1c7a5d",
+          "#3f9c80",
+          "#8dc6b2",
+          "#d7ece4"
+        ]
+      },
+      "forest-deep": {
+        "role": "primary",
+        "displayName": "Forest Deep",
+        "canonical": "#0f4c3a",
+        "tonalRamp": [
+          "#071f18",
+          "#0a2f24",
+          "#0d3d2f",
+          "#0f4c3a",
+          "#17664f",
+          "#368873",
+          "#86b9a9",
+          "#d4e6e0"
+        ]
+      },
+      "citrus": {
+        "role": "secondary",
+        "displayName": "Citrus",
+        "canonical": "#d7f26b",
+        "tonalRamp": [
+          "#35410e",
+          "#55681a",
+          "#7c9728",
+          "#a9c941",
+          "#d7f26b",
+          "#e3f794",
+          "#eefabf",
+          "#f8fde5"
+        ]
+      },
+      "persimmon": {
+        "role": "secondary",
+        "displayName": "Persimmon",
+        "canonical": "#e4572e",
+        "tonalRamp": [
+          "#411507",
+          "#6a220c",
+          "#963114",
+          "#c2411d",
+          "#e4572e",
+          "#ee815f",
+          "#f6b19b",
+          "#fce2d8"
+        ]
+      },
+      "chalk": {
+        "role": "neutral",
+        "displayName": "Chalk",
+        "canonical": "#f4f5ef",
+        "tonalRamp": [
+          "#2c2e28",
+          "#50544b",
+          "#7b8075",
+          "#a7ada1",
+          "#ced2c8",
+          "#e4e6de",
+          "#f4f5ef",
+          "#fcfcfa"
+        ]
+      },
+      "sage-mist": {
+        "role": "neutral",
+        "displayName": "Sage Mist",
+        "canonical": "#e9ede3",
+        "tonalRamp": [
+          "#282d24",
+          "#4a5243",
+          "#6f7965",
+          "#96a18c",
+          "#bcc6b2",
+          "#d5dccd",
+          "#e9ede3",
+          "#f8faf5"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#2e3230",
+          "#555b58",
+          "#808784",
+          "#acb2af",
+          "#d2d6d4",
+          "#e8eae9",
+          "#f7f8f8",
+          "#ffffff"
+        ]
+      },
+      "ink-text": {
+        "role": "neutral",
+        "displayName": "Ink Text",
+        "canonical": "#12241e",
+        "tonalRamp": [
+          "#050a08",
+          "#0a1310",
+          "#0e1c17",
+          "#12241e",
+          "#22443a",
+          "#3f6a5d",
+          "#8da8a0",
+          "#d8e1de"
+        ]
+      },
+      "slate-moss": {
+        "role": "neutral",
+        "displayName": "Slate Moss",
+        "canonical": "#4d5f57",
+        "tonalRamp": [
+          "#1b231f",
+          "#2a3631",
+          "#3a4a43",
+          "#4d5f57",
+          "#647a70",
+          "#83998f",
+          "#b8c7c0",
+          "#dfe7e3"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#d9ded4",
+        "tonalRamp": [
+          "#282b27",
+          "#454a43",
+          "#666d64",
+          "#8b9489",
+          "#b3bcaf",
+          "#c8cfc4",
+          "#d9ded4",
+          "#f1f3ef"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Rule Strong",
+        "canonical": "#8a9b90",
+        "tonalRamp": [
+          "#202622",
+          "#353e37",
+          "#4e5b52",
+          "#67786e",
+          "#8a9b90",
+          "#a9b8af",
+          "#c9d3cd",
+          "#e9eeeb"
+        ]
+      },
+      "forest-wash": {
+        "role": "neutral",
+        "displayName": "Forest Wash",
+        "canonical": "#e3eddc",
+        "tonalRamp": [
+          "#253021",
+          "#404f39",
+          "#5f7254",
+          "#849a76",
+          "#b0c3a2",
+          "#cbd9c0",
+          "#e3eddc",
+          "#f5f9f1"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only; the second phrase is set in Citrus."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "Section and page titles, kept to one or two lines."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All body copy, navigation, buttons and form labels."
+      },
+      "data": {
+        "displayName": "Data Label",
+        "purpose": "Mono uppercase labels: badges, chips, run metadata, table headers and filter labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-sm",
+        "value": "0 1px 2px rgba(9, 33, 26, 0.06), 0 2px 8px -4px rgba(9, 33, 26, 0.1)",
+        "purpose": "Resting cards, filter bar and table wrappers."
+      },
+      {
+        "name": "shadow",
+        "value": "0 2px 4px rgba(9, 33, 26, 0.06), 0 18px 36px -20px rgba(9, 33, 26, 0.24)",
+        "purpose": "Card hover lift, mobile nav dropdown and featured pricing card."
+      },
+      {
+        "name": "shadow-hero",
+        "value": "0 30px 70px -28px rgba(0, 0, 0, 0.65)",
+        "purpose": "White hero run sheet against pine ink."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-quint",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Reveal and run-row entrance easing."
+      },
+      {
+        "name": "duration-fast",
+        "value": "150ms",
+        "purpose": "Link, button and control colour/border transitions."
+      },
+      {
+        "name": "duration-base",
+        "value": "180ms",
+        "purpose": "Button lift and card hover transitions."
+      },
+      {
+        "name": "duration-reveal",
+        "value": "500ms",
+        "purpose": "Hero run-sheet row entrance; disabled under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "600px"
+      },
+      {
+        "name": "md",
+        "value": "900px"
+      },
+      {
+        "name": "lg",
+        "value": "1000px"
+      },
+      {
+        "name": "container",
+        "value": "1160px"
+      }
+    ],
+    "focus": [
+      {
+        "name": "focus-ring",
+        "value": "3px solid #e4572e",
+        "offset": "2px",
+        "purpose": "Keyboard focus outline on every interactive control."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Forest action button on light surfaces.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Browse templates</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border: 1px solid transparent; border-radius: 10px; background: #145f48; color: #ffffff; font-family: Onest, system-ui, sans-serif; font-size: 15px; font-weight: 600; line-height: 1.2; text-decoration: none; cursor: pointer; box-shadow: 0 1px 2px rgba(9, 33, 26, 0.2), 0 10px 20px -12px rgba(20, 97, 74, 0.6); transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease; } .ds-btn-primary:hover { background: #0f4c3a; transform: translateY(-1px); } .ds-btn-primary:active { transform: translateY(0); } .ds-btn-primary:focus-visible { outline: 3px solid #e4572e; outline-offset: 2px; } .ds-btn-primary[disabled] { opacity: 0.55; cursor: not-allowed; transform: none; }"
+    },
+    {
+      "name": "Citrus Button",
+      "kind": "button",
+      "refersTo": "button-citrus",
+      "description": "Primary action placed on pine ink; the only solid citrus action in a viewport.",
+      "html": "<button class=\"ds-btn-citrus\" type=\"button\">Browse templates</button>",
+      "css": ".ds-btn-citrus { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border: 1px solid transparent; border-radius: 10px; background: #d7f26b; color: #081d17; font-family: Onest, system-ui, sans-serif; font-size: 15px; font-weight: 700; line-height: 1.2; cursor: pointer; box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.7); transition: background-color 150ms ease, transform 150ms ease; } .ds-btn-citrus:hover { background: #e6fa96; transform: translateY(-1px); } .ds-btn-citrus:active { transform: translateY(0); } .ds-btn-citrus:focus-visible { outline: 3px solid #e4572e; outline-offset: 2px; } .ds-btn-citrus[disabled] { opacity: 0.55; cursor: not-allowed; transform: none; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Paper button with a strong hairline border for supporting actions.",
+      "html": "<button class=\"ds-btn-secondary\" type=\"button\">See how it works</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border: 1px solid #8a9b90; border-radius: 10px; background: #ffffff; color: #12241e; font-family: Onest, system-ui, sans-serif; font-size: 15px; font-weight: 600; line-height: 1.2; cursor: pointer; transition: border-color 150ms ease, color 150ms ease, transform 150ms ease; } .ds-btn-secondary:hover { border-color: #145f48; color: #145f48; transform: translateY(-1px); } .ds-btn-secondary:active { transform: translateY(0); } .ds-btn-secondary:focus-visible { outline: 3px solid #e4572e; outline-offset: 2px; } .ds-btn-secondary[disabled] { opacity: 0.55; cursor: not-allowed; transform: none; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Form field with a strong hairline and forest focus halo.",
+      "html": "<label class=\"ds-field\"><span>Email address</span><input class=\"ds-input\" type=\"email\" placeholder=\"you@business.com\" /></label>",
+      "css": ".ds-field { display: block; font-family: Onest, system-ui, sans-serif; } .ds-field > span { display: block; margin-bottom: 6px; color: #12241e; font-size: 14px; font-weight: 600; } .ds-input { box-sizing: border-box; width: 100%; padding: 11px 13px; border: 1px solid #8a9b90; border-radius: 10px; background: #ffffff; color: #12241e; font-family: Onest, system-ui, sans-serif; font-size: 15px; transition: border-color 150ms ease, box-shadow 150ms ease; } .ds-input::placeholder { color: #5f7168; } .ds-input:focus { outline: none; border-color: #145f48; box-shadow: 0 0 0 3px rgba(20, 95, 72, 0.2); } .ds-input:focus-visible { outline: 3px solid #e4572e; outline-offset: 2px; } .ds-input:disabled { opacity: 0.6; cursor: not-allowed; }"
+    },
+    {
+      "name": "Content Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Flat white content surface with a hairline border and small offset shadow.",
+      "html": "<article class=\"ds-card\"><h3>Invoice Reminder Chaser</h3><p>Politely chase unpaid invoices so you don't have to.</p></article>",
+      "css": ".ds-card { box-sizing: border-box; padding: 24px; border: 1px solid #d9ded4; border-radius: 16px; background: #ffffff; color: #12241e; font-family: Onest, system-ui, sans-serif; box-shadow: 0 1px 2px rgba(9, 33, 26, 0.06), 0 2px 8px -4px rgba(9, 33, 26, 0.1); } .ds-card h3 { margin: 0 0 8px; font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-size: 19px; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; } .ds-card p { margin: 0; color: #4d5f57; font-size: 14.5px; line-height: 1.55; }"
+    },
+    {
+      "name": "Status Chip",
+      "kind": "chip",
+      "refersTo": "status-chip",
+      "description": "Mono rectangular status marker used in run logs, tables and requests.",
+      "html": "<span class=\"ds-status ds-status-success\">Success</span>",
+      "css": ".ds-status { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 6px; font-family: 'DM Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.03em; line-height: 1.5; text-transform: capitalize; white-space: nowrap; } .ds-status-success { background: #dff3e6; color: #0f5b38; } .ds-status-running { background: #fbf0cf; color: #7a4a06; } .ds-status-failed { background: #fde3db; color: #9b2c14; }"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "description": "Sticky 68px header with brand mark, current-page pill and theme toggle.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-brand\" href=\"#\"><span class=\"ds-brand-mark\">m</span><span>mi<em>Auto</em></span></a><nav class=\"ds-nav\" aria-label=\"Primary\"><a href=\"#\" aria-current=\"page\">Home</a><a href=\"#\">Templates</a><a href=\"#\">Blog</a></nav></header>",
+      "css": ".ds-header { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; padding: 0 24px; border-bottom: 1px solid #d9ded4; background: #f4f5ef; font-family: Onest, system-ui, sans-serif; } .ds-brand { display: inline-flex; align-items: center; gap: 10px; color: #12241e; font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-size: 21px; font-weight: 700; letter-spacing: -0.025em; text-decoration: none; } .ds-brand-mark { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: #145f48; color: #ffffff; font-size: 17px; line-height: 1; } .ds-brand em { color: #145f48; font-style: normal; } .ds-nav { display: flex; align-items: center; gap: 2px; } .ds-nav a { padding: 8px 11px; border-radius: 8px; color: #12241e; font-size: 14.5px; font-weight: 500; text-decoration: none; } .ds-nav a:hover { background: #e9ede3; } .ds-nav a[aria-current=\"page\"] { background: #e3eddc; color: #145f48; font-weight: 600; } .ds-nav a:focus-visible { outline: 3px solid #e4572e; outline-offset: 2px; }"
+    },
+    {
+      "name": "Run Sheet Panel",
+      "kind": "custom",
+      "refersTo": "run-sheet",
+      "description": "Signature proof object on the pine hero: a white live run log with citrus tag, mono header, four rows and a tabular run total.",
+      "html": "<div class=\"ds-run-sheet\"><span class=\"ds-run-tag\">Automation · Live</span><div class=\"ds-run-head\"><span>Run log</span><span>Today · 09:42</span></div><ul class=\"ds-run-list\"><li><span class=\"ds-run-icon\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z\"/></svg></span><span class=\"ds-run-text\"><strong>WhatsApp Auto-Reply</strong><span>WhatsApp message · 2.4s</span></span><span class=\"ds-status ds-status-success\">Success</span></li></ul><div class=\"ds-run-foot\"><span class=\"ds-run-total\"><strong>128</strong><span>runs today</span></span><span class=\"ds-run-ready\">All systems operational</span></div></div>",
+      "css": ".ds-run-sheet { position: relative; box-sizing: border-box; padding: 22px 22px 18px; border-radius: 18px; background: #ffffff; color: #12241e; font-family: Onest, system-ui, sans-serif; box-shadow: 0 30px 70px -28px rgba(0, 0, 0, 0.65); } .ds-run-tag { position: absolute; top: -13px; right: 22px; padding: 6px 10px; border-radius: 6px; background: #d7f26b; color: #0b211a; font-family: 'DM Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; } .ds-run-head { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #e3e8df; color: #5a6c63; font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; } .ds-run-list { margin: 0; padding: 0; list-style: none; } .ds-run-list li { display: grid; grid-template-columns: 38px 1fr auto; gap: 12px; align-items: center; padding: 13px 0; border-bottom: 1px solid #edf0e9; } .ds-run-icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: #eef4ea; color: #14614a; } .ds-run-text strong { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.3; } .ds-run-text span { display: block; margin-top: 2px; color: #5a6c63; font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; } .ds-run-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 16px; } .ds-run-total strong { display: block; font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-size: 32px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; } .ds-run-total span { display: block; margin-top: 3px; color: #5a6c63; font-size: 12px; } .ds-run-ready { color: #14614a; font-size: 12.5px; font-weight: 600; } .ds-status { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 6px; font-family: 'DM Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; line-height: 1.5; text-transform: capitalize; white-space: nowrap; } .ds-status-success { background: #dff3e6; color: #0f5b38; } .ds-run-sheet a:focus-visible, .ds-run-sheet button:focus-visible { outline: 3px solid #e4572e; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Operations Ledger",
+    "overview": "miAuto presents small-business automation as a live working record rather than a promise. The landing opens on a deep pine band with an authored white run-log sheet: four named templates, their triggers, durations, statuses, a daily run count and an operational line. The automation is the proof, so it sits in the first viewport instead of a stock photograph or abstract illustration.\n\nThe rest of the site reads like a well-kept ledger. Chalk-sage paper grounds carry flat white cards with single hairline borders and no decorative gradient fills. Headlines use Bricolage Grotesque with tight tracking; Onest carries readable body copy; DM Mono marks anything that behaves like data — timestamps, categories, prices' qualifiers, column headers and run metadata. Citrus is reserved for the main action and the closing band; persimmon marks step numbers, chart highlights and focus rings.\n\nThe system explicitly rejects the baseline's purple-gradient SaaS hero, stock dashboard photo, oversized soft cards and scroll-hidden content. Light and dark themes share the same hierarchy, and all copy remains the plain, practical voice of the product.",
+    "keyCharacteristics": [
+      "Deep pine ink bands (#0e2a22, #081d17) against chalk-sage paper (#f4f5ef, #e9ede3) and white surfaces.",
+      "Citrus (#d7f26b) action colour used sparingly: hero primary button, active price badge, closing CTA band.",
+      "Flat bordered cards with 16px radius, 1px hairline borders and offset-only shadows.",
+      "Bricolage Grotesque display, Onest body, DM Mono data labels.",
+      "Authored 24px stroke SVG icons for every template, feature and utility control."
+    ],
+    "rules": [
+      {
+        "name": "The Proof Ground Rule",
+        "body": "Deep pine is for evidence and closing — the hero run sheet, the featured plan, the footer and the final CTA — not for ordinary content sections. Body content stays on paper or chalk-sage.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Citrus Rule",
+        "body": "No viewport carries more than one solid citrus call to action. Citrus marks the next step; if everything is citrus, nothing is.",
+        "section": "colors"
+      },
+      {
+        "name": "The Flat Ledger Rule",
+        "body": "If a surface sits inside another card, it does not get its own border, radius and shadow; use a hairline rule or tonal wash instead.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the pine-ink hero and footer as the only full-bleed dark bands in light mode, with the white run sheet as the focal proof object.",
+      "Do use --radius (16px) for content cards and --radius-sm (10px) for controls, badges at --radius-xs (6px).",
+      "Do set prices, run totals, step numerals and dashboard statistics in Bricolage Grotesque with font-variant-numeric: tabular-nums.",
+      "Do use DM Mono uppercase for data labels, category badges, status chips and table headers, and Onest for every sentence of body copy.",
+      "Do keep buttons at 12px × 20px padding with 10px radius, and the 3px Persimmon :focus-visible outline on all interactive elements.",
+      "Do verify colour contrast to WCAG AA in both themes; --muted Slate Moss is tuned for ≥5.7:1 on Chalk, Sage Mist and Paper."
+    ],
+    "donts": [
+      "Don't use gradient text, purple/pink accents, the legacy --purple/--grad aliases for new work, or decorative grid-line hero overlays.",
+      "Don't bring back emoji or Unicode glyphs as interface icons; add a path to src/components/Icon.astro and render it at 24px viewBox with 1.75 stroke.",
+      "Don't hide content behind scroll-triggered .reveal opacity; content is visible by default in full-page captures and without JavaScript.",
+      "Don't add bordered cards inside cards, left-border blockquote side tabs, or blurred glow shadows; use hairline rules and tonal washes.",
+      "Don't use solid citrus for more than one primary action per viewport, or for text on paper (it fails contrast).",
+      "Don't use non-round offset-free shadows or pure black; shadows are tinted with rgba(9, 33, 26, …) in light mode."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "3a81e106b9c699318c81391785a86234422d70d3ff843862027a214c6d370e8e"
+  }
+}
