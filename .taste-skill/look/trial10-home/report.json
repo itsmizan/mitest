@@ -1,0 +1,719 @@
+{
+ "format": "taste-look/1",
+ "kind": "software",
+ "views": [
+  {
+   "height": 900,
+   "width": 1440,
+   "reduced": false,
+   "scroll": 4914,
+   "firstBytes": 75461,
+   "samples": 166,
+   "shape": {
+    "type": [
+     57,
+     600,
+     104,
+     -15
+    ],
+    "fill": [
+     14,
+     90,
+     74
+    ],
+    "bands": [
+     69,
+     780,
+     1345,
+     2042,
+     2604,
+     3338,
+     4384,
+     5132
+    ],
+    "heading": [
+     11,
+     24,
+     39,
+     20
+    ],
+    "media": null,
+    "action": [
+     11,
+     58,
+     11,
+     5
+    ],
+    "rhythm": [
+     79,
+     63,
+     77,
+     62,
+     82,
+     116
+    ],
+    "tones": [
+     30,
+     30,
+     30,
+     30,
+     30,
+     29,
+     28,
+     25,
+     27,
+     30,
+     30,
+     30,
+     29,
+     27,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30
+    ],
+    "accent": null
+   },
+   "controls": 39,
+   "findings": [
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > h1:nth-of-type(1)",
+     "what": "3 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#how-it-works > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "#features > div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "3 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#features > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "section:nth-of-type(5) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "ordinal",
+     "where": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Drop decorative section numbers."
+    },
+    {
+     "level": "review",
+     "code": "ordinal",
+     "where": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(1)",
+     "what": "Drop decorative section numbers."
+    },
+    {
+     "level": "review",
+     "code": "ordinal",
+     "where": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > span:nth-of-type(1)",
+     "what": "Drop decorative section numbers."
+    },
+    {
+     "level": "review",
+     "code": "triplet",
+     "where": "#features > div:nth-of-type(1) > div:nth-of-type(2)",
+     "what": "Three equal blocks. Could the work or a comparison explain this better?"
+    },
+    {
+     "level": "review",
+     "code": "triplet",
+     "where": "#pricing > div:nth-of-type(1) > div:nth-of-type(2)",
+     "what": "Three equal blocks. Could the work or a comparison explain this better?"
+    },
+    {
+     "level": "review",
+     "code": "busy-opening",
+     "where": "page",
+     "what": "36 visible text groups up front. Group the offer. Move controls to the demo."
+    }
+   ],
+   "counts": {
+    "headline": 2,
+    "eyebrow": 9,
+    "ordinal": 3,
+    "triplet": 2,
+    "busy-opening": 1
+   },
+   "inspectMs": 1090,
+   "image": "desktop.jpg",
+   "frames": [
+    0,
+    447,
+    893,
+    1340,
+    1787,
+    2234,
+    2680,
+    3127,
+    3574,
+    4021,
+    4467,
+    4914
+   ],
+   "elapsedMs": 1869
+  },
+  {
+   "height": 844,
+   "width": 390,
+   "reduced": false,
+   "scroll": 7496,
+   "firstBytes": 5226,
+   "samples": 159,
+   "shape": {
+    "type": [
+     39,
+     600,
+     104,
+     -15
+    ],
+    "fill": [
+     14,
+     90,
+     74
+    ],
+    "bands": [
+     69,
+     1316,
+     2109,
+     2909,
+     3650,
+     4616,
+     6319,
+     7113
+    ],
+    "heading": [
+     5,
+     13,
+     90,
+     19
+    ],
+    "media": null,
+    "action": [
+     5,
+     50,
+     90,
+     5
+    ],
+    "rhythm": [
+     148,
+     94,
+     95,
+     88,
+     114,
+     202
+    ]
+   },
+   "controls": 33,
+   "findings": [
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > h1:nth-of-type(1)",
+     "what": "4 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#how-it-works > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#features > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "section:nth-of-type(5) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "ordinal",
+     "where": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Drop decorative section numbers."
+    },
+    {
+     "level": "review",
+     "code": "ordinal",
+     "where": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(1)",
+     "what": "Drop decorative section numbers."
+    },
+    {
+     "level": "review",
+     "code": "ordinal",
+     "where": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > span:nth-of-type(1)",
+     "what": "Drop decorative section numbers."
+    },
+    {
+     "level": "review",
+     "code": "triplet",
+     "where": "#features > div:nth-of-type(1) > div:nth-of-type(2)",
+     "what": "Three equal blocks. Could the work or a comparison explain this better?"
+    },
+    {
+     "level": "review",
+     "code": "triplet",
+     "where": "#pricing > div:nth-of-type(1) > div:nth-of-type(2)",
+     "what": "Three equal blocks. Could the work or a comparison explain this better?"
+    },
+    {
+     "level": "review",
+     "code": "scattered-copy",
+     "where": "#main > section:nth-of-type(1)",
+     "what": "13 small text groups spread across the opening. Use one paragraph by the title. Move labels to the next view."
+    }
+   ],
+   "counts": {
+    "headline": 1,
+    "eyebrow": 9,
+    "ordinal": 3,
+    "triplet": 2,
+    "scattered-copy": 1
+   },
+   "inspectMs": 1050,
+   "image": "phone.jpg",
+   "frames": [
+    0,
+    681,
+    1363,
+    2044,
+    2726,
+    3407,
+    4089,
+    4770,
+    5452,
+    6133,
+    6815,
+    7496
+   ],
+   "elapsedMs": 1704
+  },
+  {
+   "height": 768,
+   "width": 1024,
+   "reduced": false,
+   "scroll": 4595,
+   "firstBytes": 5226,
+   "samples": 166,
+   "shape": {
+    "type": [
+     43,
+     600,
+     104,
+     -15
+    ],
+    "fill": [
+     14,
+     90,
+     74
+    ],
+    "heading": [
+     2,
+     27,
+     49,
+     17
+    ],
+    "media": null,
+    "action": [
+     2,
+     62,
+     16,
+     6
+    ],
+    "rhythm": [
+     87,
+     68,
+     80,
+     67,
+     88,
+     128
+    ]
+   },
+   "controls": 39,
+   "findings": [
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > h1:nth-of-type(1)",
+     "what": "3 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#how-it-works > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#features > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "section:nth-of-type(5) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "ordinal",
+     "where": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Drop decorative section numbers."
+    },
+    {
+     "level": "review",
+     "code": "ordinal",
+     "where": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(1)",
+     "what": "Drop decorative section numbers."
+    },
+    {
+     "level": "review",
+     "code": "ordinal",
+     "where": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > span:nth-of-type(1)",
+     "what": "Drop decorative section numbers."
+    },
+    {
+     "level": "review",
+     "code": "triplet",
+     "where": "#features > div:nth-of-type(1) > div:nth-of-type(2)",
+     "what": "Three equal blocks. Could the work or a comparison explain this better?"
+    },
+    {
+     "level": "review",
+     "code": "triplet",
+     "where": "#pricing > div:nth-of-type(1) > div:nth-of-type(2)",
+     "what": "Three equal blocks. Could the work or a comparison explain this better?"
+    },
+    {
+     "level": "review",
+     "code": "busy-opening",
+     "where": "page",
+     "what": "34 visible text groups up front. Group the offer. Move controls to the demo."
+    }
+   ],
+   "counts": {
+    "headline": 1,
+    "eyebrow": 9,
+    "ordinal": 3,
+    "triplet": 2,
+    "busy-opening": 1
+   },
+   "inspectMs": 1044,
+   "image": "1024x768.jpg",
+   "elapsedMs": 1090
+  },
+  {
+   "height": 1024,
+   "width": 768,
+   "reduced": false,
+   "scroll": 5763,
+   "firstBytes": 5226,
+   "samples": 160,
+   "shape": {
+    "type": [
+     39,
+     600,
+     104,
+     -15
+    ],
+    "fill": [
+     14,
+     90,
+     74
+    ],
+    "heading": [
+     3,
+     12,
+     94,
+     8
+    ],
+    "media": null,
+    "action": [
+     3,
+     33,
+     21,
+     4
+    ],
+    "rhythm": [
+     97,
+     49,
+     69,
+     60,
+     77,
+     165
+    ]
+   },
+   "controls": 34,
+   "findings": [
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#how-it-works > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#features > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "section:nth-of-type(5) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "ordinal",
+     "where": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Drop decorative section numbers."
+    },
+    {
+     "level": "review",
+     "code": "ordinal",
+     "where": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(1)",
+     "what": "Drop decorative section numbers."
+    },
+    {
+     "level": "review",
+     "code": "ordinal",
+     "where": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > span:nth-of-type(1)",
+     "what": "Drop decorative section numbers."
+    },
+    {
+     "level": "review",
+     "code": "triplet",
+     "where": "#features > div:nth-of-type(1) > div:nth-of-type(2)",
+     "what": "Three equal blocks. Could the work or a comparison explain this better?"
+    },
+    {
+     "level": "review",
+     "code": "triplet",
+     "where": "#pricing > div:nth-of-type(1) > div:nth-of-type(2)",
+     "what": "Three equal blocks. Could the work or a comparison explain this better?"
+    },
+    {
+     "level": "review",
+     "code": "scattered-copy",
+     "where": "#main > section:nth-of-type(1)",
+     "what": "24 small text groups spread across the opening. Use one paragraph by the title. Move labels to the next view."
+    }
+   ],
+   "counts": {
+    "eyebrow": 9,
+    "ordinal": 3,
+    "triplet": 2,
+    "scattered-copy": 1
+   },
+   "inspectMs": 1018,
+   "image": "768x1024.jpg",
+   "elapsedMs": 1050
+  },
+  {
+   "height": 720,
+   "width": 320,
+   "reduced": true,
+   "scroll": 8235,
+   "firstBytes": 5226,
+   "samples": 159,
+   "shape": {
+    "type": [
+     35,
+     600,
+     104,
+     -15
+    ],
+    "fill": [
+     14,
+     90,
+     74
+    ],
+    "heading": [
+     6,
+     15,
+     88,
+     20
+    ],
+    "media": null,
+    "action": [
+     6,
+     60,
+     88,
+     6
+    ],
+    "rhythm": [
+     196,
+     113,
+     122,
+     117,
+     149,
+     245
+    ]
+   },
+   "controls": 33,
+   "findings": [
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > h1:nth-of-type(1)",
+     "what": "4 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#how-it-works > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "#features > div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "3 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#features > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "section:nth-of-type(5) > div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1)",
+     "what": "3 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "section:nth-of-type(5) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "ordinal",
+     "where": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Drop decorative section numbers."
+    },
+    {
+     "level": "review",
+     "code": "ordinal",
+     "where": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(1)",
+     "what": "Drop decorative section numbers."
+    },
+    {
+     "level": "review",
+     "code": "ordinal",
+     "where": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > span:nth-of-type(1)",
+     "what": "Drop decorative section numbers."
+    },
+    {
+     "level": "review",
+     "code": "triplet",
+     "where": "#features > div:nth-of-type(1) > div:nth-of-type(2)",
+     "what": "Three equal blocks. Could the work or a comparison explain this better?"
+    },
+    {
+     "level": "review",
+     "code": "triplet",
+     "where": "#pricing > div:nth-of-type(1) > div:nth-of-type(2)",
+     "what": "Three equal blocks. Could the work or a comparison explain this better?"
+    },
+    {
+     "level": "review",
+     "code": "scattered-copy",
+     "where": "#main > section:nth-of-type(1)",
+     "what": "9 small text groups spread across the opening. Use one paragraph by the title. Move labels to the next view."
+    }
+   ],
+   "counts": {
+    "headline": 3,
+    "eyebrow": 9,
+    "ordinal": 3,
+    "triplet": 2,
+    "scattered-copy": 1
+   },
+   "inspectMs": 153,
+   "image": "320x720.jpg",
+   "reflow": [
+    {
+     "standard": 16,
+     "root": 16,
+     "extra": 0
+    },
+    {
+     "standard": 20,
+     "root": 20,
+     "extra": 0
+    },
+    {
+     "standard": 32,
+     "root": 32,
+     "extra": 1
+    }
+   ],
+   "elapsedMs": 372
+  }
+ ],
+ "readyMs": 216,
+ "sampledMs": 6302,
+ "elapsedMs": 6587,
+ "page": "page.jpg",
+ "overview": "overview.jpg"
+}
