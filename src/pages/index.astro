@@ -1,6 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
 import templates from '../data/templates.json';
+import Faq from '../components/react/faq';
+import { Card } from '../components/ui/card';
+import { Badge } from '../components/ui/badge';
+import { LinkButton } from '../components/LinkButton';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '../components/ui/table';
 
 const popular = [...templates].sort((a, b) => b.popularity - a.popularity).slice(0, 3);
 
@@ -127,15 +139,27 @@ const faqs = [
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <span class="hero-badge">✨ AI-powered automation for small businesses</span>
+        <Badge
+          variant="outline"
+          className="mb-[18px] h-auto w-fit border-white/30 bg-white/10 px-3.5 py-1.5 text-[13px] font-bold text-white backdrop-blur hover:bg-white/15"
+        >✨ AI-powered automation for small businesses</Badge>
         <h1>Automate the busywork. <span class="gradient-text">Grow your business on autopilot.</span></h1>
         <p class="hero-sub">
           miAuto gives small businesses ready-made automations for WhatsApp replies, invoices, order updates
           and reports. Pick a template, send a request, and watch it run.
         </p>
         <div class="hero-ctas">
-          <a class="btn btn-primary" href="/templates">Browse templates</a>
-          <a class="btn btn-secondary" href="#how-it-works">See how it works</a>
+          <LinkButton
+            href="/templates"
+            size="lg"
+            className="h-11 bg-white px-5 text-[15px] text-[#4c1d95] hover:bg-white/90 max-sm:w-full"
+          >Browse templates</LinkButton>
+          <LinkButton
+            href="#how-it-works"
+            variant="outline"
+            size="lg"
+            className="h-11 border-white/50 bg-white/10 px-5 text-[15px] text-white hover:bg-white/20 hover:text-white max-sm:w-full"
+          >See how it works</LinkButton>
         </div>
         <div class="hero-meta">
           <span>✓ No code required</span>
@@ -172,22 +196,23 @@ const faqs = [
           popular.map((t) => (
             <a
               href={`/templates/${t.slug}`}
-              class="card feature-card reveal"
-              style="text-decoration: none; color: inherit; display: block;"
+              class="block text-inherit no-underline"
             >
-              <span class="feature-icon" aria-hidden="true">{t.icon}</span>
-              <h3>{t.name}</h3>
-              <p>{t.tagline}</p>
-              <p style="margin-top: 12px; font-weight: 700; color: var(--purple);">
-                ${t.price} {t.billing} →
-              </p>
+              <Card className="reveal h-full gap-3 p-6 transition-transform hover:-translate-y-1 hover:shadow-lg">
+                <span class="feature-icon" aria-hidden="true">{t.icon}</span>
+                <h3 class="m-0 text-xl font-semibold">{t.name}</h3>
+                <p class="m-0 text-[15px] text-muted-foreground">{t.tagline}</p>
+                <p class="m-0 mt-2 font-bold text-primary">
+                  ${t.price} {t.billing} →
+                </p>
+              </Card>
             </a>
           ))
         }
       </div>
-      <p style="text-align: center; margin-top: 22px;">
-        <a class="btn btn-secondary" href="/templates">View all 12 automations</a>
-      </p>
+      <div class="mt-6 text-center">
+        <LinkButton href="/templates" variant="outline">View all 12 automations</LinkButton>
+      </div>
     </div>
   </section>
 
@@ -202,11 +227,11 @@ const faqs = [
       <div class="steps">
         {
           steps.map((step, i) => (
-            <div class="card step reveal">
+            <Card className="reveal items-center gap-2 p-6 text-center">
               <div class="step-num">{i + 1}</div>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-            </div>
+              <h3 class="text-lg font-semibold">{step.title}</h3>
+              <p class="m-0 text-[15px] text-muted-foreground">{step.text}</p>
+            </Card>
           ))
         }
       </div>
@@ -224,11 +249,11 @@ const faqs = [
       <div class="grid-3">
         {
           features.map((f) => (
-            <div class="card feature-card reveal">
+            <Card className="reveal gap-2 p-6 transition-transform hover:-translate-y-1 hover:shadow-md">
               <span class="feature-icon" aria-hidden="true">{f.icon}</span>
-              <h3>{f.title}</h3>
-              <p>{f.text}</p>
-            </div>
+              <h3 class="text-lg font-semibold">{f.title}</h3>
+              <p class="m-0 text-[15px] text-muted-foreground">{f.text}</p>
+            </Card>
           ))
         }
       </div>
@@ -246,7 +271,7 @@ const faqs = [
       <div class="grid-3">
         {
           testimonials.map((t) => (
-            <div class="card testimonial reveal">
+            <Card className="testimonial reveal gap-3.5 p-6">
               <div class="stars" aria-hidden="true">★★★★★</div>
               <blockquote>“{t.quote}”</blockquote>
               <div class="testimonial-person">
@@ -256,7 +281,7 @@ const faqs = [
                   <span>{t.role}</span>
                 </div>
               </div>
-            </div>
+            </Card>
           ))
         }
       </div>
@@ -275,8 +300,12 @@ const faqs = [
       <div class="pricing-grid">
         {
           pricing.map((plan) => (
-            <div class={`card price-card reveal ${plan.featured ? 'featured' : ''}`}>
-              {plan.featured && <span class="price-badge">Most popular</span>}
+            <Card className={`price-card reveal gap-0 p-7 ${plan.featured ? 'featured' : ''}`}>
+              {plan.featured && (
+                <Badge
+                  className="price-badge bg-[linear-gradient(90deg,#7c3aed,#ec4899)] text-white"
+                >Most popular</Badge>
+              )}
               <h3>{plan.name}</h3>
               <p class="plan-note">{plan.note}</p>
               <div class="price">{plan.price} <small>{plan.period}</small></div>
@@ -285,31 +314,35 @@ const faqs = [
                   <li><span class="tick" aria-hidden="true">✓</span> {feat}</li>
                 ))}
               </ul>
-              <a class={`btn ${plan.featured ? 'btn-primary' : 'btn-secondary'}`} href={plan.href}>{plan.cta}</a>
-            </div>
+              <LinkButton
+                href={plan.href}
+                variant={plan.featured ? 'default' : 'outline'}
+                className="mt-auto w-full"
+              >{plan.cta}</LinkButton>
+            </Card>
           ))
         }
       </div>
 
-      <div class="card table-wrap" style="margin-top: 26px; padding: 10px 20px;">
-        <table class="data-table" aria-label="Plan comparison">
-          <thead>
-            <tr>
-              <th>Feature</th>
-              <th>Starter</th>
-              <th>Growth</th>
-              <th>Scale</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Active automations</td><td>1</td><td>5</td><td>Unlimited</td></tr>
-            <tr><td>Runs per month</td><td>100</td><td>5,000</td><td>50,000</td></tr>
-            <tr><td>Team members</td><td>1</td><td>3</td><td>10</td></tr>
-            <tr><td>Support</td><td>Email</td><td>Priority email</td><td>Priority + onboarding call</td></tr>
-            <tr><td>API access and webhooks</td><td>—</td><td>—</td><td>✓</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <Card className="table-wrap mt-7 gap-0 p-2">
+        <Table className="data-table" aria-label="Plan comparison">
+          <TableHeader>
+            <TableRow>
+              <TableHead>Feature</TableHead>
+              <TableHead>Starter</TableHead>
+              <TableHead>Growth</TableHead>
+              <TableHead>Scale</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableRow><TableCell>Active automations</TableCell><TableCell>1</TableCell><TableCell>5</TableCell><TableCell>Unlimited</TableCell></TableRow>
+            <TableRow><TableCell>Runs per month</TableCell><TableCell>100</TableCell><TableCell>5,000</TableCell><TableCell>50,000</TableCell></TableRow>
+            <TableRow><TableCell>Team members</TableCell><TableCell>1</TableCell><TableCell>3</TableCell><TableCell>10</TableCell></TableRow>
+            <TableRow><TableCell>Support</TableCell><TableCell>Email</TableCell><TableCell>Priority email</TableCell><TableCell>Priority + onboarding call</TableCell></TableRow>
+            <TableRow><TableCell>API access and webhooks</TableCell><TableCell>—</TableCell><TableCell>—</TableCell><TableCell>✓</TableCell></TableRow>
+          </TableBody>
+        </Table>
+      </Card>
     </div>
   </section>
 
@@ -322,35 +355,20 @@ const faqs = [
         <p>Still have questions? <a href="/contact">Get in touch</a> and we will help.</p>
       </div>
 
-      <div class="faq-list">
-        {
-          faqs.map((item, i) => (
-            /* Deliberate a11y gap: the question is a clickable div, not a button, so it is not keyboard focusable. */
-            <div class={`faq-item ${i === 0 ? 'open' : ''}`}>
-              <div class="faq-q">
-                <span>{item.q}</span>
-                <span class="chev" aria-hidden="true">▾</span>
-              </div>
-              <div class="faq-a">
-                <p style="margin: 0;">{item.a}</p>
-              </div>
-            </div>
-          ))
-        }
-      </div>
+      <Faq items={faqs} client:load />
     </div>
   </section>
 
   <!-- Closing CTA -->
   <section class="section-tight">
     <div class="container">
-      <div class="card" style="text-align: center; padding: 40px 24px; background: var(--grad); color: #fff; border: 0;">
+      <Card className="items-center gap-2 border-0 bg-[linear-gradient(135deg,#667eea_0%,#764ba2_100%)] p-10 text-center text-white ring-0">
         <h2 style="font-size: clamp(24px, 3.4vw, 34px); color: #fff;">Ready to reclaim your time?</h2>
         <p style="max-width: 520px; margin: 0 auto 20px; opacity: 0.92;">
           Pick an automation from the library and send us a request today. Your future self will thank you.
         </p>
-        <a class="btn" href="/templates" style="background: #fff; color: #4c1d95;">Find your automation</a>
-      </div>
+        <LinkButton href="/templates" className="bg-white text-[#4c1d95] hover:bg-white/90">Find your automation</LinkButton>
+      </Card>
     </div>
   </section>
 </Base>

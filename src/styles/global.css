@@ -80,6 +80,13 @@
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
 
+/* Keep the HTML hidden attribute authoritative over utility display classes. */
+[hidden] { display: none !important; }
+
+/* Baseline styles live in the components layer so shadcn/ui Tailwind utilities
+   (utilities layer) can override them where a component is applied. */
+@layer components {
+
 * { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
@@ -207,9 +214,9 @@ p { margin: 0 0 12px; }
 .nav-links a[aria-current="page"] { color: var(--purple); border-bottom-color: var(--purple); }
 .nav-actions { display: flex; align-items: center; gap: 10px; }
 .nav-auth { display: flex; align-items: center; gap: 8px; }
-.nav-auth .auth-in { display: none; }
-body.is-logged-in .nav-auth .auth-in { display: inline-flex; }
-body.is-logged-in .nav-auth .auth-out { display: none; }
+.nav-auth .auth-in { display: none !important; }
+body.is-logged-in .nav-auth .auth-in { display: inline-flex !important; }
+body.is-logged-in .nav-auth .auth-out { display: none !important; }
 .theme-toggle {
   width: 38px;
   height: 38px;
@@ -651,7 +658,7 @@ body.is-logged-in .nav-auth .auth-out { display: none; }
 }
 .field.invalid input,
 .field.invalid select,
-.field.invalid textarea { border-color: var(--danger); }
+.field.invalid textarea { border-color: var(--danger) !important; }
 .field .error-msg { display: none; color: var(--danger); font-size: 13px; margin-top: 5px; }
 .field.invalid .error-msg { display: block; }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
@@ -1026,6 +1033,8 @@ input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--purple);
   .reveal { opacity: 1; transform: none; transition: none; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+} /* @layer components */
 
 @theme inline {
   --font-heading: var(--font-sans);

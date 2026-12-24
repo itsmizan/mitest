@@ -1,5 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import { Card } from '../components/ui/card';
+import { Input } from '../components/ui/input';
+import { Label } from '../components/ui/label';
+import { Button } from '../components/ui/button';
+import { Alert, AlertDescription } from '../components/ui/alert';
 ---
 
 <Base
@@ -8,7 +13,7 @@ import Base from '../layouts/Base.astro';
   page="login"
 >
   <div class="auth-wrap">
-    <div class="card auth-card">
+    <Card className="auth-card w-full gap-0 p-7">
       <h1>Welcome back</h1>
       <p class="sub">Log in to see your runs, requests and settings.</p>
 
@@ -16,23 +21,25 @@ import Base from '../layouts/Base.astro';
 
       <form id="login-form" novalidate>
         <div class="field">
-          <label for="login-email">Email address</label>
-          <input id="login-email" name="email" type="email" autocomplete="email" placeholder="you@business.com" />
+          <Label htmlFor="login-email">Email address</Label>
+          <Input id="login-email" name="email" type="email" autoComplete="email" placeholder="you@business.com" className="h-10" />
           <span class="error-msg"></span>
         </div>
         <div class="field">
-          <label for="login-password">Password</label>
-          <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Your password" />
+          <Label htmlFor="login-password">Password</Label>
+          <Input id="login-password" name="password" type="password" autoComplete="current-password" placeholder="Your password" className="h-10" />
           <span class="error-msg"></span>
         </div>
 
-        <button class="btn btn-primary btn-block" id="login-submit" type="submit">Log in</button>
+        <Button className="h-10 w-full" id="login-submit" type="submit">Log in</Button>
       </form>
 
       <p class="auth-alt">New to miAuto? <a href="/signup">Create an account</a></p>
-      <p class="demo-note">
-        Demo account: <strong>demo@miauto.test</strong> / <strong>demo1234</strong>. All accounts are fake and stored only in this browser.
-      </p>
-    </div>
+      <Alert className="mt-4">
+        <AlertDescription>
+          Demo account: <strong>demo@miauto.test</strong> / <strong>demo1234</strong>. All accounts are fake and stored only in this browser.
+        </AlertDescription>
+      </Alert>
+    </Card>
   </div>
 </Base>

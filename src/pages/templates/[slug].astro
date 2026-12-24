@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import TemplateCard from '../../components/TemplateCard.astro';
+import { LinkButton } from '../../components/LinkButton';
 import templates from '../../data/templates.json';
 
 export function getStaticPaths() {
@@ -97,7 +98,7 @@ const related = templates
         <div class="meta-line"><span>Category</span><strong>{template.category}</strong></div>
         <div class="meta-line"><span>Typical setup time</span><strong>{template.setupTime}</strong></div>
         <div class="meta-line"><span>Billing</span><strong>{template.billing}</strong></div>
-        <a class="btn btn-primary btn-block" href={`/request?template=${template.slug}`}>Request this automation</a>
+        <LinkButton href={`/request?template=${template.slug}`} className="w-full">Request this automation</LinkButton>
         <p class="fine">No payment needed today. We confirm the scope with you first.</p>
         <p class="fine" style="margin-top: 8px;">
           Questions? <a href="/contact">Talk to us</a> before you request.

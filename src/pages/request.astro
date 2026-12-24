@@ -1,6 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import templates from '../data/templates.json';
+import { Card } from '../components/ui/card';
+import { Input } from '../components/ui/input';
+import { Label } from '../components/ui/label';
+import { Textarea } from '../components/ui/textarea';
+import { NativeSelect } from '../components/ui/native-select';
+import { Button } from '../components/ui/button';
+import { LinkButton } from '../components/LinkButton';
 ---
 
 <Base
@@ -15,7 +22,7 @@ import templates from '../data/templates.json';
   </section>
 
   <section class="container" style="max-width: 780px; padding-bottom: 70px;">
-    <div id="request-form-wrap" class="card form-card">
+    <Card id="request-form-wrap" className="form-card gap-0 p-7">
       <h2>Automation request form</h2>
       <p class="sub">Fields marked with * are required. All data you enter stays in your browser in this demo.</p>
 
@@ -24,54 +31,54 @@ import templates from '../data/templates.json';
       <form id="request-form" novalidate>
         <div class="form-grid">
           <div class="field">
-            <label for="req-name">Full name *</label>
-            <input id="req-name" name="name" type="text" autocomplete="name" placeholder="e.g. Aisyah Karim" aria-describedby="req-name-error" />
+            <Label htmlFor="req-name">Full name *</Label>
+            <Input id="req-name" name="name" type="text" autoComplete="name" placeholder="e.g. Aisyah Karim" aria-describedby="req-name-error" className="h-10" />
             <span class="error-msg" id="req-name-error"></span>
           </div>
           <div class="field">
-            <label for="req-business">Business name *</label>
-            <input id="req-business" name="business" type="text" autocomplete="organization" placeholder="e.g. Karim Bakery" aria-describedby="req-business-error" />
+            <Label htmlFor="req-business">Business name *</Label>
+            <Input id="req-business" name="business" type="text" autoComplete="organization" placeholder="e.g. Karim Bakery" aria-describedby="req-business-error" className="h-10" />
             <span class="error-msg" id="req-business-error"></span>
           </div>
           <div class="field">
-            <label for="req-email">Email address *</label>
-            <input id="req-email" name="email" type="email" autocomplete="email" placeholder="you@business.com" aria-describedby="req-email-error" />
+            <Label htmlFor="req-email">Email address *</Label>
+            <Input id="req-email" name="email" type="email" autoComplete="email" placeholder="you@business.com" aria-describedby="req-email-error" className="h-10" />
             <span class="error-msg" id="req-email-error"></span>
           </div>
           <div class="field">
-            <label for="req-phone">Phone number *</label>
-            <input id="req-phone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. 012-555 0123" aria-describedby="req-phone-error" />
+            <Label htmlFor="req-phone">Phone number *</Label>
+            <Input id="req-phone" name="phone" type="tel" autoComplete="tel" placeholder="e.g. 012-555 0123" aria-describedby="req-phone-error" className="h-10" />
             <span class="error-msg" id="req-phone-error">Use 7–20 digits, spaces, +, - or brackets.</span>
           </div>
           <div class="field">
-            <label for="req-template">Which automation? *</label>
-            <select id="req-template" name="template" aria-describedby="req-template-error">
+            <Label htmlFor="req-template">Which automation? *</Label>
+            <NativeSelect id="req-template" name="template" aria-describedby="req-template-error" className="w-full">
               <option value="">Choose an automation…</option>
               {templates.map((t) => <option value={t.slug}>{t.name} — ${t.price}</option>)}
               <option value="custom">Something else (custom)</option>
-            </select>
+            </NativeSelect>
             <span class="error-msg" id="req-template-error"></span>
           </div>
           <div class="field">
-            <label for="req-start">Preferred start date *</label>
-            <input id="req-start" name="startDate" type="date" aria-describedby="req-start-error" />
+            <Label htmlFor="req-start">Preferred start date *</Label>
+            <Input id="req-start" name="startDate" type="date" aria-describedby="req-start-error" className="h-10" />
             <span class="error-msg" id="req-start-error"></span>
           </div>
         </div>
 
         <div class="field">
-          <label for="req-details">What do you want to automate? *</label>
-          <textarea id="req-details" name="details" placeholder="Tell us what happens today, what you'd like to happen automatically, and any tools you already use." aria-describedby="req-details-error"></textarea>
+          <Label htmlFor="req-details">What do you want to automate? *</Label>
+          <Textarea id="req-details" name="details" placeholder="Tell us what happens today, what you'd like to happen automatically, and any tools you already use." aria-describedby="req-details-error" className="min-h-[110px] resize-y" />
           <span class="hint">The more detail you share, the faster we can set it up.</span>
           <span class="error-msg" id="req-details-error"></span>
         </div>
 
         <div class="form-actions">
-          <button class="btn btn-primary" id="request-submit" type="submit">Send request</button>
-          <a class="btn btn-ghost" href="/templates">Back to templates</a>
+          <Button id="request-submit" type="submit">Send request</Button>
+          <LinkButton href="/templates" variant="ghost">Back to templates</LinkButton>
         </div>
       </form>
-    </div>
+    </Card>
 
     <div id="request-success" class="card success-panel" role="status">
       <div class="big-tick" aria-hidden="true">✓</div>
@@ -82,8 +89,8 @@ import templates from '../data/templates.json';
       </p>
       <p style="font-size: 13.5px; color: var(--ink-muted);">Your request reference is saved in your browser for this demo.</p>
       <div class="form-actions" style="justify-content: center;">
-        <a class="btn btn-primary" href="/dashboard">Go to dashboard</a>
-        <a class="btn btn-secondary" href="/templates">Browse more templates</a>
+        <LinkButton href="/dashboard">Go to dashboard</LinkButton>
+        <LinkButton href="/templates" variant="outline">Browse more templates</LinkButton>
       </div>
     </div>
   </section>

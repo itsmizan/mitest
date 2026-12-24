@@ -1,4 +1,8 @@
 ---
+import { Card } from './ui/card';
+import { Badge } from './ui/badge';
+import { LinkButton } from './LinkButton';
+
 interface Template {
   slug: string;
   name: string;
@@ -17,8 +21,8 @@ interface Props {
 const { template, filterable = false } = Astro.props;
 ---
 
-<article
-  class="template-card"
+<Card
+  className="template-card gap-3 p-5"
   data-name={template.name.toLowerCase()}
   data-category={template.category}
   data-price={template.price}
@@ -27,14 +31,14 @@ const { template, filterable = false } = Astro.props;
 >
   <div class="template-top">
     <span class="template-icon" aria-hidden="true">{template.icon}</span>
-    <span class="badge">{template.category}</span>
+    <Badge variant="secondary">{template.category}</Badge>
   </div>
-  <h3>
-    <a href={`/templates/${template.slug}`} style="color: inherit; text-decoration: none;">{template.name}</a>
+  <h3 class="m-0 text-lg leading-snug">
+    <a href={`/templates/${template.slug}`} class="text-inherit no-underline">{template.name}</a>
   </h3>
-  <p>{template.tagline}</p>
+  <p class="m-0 text-sm text-muted-foreground">{template.tagline}</p>
   <div class="template-foot">
     <span class="template-price">${template.price} <small>{template.billing}</small></span>
-    <a class="btn btn-secondary btn-sm" href={`/templates/${template.slug}`}>View details</a>
+    <LinkButton href={`/templates/${template.slug}`} variant="outline" size="sm">View details</LinkButton>
   </div>
-</article>
+</Card>
