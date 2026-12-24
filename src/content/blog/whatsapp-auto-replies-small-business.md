@@ -12,7 +12,7 @@ If your business uses WhatsApp, you already know the feeling. You answer the sam
 
 Customers ask "Are you open today?" more than almost anything else. A reply that includes your hours, your location, and a link to directions answers it in one message.
 
-> Example: "Hi! We're open Tue–Sun, 10am–7pm. We're at 12 Jalan Contoh, and you can find directions here: [link]."
+> Example: "Hi! We're open Tue-Sun, 10am-7pm. We're at 12 Jalan Contoh, and you can find directions here: [link]."
 
 ## 2. Delivery and pickup
 
@@ -24,7 +24,7 @@ You do not need to give a full price list. A reply that shares a link to your ca
 
 ## 4. How to pay
 
-Bank transfer, e-wallet, or cash on delivery — tell customers upfront. Include the account name so there is no confusion, and mention when an order is confirmed.
+Bank transfer, e-wallet, or cash on delivery: tell customers upfront. Include the account name so there is no confusion, and mention when an order is confirmed.
 
 ## 5. Order status
 

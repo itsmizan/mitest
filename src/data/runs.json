@@ -9,6 +9,6 @@
   { "id": "run_9094", "template": "Low Stock Alert", "templateSlug": "low-stock-alert", "trigger": "Schedule", "status": "success", "duration": "5.0s", "startedAt": "2026-12-16T22:00:00.000Z" },
   { "id": "run_9093", "template": "WhatsApp Auto-Reply", "templateSlug": "whatsapp-auto-reply", "trigger": "Webhook", "status": "success", "duration": "1.7s", "startedAt": "2026-12-16T16:30:00.000Z" },
   { "id": "run_9092", "template": "Payment Receipt Sender", "templateSlug": "payment-receipt-sender", "trigger": "New invoice", "status": "success", "duration": "2.8s", "startedAt": "2026-12-16T11:10:00.000Z" },
-  { "id": "run_9091", "template": "New Lead Router", "templateSlug": "new-lead-router", "trigger": "Form submission", "status": "running", "duration": "—", "startedAt": "2026-12-16T09:02:00.000Z" },
+  { "id": "run_9091", "template": "New Lead Router", "templateSlug": "new-lead-router", "trigger": "Form submission", "status": "running", "duration": "", "startedAt": "2026-12-16T09:02:00.000Z" },
   { "id": "run_9090", "template": "Weekly Sales Summary", "templateSlug": "weekly-sales-summary", "trigger": "Schedule", "status": "success", "duration": "7.6s", "startedAt": "2026-12-15T01:00:00.000Z" }
 ]

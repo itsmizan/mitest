@@ -18,7 +18,7 @@ Good first automations are simple to describe: *when this happens, do that.* "Wh
 
 ## 3. Make sure you have the data
 
-Most automations need a source of information — a spreadsheet, an order list, or a booking sheet. If your information lives in three different notebooks, tidy that up first. The sooner your data is in one place, the sooner your automation can use it.
+Most automations need a source of information: a spreadsheet, an order list, or a booking sheet. If your information lives in three different notebooks, tidy that up first. The sooner your data is in one place, the sooner your automation can use it.
 
 ## 4. Start small and measure
 

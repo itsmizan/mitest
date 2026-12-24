@@ -6,7 +6,7 @@ author: "miAuto Team"
 tag: "Invoicing"
 ---
 
-Late payments are one of the most common headaches for small businesses. Most customers are not trying to avoid you — they simply forgot, misplaced the invoice, or need a gentle nudge. A steady, polite reminder schedule works better than an angry email three weeks late.
+Late payments are one of the most common headaches for small businesses. Most customers are not trying to avoid you; they simply forgot, misplaced the invoice, or need a gentle nudge. A steady, polite reminder schedule works better than an angry email three weeks late.
 
 ## Before the due date
 

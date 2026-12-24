@@ -3,7 +3,6 @@
     "slug": "whatsapp-auto-reply",
     "name": "WhatsApp Auto-Reply",
     "category": "Messaging",
-    "icon": "💬",
     "tagline": "Instantly answer common customer questions on WhatsApp.",
     "description": "Customers message at all hours and expect a quick answer. This automation listens for new WhatsApp messages, checks them against your FAQ list, and replies instantly with the right answer. Anything it cannot answer is passed to you with a friendly summary so nothing gets lost.",
     "steps": [
@@ -27,7 +26,6 @@
     "slug": "invoice-reminder-chaser",
     "name": "Invoice Reminder Chaser",
     "category": "Invoicing",
-    "icon": "🧾",
     "tagline": "Politely chase unpaid invoices so you don't have to.",
     "description": "Late payments hurt small businesses. This automation keeps an eye on your invoice list and sends friendly reminders before, on, and after the due date. You can pause reminders for any customer and get a weekly list of everything still outstanding.",
     "steps": [
@@ -51,7 +49,6 @@
     "slug": "order-tracking-updates",
     "name": "Order Tracking Updates",
     "category": "Orders",
-    "icon": "📦",
     "tagline": "Keep customers posted from checkout to doorstep.",
     "description": "Stop answering \"where is my order?\" all day. Connect your order sheet and this automation sends customers a heads-up when their order is packed, shipped, and delivered, with tracking details included automatically.",
     "steps": [
@@ -75,7 +72,6 @@
     "slug": "daily-report-digest",
     "name": "Daily Report Digest",
     "category": "Reporting",
-    "icon": "📊",
     "tagline": "A quick summary of the numbers that matter, every morning.",
     "description": "You do not need another dashboard login. This automation pulls yesterday's sales, orders, and enquiries into one short digest and sends it to your inbox or WhatsApp at 8am, so you start the day knowing exactly where things stand.",
     "steps": [
@@ -99,7 +95,6 @@
     "slug": "abandoned-cart-nudge",
     "name": "Abandoned Cart Nudge",
     "category": "Marketing",
-    "icon": "🛒",
     "tagline": "Turn window shoppers into paying customers.",
     "description": "When someone adds a product to their cart and leaves, this automation waits a little and sends a gentle reminder with a link back to their cart. If they still do not check out, a second nudge can offer a small discount code you control.",
     "steps": [
@@ -123,7 +118,6 @@
     "slug": "appointment-confirmation",
     "name": "Appointment Confirmation",
     "category": "Messaging",
-    "icon": "📅",
     "tagline": "Cut no-shows with automatic reminders and confirmations.",
     "description": "Salons, clinics, and tutors lose time to no-shows. This automation confirms every booking instantly, reminds customers the day before, and lets you know straight away when someone needs to reschedule.",
     "steps": [
@@ -147,7 +141,6 @@
     "slug": "low-stock-alert",
     "name": "Low Stock Alert",
     "category": "Operations",
-    "icon": "⚠️",
     "tagline": "Know what is running out before you sell out.",
     "description": "Keep your best sellers on the shelf. This automation checks your inventory sheet every evening and messages you when any item drops below its reorder point, with a ready-to-send restock request for your supplier.",
     "steps": [
@@ -171,7 +164,6 @@
     "slug": "payment-receipt-sender",
     "name": "Payment Receipt Sender",
     "category": "Invoicing",
-    "icon": "💳",
     "tagline": "Send receipts automatically the moment a payment lands.",
     "description": "As soon as a payment is marked as received, this automation sends the customer a clean receipt with your business details and a thank-you note. No more copying and pasting receipt numbers by hand.",
     "steps": [
@@ -195,7 +187,6 @@
     "slug": "review-request-follow-up",
     "name": "Review Request Follow-Up",
     "category": "Marketing",
-    "icon": "⭐",
     "tagline": "Collect more Google reviews from happy customers.",
     "description": "Ask for reviews at the right moment. Two days after an order is marked delivered, this automation sends a friendly request linking straight to your review page. Customers who leave 4 or 5 stars get a small thank-you message.",
     "steps": [
@@ -219,7 +210,6 @@
     "slug": "weekly-sales-summary",
     "name": "Weekly Sales Summary",
     "category": "Reporting",
-    "icon": "📈",
     "tagline": "A clear weekly overview for you and your team.",
     "description": "Every Monday morning this automation compiles last week's sales, top products, and busiest days into a one-page summary, then sends it to you and up to five team members. Perfect for a quick weekly huddle.",
     "steps": [
@@ -243,7 +233,6 @@
     "slug": "supplier-po-follow-up",
     "name": "Supplier PO Follow-Up",
     "category": "Operations",
-    "icon": "🚚",
     "tagline": "Make sure supplier orders arrive on time.",
     "description": "Chasing suppliers eats up afternoons. This automation tracks open purchase orders, sends suppliers a polite reminder when an order is close to or past its promised date, and keeps you posted on every reply.",
     "steps": [
@@ -267,7 +256,6 @@
     "slug": "new-lead-router",
     "name": "New Lead Router",
     "category": "Operations",
-    "icon": "📥",
     "tagline": "Make sure every new enquiry reaches the right person.",
     "description": "New enquiries should never sit in a shared inbox. This automation picks up new leads from your form or WhatsApp, tags them by service and location, and sends each one to the right team member with a short summary.",
     "steps": [
