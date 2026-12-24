@@ -39,7 +39,7 @@ import Base from '../../layouts/Base.astro';
         <div class="card stat-card">
           <div class="stat-label">Success rate</div>
           <div class="stat-value" id="stat-success">—</div>
-          <div class="stat-delta" style="color: var(--muted);">Across all recorded runs</div>
+          <div class="stat-delta" style="color: var(--ink-muted);">Across all recorded runs</div>
         </div>
         <div class="card stat-card">
           <div class="stat-label">Active automations</div>
@@ -135,11 +135,11 @@ import Base from '../../layouts/Base.astro';
                 Upload a CSV, Excel or JSON sample
               </label>
               <input id="sample-file" name="sampleFile" type="file" accept=".csv,.xlsx,.xls,.json,.txt" multiple />
-              <p class="hint" style="margin: 8px 0 0; font-size: 12px; color: var(--muted);">
+              <p class="hint" style="margin: 8px 0 0; font-size: 12px; color: var(--ink-muted);">
                 Files are not uploaded anywhere. Only the file name and size are remembered in this browser.
               </p>
             </div>
-            <p id="file-empty" style="font-size: 13px; color: var(--muted); margin: 12px 0 0;">No sample files added yet.</p>
+            <p id="file-empty" style="font-size: 13px; color: var(--ink-muted); margin: 12px 0 0;">No sample files added yet.</p>
             <ul id="file-list" class="file-list"></ul>
           </section>
 

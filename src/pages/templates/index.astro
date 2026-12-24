@@ -48,8 +48,8 @@ const categories = [...new Set(templates.map((t) => t.category))].sort();
     </form>
 
     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;">
-      <span id="tpl-count" style="font-size: 14px; color: var(--muted);">Showing {templates.length} of {templates.length} automations</span>
-      <span style="font-size: 13px; color: var(--muted);">All prices are one-time setup fees (fictional).</span>
+      <span id="tpl-count" style="font-size: 14px; color: var(--ink-muted);">Showing {templates.length} of {templates.length} automations</span>
+      <span style="font-size: 13px; color: var(--ink-muted);">All prices are one-time setup fees (fictional).</span>
     </div>
 
     <div id="tpl-loading" class="loading-row" hidden>
@@ -69,7 +69,7 @@ const categories = [...new Set(templates.map((t) => t.category))].sort();
 
     <div class="card" style="margin-top: 34px; text-align: center; padding: 28px 22px;">
       <h2 style="font-size: 22px;">Don't see what you need?</h2>
-      <p style="color: var(--muted); max-width: 520px; margin: 0 auto 16px;">
+      <p style="color: var(--ink-muted); max-width: 520px; margin: 0 auto 16px;">
         Tell us what you want to automate and we will let you know if we can build it as a custom request.
       </p>
       <a class="btn btn-primary" href="/request">Send a custom request</a>

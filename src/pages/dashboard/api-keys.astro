@@ -45,7 +45,7 @@ import Base from '../../layouts/Base.astro';
           <button class="btn btn-secondary btn-sm" id="copy-key-btn" type="button">Copy key</button>
           <button class="btn btn-secondary btn-sm" id="regen-key-btn" type="button">Regenerate</button>
         </div>
-        <p style="font-size: 13.5px; color: var(--muted); margin: 12px 0 0;">
+        <p style="font-size: 13.5px; color: var(--ink-muted); margin: 12px 0 0;">
           Treat this key like a password. Anyone with it can trigger your automations. All keys on this demo site
           are fake and stored only in your browser.
         </p>
@@ -96,7 +96,7 @@ import Base from '../../layouts/Base.astro';
         </div>
 
         <h3 style="font-size: 16px; margin-top: 20px;">Example webhook call</h3>
-        <pre style="background: var(--bg-soft); border: 1px solid var(--border); border-radius: 10px; padding: 14px; overflow-x: auto; font-size: 13px; margin: 0;"><code>curl -X POST https://mitest.hamizan.my.id/api/webhook \
+        <pre style="background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px; padding: 14px; overflow-x: auto; font-size: 13px; margin: 0;"><code>curl -X POST https://mitest.hamizan.my.id/api/webhook \
   -H "Content-Type: application/json" \
   -d '&#123;"template":"whatsapp-auto-reply","source":"curl"&#125;'</code></pre>
       </section>
