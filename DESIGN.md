@@ -24,7 +24,7 @@ Neutrals (paper, surface, ink, muted) sit outside the count.
 
 - Core 1, ink green: `#18231e` text, `#f4eee2` paper, `#fffcf4` surface, `#ebe3d2` inset, `#46534b` muted. All AA on the surfaces they sit on.
 - Core 2, ledger green: `#1b513b` links and primary actions in light mode. In dark mode actions invert to `#8dd3b1` with `#102019` text.
-- Accent, stamp red: `#a9351c` (light) / `#f0906f` (dark) for the current-step numeral, FAQ marker, focus ring and one closing rule. Used nowhere else.
+- Accent, stamp red: `#a9351c` (light) / `#f0906f` (dark) for the hero label, note rule, step numerals, FAQ marker, focus ring and closing rule. Used sparingly on signals and rules, never spread across cards.
 - Dark theme mirrors the same roles on an ink-green ground (`#101712`, surface `#16211b`). Both themes share every component.
 - Semantic statuses (success, warning, danger) are text labels with a tinted ground and border, never colour alone.
 
@@ -54,7 +54,7 @@ Neutrals (paper, surface, ink, muted) sit outside the count.
 ## Decision log (one line each)
 
 - Warm paper and ink green: reads as a trusted ledger for shop owners, the opposite of a purple AI gradient.
-- Stamp red accent: one signal colour for the single active or attention moment, never spread across every card.
+- Stamp red accent: one signal colour for opening, step and focus cues, never spread across every card.
 - Georgia headlines and system UI: character in public headings, speed and legibility in forms and dashboard.
 - Ledger double rule: identity motif that needs no image and marks section boundaries as structure.
 - Docket hero preview built from real template data: shows the product instead of a stock photo or fake metrics.
