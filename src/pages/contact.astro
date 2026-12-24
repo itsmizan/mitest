@@ -3,13 +3,12 @@ import Base from '../layouts/Base.astro';
 ---
 
 <Base
-  title="Contact us — miAuto"
+  title="Contact us | miAuto"
   description="Questions about an automation or your request? Send the miAuto team a message and we will reply within one working day."
   page="contact"
 >
   <section class="page-head container">
-    <span class="eyebrow">Contact</span>
-    <h1>Get in touch</h1>
+    <h1>Contact miAuto</h1>
     <p>Questions about a template, your request, or a custom automation? Send us a message and we will reply within one working day.</p>
   </section>
 
@@ -17,7 +16,7 @@ import Base from '../layouts/Base.astro';
     <div class="contact-grid">
       <div id="contact-form-wrap" class="card form-card">
         <h2>Send us a message</h2>
-        <p class="sub">We usually reply within one working day (Mon–Fri, 9am–6pm GMT+8).</p>
+        <p class="sub">We usually reply within one working day (Mon-Fri, 9am-6pm GMT+8).</p>
 
         <div id="contact-error" class="form-error" role="alert"></div>
 
@@ -36,8 +35,8 @@ import Base from '../layouts/Base.astro';
           </div>
 
           <div class="field">
-            <!-- Deliberate a11y gap: this input has no label, only a placeholder. -->
-            <input id="contact-phone" name="phone" type="tel" autocomplete="tel" placeholder="Phone number (optional)" />
+            <label for="contact-phone">Phone number (optional)</label>
+            <input id="contact-phone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. 012-555 0123" />
             <span class="error-msg"></span>
           </div>
 
@@ -54,46 +53,34 @@ import Base from '../layouts/Base.astro';
         </form>
       </div>
 
-      <aside class="card contact-info">
-        <h2 style="font-size: 20px;">Other ways to reach us</h2>
-        <div class="info-row">
-          <span class="info-icon" aria-hidden="true">📧</span>
+      <aside class="card contact-info" aria-labelledby="contact-info-heading">
+        <h2 id="contact-info-heading">Other ways to reach us</h2>
+        <dl class="contact-list">
           <div>
-            <strong>Email</strong>
-            <span>hello@miauto.test</span>
+            <dt>Email</dt>
+            <dd>hello@miauto.test</dd>
           </div>
-        </div>
-        <div class="info-row">
-          <span class="info-icon" aria-hidden="true">💬</span>
           <div>
-            <strong>WhatsApp</strong>
-            <span>+60 12-555 0100 (fictional)</span>
+            <dt>WhatsApp</dt>
+            <dd>+60 12-555 0100 (fictional)</dd>
           </div>
-        </div>
-        <div class="info-row">
-          <span class="info-icon" aria-hidden="true">📍</span>
           <div>
-            <strong>Office</strong>
-            <span>Level 4, Menara Contoh, Jalan Ampang, 50450 Kuala Lumpur</span>
+            <dt>Office</dt>
+            <dd>Level 4, Menara Contoh, Jalan Ampang, 50450 Kuala Lumpur</dd>
           </div>
-        </div>
-        <div class="info-row">
-          <span class="info-icon" aria-hidden="true">🕘</span>
           <div>
-            <strong>Support hours</strong>
-            <span>Monday to Friday, 9am–6pm (GMT+8)</span>
+            <dt>Support hours</dt>
+            <dd>Monday to Friday, 9am-6pm (GMT+8)</dd>
           </div>
-        </div>
-        <p style="font-size: 13px; color: var(--muted); margin: 14px 0 0;">
-          These contact details are fictional and used for the miTest demo only.
-        </p>
+        </dl>
+        <p class="small-note">These contact details are fictional and used for the miTest demo only.</p>
       </aside>
     </div>
 
-    <div id="contact-success" class="card success-panel" role="status" style="max-width: 640px; margin: -30px auto 70px;">
-      <div class="big-tick" aria-hidden="true">✓</div>
-      <h2>Thanks, <span id="contact-success-name">there</span>!</h2>
-      <p>Your message has been sent. We will reply to the email address you gave us within one working day.</p>
+    <div id="contact-success" class="card success-panel contact-success" role="status">
+      <span class="big-tick" aria-hidden="true">✓</span>
+      <h2>Message sent, <span id="contact-success-name">there</span></h2>
+      <p>Your message has been received. We will reply to the email address you gave us within one working day.</p>
       <a class="btn btn-primary" href="/">Back to home</a>
     </div>
   </section>

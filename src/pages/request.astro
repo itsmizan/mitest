@@ -4,17 +4,16 @@ import templates from '../data/templates.json';
 ---
 
 <Base
-  title="Request an automation — miAuto"
+  title="Request an automation | miAuto"
   description="Tell miAuto what you want to automate. Choose a template, fill in your details and preferred start date, and we will set it up for you."
   page="request"
 >
   <section class="page-head container">
-    <span class="eyebrow">Request flow</span>
     <h1>Request your automation</h1>
     <p>Tell us a little about your business and what you want to automate. We usually reply within one working day.</p>
   </section>
 
-  <section class="container" style="max-width: 780px; padding-bottom: 70px;">
+  <section class="container narrow-section">
     <div id="request-form-wrap" class="card form-card">
       <h2>Automation request form</h2>
       <p class="sub">Fields marked with * are required. All data you enter stays in your browser in this demo.</p>
@@ -40,14 +39,15 @@ import templates from '../data/templates.json';
           </div>
           <div class="field">
             <label for="req-phone">Phone number *</label>
-            <input id="req-phone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. 012-555 0123" aria-describedby="req-phone-error" />
-            <span class="error-msg" id="req-phone-error">Use 7–20 digits, spaces, +, - or brackets.</span>
+            <input id="req-phone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. 012-555 0123" aria-describedby="req-phone-hint req-phone-error" />
+            <span class="hint" id="req-phone-hint">Use 7 to 20 digits, spaces, +, - or brackets.</span>
+            <span class="error-msg" id="req-phone-error"></span>
           </div>
           <div class="field">
             <label for="req-template">Which automation? *</label>
             <select id="req-template" name="template" aria-describedby="req-template-error">
-              <option value="">Choose an automation…</option>
-              {templates.map((t) => <option value={t.slug}>{t.name} — ${t.price}</option>)}
+              <option value="">Choose an automation...</option>
+              {templates.map((t) => <option value={t.slug}>{t.name}: ${t.price}</option>)}
               <option value="custom">Something else (custom)</option>
             </select>
             <span class="error-msg" id="req-template-error"></span>
@@ -61,8 +61,8 @@ import templates from '../data/templates.json';
 
         <div class="field">
           <label for="req-details">What do you want to automate? *</label>
-          <textarea id="req-details" name="details" placeholder="Tell us what happens today, what you'd like to happen automatically, and any tools you already use." aria-describedby="req-details-error"></textarea>
-          <span class="hint">The more detail you share, the faster we can set it up.</span>
+          <textarea id="req-details" name="details" placeholder="Tell us what happens today, what you'd like to happen automatically, and any tools you already use." aria-describedby="req-details-hint req-details-error"></textarea>
+          <span class="hint" id="req-details-hint">The more detail you share, the faster we can set it up.</span>
           <span class="error-msg" id="req-details-error"></span>
         </div>
 
@@ -74,14 +74,14 @@ import templates from '../data/templates.json';
     </div>
 
     <div id="request-success" class="card success-panel" role="status">
-      <div class="big-tick" aria-hidden="true">✓</div>
-      <h2>Thanks, <span id="request-success-name">there</span>!</h2>
+      <span class="big-tick" aria-hidden="true">✓</span>
+      <h2>Request received, <span id="request-success-name">there</span></h2>
       <p>
         Your request for <strong id="request-success-template">an automation</strong> has been received. We will
         review it and get back to you at the email address you provided, usually within one working day.
       </p>
-      <p style="font-size: 13.5px; color: var(--muted);">Your request reference is saved in your browser for this demo.</p>
-      <div class="form-actions" style="justify-content: center;">
+      <p class="small-note">Your request reference is saved in your browser for this demo.</p>
+      <div class="form-actions form-actions-center">
         <a class="btn btn-primary" href="/dashboard">Go to dashboard</a>
         <a class="btn btn-secondary" href="/templates">Browse more templates</a>
       </div>

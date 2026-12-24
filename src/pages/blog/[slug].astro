@@ -32,8 +32,8 @@ const fmt = (date: Date) =>
     </nav>
 
     <header class="post-head">
-      <span class="badge">{post.data.tag}</span>
-      <h1 style="margin-top: 12px;">{post.data.title}</h1>
+      <span class="tag">{post.data.tag}</span>
+      <h1>{post.data.title}</h1>
       <div class="post-meta">
         <span>{post.data.author}</span>
         <span aria-hidden="true">·</span>
@@ -42,17 +42,19 @@ const fmt = (date: Date) =>
       <p class="lede">{post.data.description}</p>
     </header>
 
-    <hr style="border: 0; border-top: 1px solid var(--border); margin: 22px 0 26px;" />
+    <hr class="ledger-rule" />
 
     <div class="prose">
       <Content />
     </div>
 
-    <div class="card" style="margin-top: 40px; text-align: center;">
-      <h2 style="font-size: 20px;">Want this running in your business?</h2>
-      <p style="color: var(--muted); margin-bottom: 16px;">Browse the template library and send a request in a couple of minutes.</p>
-      <a class="btn btn-primary" href="/templates">Browse templates</a>
-      <a class="btn btn-ghost" href="/blog">← All articles</a>
+    <div class="post-cta">
+      <h2>Want this running in your business?</h2>
+      <p>Read the template steps and requirements, then send a request in a couple of minutes.</p>
+      <div class="form-actions">
+        <a class="btn btn-primary" href="/templates">Browse templates</a>
+        <a class="btn btn-ghost" href="/blog">All articles</a>
+      </div>
     </div>
   </article>
 </Base>

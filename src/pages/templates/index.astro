@@ -7,17 +7,16 @@ const categories = [...new Set(templates.map((t) => t.category))].sort();
 ---
 
 <Base
-  title="Template library — 12 ready-made automations | miAuto"
-  description="Browse the miAuto template library: WhatsApp auto-replies, invoice reminders, order tracking updates, report digests and more for small businesses."
+  title="Template library: 12 automations for small businesses | miAuto"
+  description="Browse the fictional miAuto template library: WhatsApp auto-replies, invoice reminders, order tracking updates, report digests and more for small businesses."
   page="templates"
 >
   <section class="page-head container">
-    <span class="eyebrow">Template library</span>
-    <h1>Find your next automation</h1>
-    <p>Twelve ready-made automations for small businesses. Search, filter by category, and send a request when you find one you like.</p>
+    <h1>Template library</h1>
+    <p>Twelve ready-made automations for small businesses. Search, filter by category, and read the steps before sending a request.</p>
   </section>
 
-  <section class="container" style="padding-bottom: 72px;">
+  <section class="container library-section">
     <form class="filters" role="search" aria-label="Filter automations" onsubmit="return false;">
       <div class="field field-search">
         <label for="tpl-search">Search automations</label>
@@ -25,7 +24,7 @@ const categories = [...new Set(templates.map((t) => t.category))].sort();
           id="tpl-search"
           name="q"
           type="search"
-          placeholder="Try &quot;invoice&quot; or &quot;WhatsApp&quot;..."
+          placeholder="Try invoice or WhatsApp"
           autocomplete="off"
         />
       </div>
@@ -39,21 +38,29 @@ const categories = [...new Set(templates.map((t) => t.category))].sort();
       <div class="field">
         <label for="tpl-sort">Sort by</label>
         <select id="tpl-sort" name="sort">
-          <option value="popular">Most popular</option>
+          <option value="popular">Featured</option>
           <option value="price-asc">Price: low to high</option>
           <option value="price-desc">Price: high to low</option>
-          <option value="name">Name A–Z</option>
+          <option value="name">Name A to Z</option>
         </select>
       </div>
     </form>
 
-    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;">
-      <span id="tpl-count" style="font-size: 14px; color: var(--muted);">Showing {templates.length} of {templates.length} automations</span>
-      <span style="font-size: 13px; color: var(--muted);">All prices are one-time setup fees (fictional).</span>
+    <div class="library-meta">
+      <span id="tpl-count" aria-live="polite">Showing {templates.length} of {templates.length} automations</span>
+      <span>All prices are sample one-time setup fees for this fictional demo.</span>
     </div>
 
-    <div id="tpl-loading" class="loading-row" hidden>
-      <span class="spinner" aria-hidden="true"></span> Loading automations…
+    <h2 class="visually-hidden">Automation templates</h2>
+
+    <div id="tpl-loading" class="loading-row" role="status" aria-live="polite" hidden>
+      <span class="spinner" aria-hidden="true"></span> Loading automations...
+    </div>
+
+    <div id="tpl-error" class="error-state" role="alert" hidden>
+      <h3>Could not load the template library</h3>
+      <p>The catalog did not respond. Try loading it again.</p>
+      <button class="btn btn-secondary btn-sm" id="tpl-retry" type="button">Retry loading templates</button>
     </div>
 
     <div id="templates-grid" class="templates-grid">
@@ -61,17 +68,16 @@ const categories = [...new Set(templates.map((t) => t.category))].sort();
     </div>
 
     <div id="tpl-empty" class="empty-state" hidden>
-      <span class="empty-icon" aria-hidden="true">🔍</span>
       <h3>No automations match your search</h3>
       <p>Try a different keyword or clear the filters to see all 12 templates.</p>
       <button class="btn btn-secondary btn-sm" id="tpl-reset" type="button">Clear filters</button>
     </div>
 
-    <div class="card" style="margin-top: 34px; text-align: center; padding: 28px 22px;">
-      <h2 style="font-size: 22px;">Don't see what you need?</h2>
-      <p style="color: var(--muted); max-width: 520px; margin: 0 auto 16px;">
-        Tell us what you want to automate and we will let you know if we can build it as a custom request.
-      </p>
+    <div class="request-cta">
+      <div>
+        <h2>Need something different?</h2>
+        <p>Tell us what you want to automate and we will let you know if it can be built as a custom request.</p>
+      </div>
       <a class="btn btn-primary" href="/request">Send a custom request</a>
     </div>
   </section>

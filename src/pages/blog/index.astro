@@ -11,32 +11,31 @@ const fmt = (date: Date) =>
 ---
 
 <Base
-  title="Blog — practical automation guides for small businesses | miAuto"
+  title="Blog: practical automation guides for small businesses | miAuto"
   description="Guides and tips on automating WhatsApp replies, invoice reminders, reviews and reports for small businesses."
   page="blog"
 >
   <section class="page-head container">
-    <span class="eyebrow">Blog</span>
     <h1>Automation guides for small businesses</h1>
     <p>Practical tips on saving time with simple automations. New articles every few weeks.</p>
   </section>
 
-  <section class="container" style="padding-bottom: 72px;">
+  <section class="container library-section">
     <div class="posts-grid">
       {
         posts.map((post) => (
-          <a class="card post-card reveal" href={`/blog/${post.id}`}>
+          <article class="post-entry">
             <div class="post-meta">
-              <span class="badge">{post.data.tag}</span>
+              <span class="tag">{post.data.tag}</span>
             </div>
-            <h2>{post.data.title}</h2>
+            <h2><a href={`/blog/${post.id}`}>{post.data.title}</a></h2>
             <p>{post.data.description}</p>
-            <div class="post-meta" style="margin-top: auto;">
+            <div class="post-meta post-entry-foot">
               <span>{post.data.author}</span>
               <span aria-hidden="true">·</span>
               <time datetime={post.data.pubDate.toISOString()}>{fmt(post.data.pubDate)}</time>
             </div>
-          </a>
+          </article>
         ))
       }
     </div>

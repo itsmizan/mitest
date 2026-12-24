@@ -3,20 +3,20 @@ import Base from '../layouts/Base.astro';
 ---
 
 <Base
-  title="Page not found (404) — miAuto"
+  title="Page not found (404) | miAuto"
   description="The page you were looking for could not be found."
   page="not-found"
   noindex={true}
 >
   <section class="error-page container">
     <div class="code" aria-hidden="true">404</div>
-    <h1>Oops! This page took an unscheduled break.</h1>
+    <h1>This page could not be found</h1>
     <p>The page you were looking for does not exist, was moved, or is still waiting for its automation to kick in.</p>
-    <div class="form-actions" style="justify-content: center;">
+    <div class="form-actions form-actions-center">
       <a class="btn btn-primary" href="/">Back to home</a>
       <a class="btn btn-secondary" href="/templates">Browse templates</a>
     </div>
-    <p style="margin-top: 22px; font-size: 14px;">
+    <p class="error-help">
       Looking for something specific? Try the <a href="/templates">template library</a> or
       <a href="/contact">contact us</a>.
     </p>

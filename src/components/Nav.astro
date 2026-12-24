@@ -5,7 +5,6 @@ const links = [
   { href: '/blog', label: 'Blog' },
   { href: '/contact', label: 'Contact' },
   { href: '/dashboard', label: 'Dashboard' },
-  { href: '/agent-loop', label: 'Agent Loop' },
 ];
 const current = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (href: string) =>
@@ -16,7 +15,7 @@ const isActive = (href: string) =>
   <div class="container nav">
     <a class="brand" href="/" aria-label="miAuto home">
       <span class="brand-mark" aria-hidden="true">m</span>
-      <span>mi<em>Auto</em></span>
+      <span>miAuto</span>
     </a>
 
     <ul class="nav-links" id="nav-links">
@@ -29,27 +28,35 @@ const isActive = (href: string) =>
           </li>
         ))
       }
+      <li class="nav-mobile-auth">
+        <div class="nav-mobile-actions">
+          <a class="btn btn-secondary btn-block auth-out" href="/login">Log in</a>
+          <a class="btn btn-primary btn-block auth-out" href="/signup">Sign up</a>
+          <a class="btn btn-secondary btn-block auth-in" href="/dashboard">Dashboard</a>
+          <button class="btn btn-ghost btn-block auth-in js-logout" type="button">Log out</button>
+        </div>
+      </li>
     </ul>
 
     <div class="nav-actions">
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode"></button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">Dark</button>
 
       <div class="nav-auth">
         <a class="btn btn-ghost btn-sm auth-out" href="/login">Log in</a>
         <a class="btn btn-primary btn-sm auth-out" href="/signup">Sign up</a>
         <a class="btn btn-secondary btn-sm auth-in" href="/dashboard">Dashboard</a>
-        <button class="btn btn-ghost btn-sm auth-in" id="logout-btn" type="button">Log out</button>
+        <button class="btn btn-ghost btn-sm auth-in js-logout" id="logout-btn" type="button">Log out</button>
       </div>
 
       <button
         class="nav-toggle"
         id="nav-toggle"
         type="button"
-        aria-label="Toggle navigation menu"
+        aria-label="Open navigation menu"
         aria-expanded="false"
         aria-controls="nav-links"
       >
-        ☰
+        Menu
       </button>
     </div>
   </div>

@@ -24,7 +24,7 @@ const related = templates
 ---
 
 <Base
-  title={`${template.name} — ${template.category} automation | miAuto`}
+  title={`${template.name}: ${template.category} automation | miAuto`}
   description={`${template.tagline} ${template.description.slice(0, 100)}`}
   page="template-detail"
 >
@@ -37,61 +37,62 @@ const related = templates
       <span aria-current="page">{template.name}</span>
     </nav>
 
-    <!-- Deliberate weakness: ?ref= is injected into this banner with innerHTML. -->
     <p id="ref-banner" class="notice-banner" hidden></p>
 
     <header class="detail-hero">
-      <span class="detail-icon" aria-hidden="true">{template.icon}</span>
-      <div>
-        <h1>{template.name}</h1>
-        <p>{template.tagline}</p>
-        <div class="detail-meta">
-          <span class="badge">{template.category}</span>
-          <span class="badge" style="background: rgba(16, 185, 129, 0.12); color: #047857;">
-            Popularity {template.popularity}/100
-          </span>
-          <span class="badge" style="background: rgba(245, 158, 11, 0.14); color: #92400e;">
-            Setup {template.setupTime}
-          </span>
+      <h1>{template.name}</h1>
+      <p class="detail-tagline">{template.tagline}</p>
+      <dl class="detail-facts">
+        <div>
+          <dt>Category</dt>
+          <dd>{template.category}</dd>
         </div>
-      </div>
+        <div>
+          <dt>Typical setup</dt>
+          <dd>{template.setupTime}</dd>
+        </div>
+        <div>
+          <dt>Sample price</dt>
+          <dd>${template.price} {template.billing}</dd>
+        </div>
+      </dl>
     </header>
 
     <div class="detail-grid">
-      <div style="display: grid; gap: 20px;">
-        <section class="card">
-          <h2 style="font-size: 22px;">About this automation</h2>
-          <p style="color: var(--muted); font-size: 16px; margin: 0;">{template.description}</p>
+      <div class="detail-stack">
+        <section class="detail-block">
+          <h2>About this automation</h2>
+          <p>{template.description}</p>
         </section>
 
-        <section class="card">
-          <h2 style="font-size: 22px;">What it does, step by step</h2>
+        <section class="detail-block">
+          <h2>What it does, step by step</h2>
           <ol class="detail-steps">
             {template.steps.map((step) => <li>{step}</li>)}
           </ol>
         </section>
 
-        <section class="card">
-          <h2 style="font-size: 22px;">What you'll need</h2>
+        <section class="detail-block">
+          <h2>What you'll need</h2>
           <ul class="check-list">
             {template.requirements.map((item) => <li>{item}</li>)}
           </ul>
         </section>
 
-        <section class="card">
-          <h2 style="font-size: 22px;">What happens after you request</h2>
-          <p style="color: var(--muted); margin-bottom: 0;">
+        <section class="detail-block">
+          <h2>What happens after you request</h2>
+          <p>
             We review your request within one working day, confirm the details with you by email, and set the
-            automation up in your dashboard. You can watch it run from day one. No payment is taken until you
-            approve the setup.
+            automation up in your dashboard. You can watch it run from day one. All records on this site are
+            sample data stored in your browser, and no real payment is taken.
           </p>
         </section>
       </div>
 
       <aside class="card price-box">
-        <span class="eyebrow">One-time setup</span>
+        <p class="label">One-time setup</p>
         <div class="big-price">${template.price} <small>{template.billing}</small></div>
-        <p style="color: var(--muted); font-size: 13.5px; margin: 8px 0 14px;">
+        <p class="price-note">
           Includes setup, testing and one round of changes. All figures on this site are fictional.
         </p>
         <div class="meta-line"><span>Category</span><strong>{template.category}</strong></div>
@@ -99,18 +100,21 @@ const related = templates
         <div class="meta-line"><span>Billing</span><strong>{template.billing}</strong></div>
         <a class="btn btn-primary btn-block" href={`/request?template=${template.slug}`}>Request this automation</a>
         <p class="fine">No payment needed today. We confirm the scope with you first.</p>
-        <p class="fine" style="margin-top: 8px;">
-          Questions? <a href="/contact">Talk to us</a> before you request.
+        <p class="fine">
+          Questions? <a href="/contact">Contact us</a> before you request.
         </p>
       </aside>
     </div>
 
-    <section style="padding-bottom: 70px;">
-      <div class="section-head" style="margin-bottom: 22px;">
-        <h2 style="font-size: 26px;">You might also like</h2>
-        <p>Other automations small businesses often request together with this one.</p>
+    <section class="related-section" aria-labelledby="related-heading">
+      <div class="section-head section-head-split">
+        <div>
+          <h2 id="related-heading">Other templates</h2>
+          <p>More sample automations from the fictional catalog.</p>
+        </div>
+        <a class="text-link" href="/templates">View all 12 templates</a>
       </div>
-      <div class="grid-3">
+      <div class="templates-grid">
         {related.map((t) => <TemplateCard template={t} />)}
       </div>
     </section>

@@ -3,7 +3,6 @@ interface Template {
   slug: string;
   name: string;
   category: string;
-  icon: string;
   tagline: string;
   price: number;
   billing: string;
@@ -12,9 +11,8 @@ interface Template {
 }
 interface Props {
   template: Template;
-  filterable?: boolean;
 }
-const { template, filterable = false } = Astro.props;
+const { template } = Astro.props;
 ---
 
 <article
@@ -26,15 +24,17 @@ const { template, filterable = false } = Astro.props;
   data-search={`${template.name} ${template.category} ${template.tagline}`.toLowerCase()}
 >
   <div class="template-top">
-    <span class="template-icon" aria-hidden="true">{template.icon}</span>
-    <span class="badge">{template.category}</span>
+    <span class="tag">{template.category}</span>
+    <span class="template-price">${template.price} <small>{template.billing}</small></span>
   </div>
   <h3>
-    <a href={`/templates/${template.slug}`} style="color: inherit; text-decoration: none;">{template.name}</a>
+    <a href={`/templates/${template.slug}`}>{template.name}</a>
   </h3>
   <p>{template.tagline}</p>
   <div class="template-foot">
-    <span class="template-price">${template.price} <small>{template.billing}</small></span>
-    <a class="btn btn-secondary btn-sm" href={`/templates/${template.slug}`}>View details</a>
+    <span class="template-setup">Setup: {template.setupTime}</span>
+    <a class="text-link" href={`/templates/${template.slug}`}>
+      View details<span class="visually-hidden"> for {template.name}</span>
+    </a>
   </div>
 </article>

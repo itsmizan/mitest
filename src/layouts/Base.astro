@@ -33,10 +33,9 @@ const canonical = new URL(canonicalPath, site).toString();
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#7c3aed" />
+    <meta name="theme-color" content="#1b513b" />
     <meta name="author" content="miAuto" />
 
-    <!-- Open Graph / Twitter -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="miAuto" />
     <meta property="og:title" content={title} />
@@ -47,7 +46,7 @@ const canonical = new URL(canonicalPath, site).toString();
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
 
-    <!-- Set theme before paint so dark mode does not flash. -->
+    <!-- Set the saved theme before first paint to avoid a flash. -->
     <script is:inline>
       try {
         var saved = localStorage.getItem('miauto-theme');
@@ -57,10 +56,10 @@ const canonical = new URL(canonicalPath, site).toString();
       } catch (e) {}
     </script>
   </head>
-  <body data-page={page} class="page-enter">
+  <body data-page={page}>
     <a class="skip-link" href="#main">Skip to main content</a>
     <Nav />
-    <main id="main">
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <Footer />
