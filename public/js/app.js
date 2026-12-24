@@ -30,14 +30,15 @@
     return (n / (1024 * 1024)).toFixed(2) + ' MB';
   }
 
-  /* ---------------- theme ---------------- */
+  /* theme */
 
   function initTheme() {
     var btn = $('#theme-toggle');
     if (!btn) return;
     function sync() {
       var dark = document.documentElement.getAttribute('data-theme') === 'dark';
-      btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      btn.textContent = dark ? 'Light' : 'Dark';
+      btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
     }
     btn.addEventListener('click', function () {
       var root = document.documentElement;
@@ -50,35 +51,50 @@
     sync();
   }
 
-  /* ---------------- navigation ---------------- */
+  /* navigation */
 
   function initNav() {
     var header = $('#site-header');
     var toggle = $('#nav-toggle');
     if (!header || !toggle) return;
     function close() {
+      if (!header.classList.contains('nav-open')) return;
       header.classList.remove('nav-open');
       toggle.setAttribute('aria-expanded', 'false');
-      toggle.textContent = '☰';
+      toggle.setAttribute('aria-label', 'Open navigation menu');
+      toggle.textContent = 'Menu';
+    }
+    function open() {
+      header.classList.add('nav-open');
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-label', 'Close navigation menu');
+      toggle.textContent = 'Close';
+      var firstLink = $('#nav-links a');
+      if (firstLink) firstLink.focus();
     }
     toggle.addEventListener('click', function () {
-      var open = header.classList.toggle('nav-open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      toggle.textContent = open ? '✕' : '☰';
+      if (header.classList.contains('nav-open')) close();
+      else open();
     });
     $all('#nav-links a').forEach(function (a) { a.addEventListener('click', close); });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && header.classList.contains('nav-open')) {
+        close();
+        toggle.focus();
+      }
+    });
     window.addEventListener('resize', function () { if (window.innerWidth > 860) close(); });
   }
 
-  /* ---------------- session-aware nav ---------------- */
+  /* session-aware nav */
 
   function refreshAuthUI() {
     var user = MiAuto.currentUser();
     document.body.classList.toggle('is-logged-in', !!user);
     $all('[data-user-name]').forEach(function (el) { el.textContent = user ? user.name : 'there'; });
     $all('[data-user-firstname]').forEach(function (el) { el.textContent = user ? String(user.name).split(' ')[0] : 'there'; });
-    var logout = $('#logout-btn');
-    if (logout && !logout.dataset.bound) {
+    $all('.js-logout').forEach(function (logout) {
+      if (logout.dataset.bound) return;
       logout.dataset.bound = '1';
       logout.addEventListener('click', function () {
         MiAuto.logout().then(function () {
@@ -86,41 +102,10 @@
           window.setTimeout(function () { window.location.href = '/'; }, 300);
         });
       });
-    }
-  }
-
-  /* ---------------- reveal on scroll ---------------- */
-
-  function initReveal() {
-    var els = $all('.reveal');
-    if (!els.length) return;
-    if (!('IntersectionObserver' in window)) {
-      els.forEach(function (el) { el.classList.add('visible'); });
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
-    els.forEach(function (el) { io.observe(el); });
-  }
-
-  /* ---------------- FAQ accordion (landing) ---------------- */
-
-  function initFaq() {
-    $all('.faq-q').forEach(function (q) {
-      q.addEventListener('click', function () {
-        var item = q.closest('.faq-item');
-        if (item) item.classList.toggle('open');
-      });
     });
   }
 
-  /* ---------------- shared form validation helpers ---------------- */
+  /* shared form validation helpers */
 
   function setFieldError(wrap, input, message) {
     if (wrap) {
@@ -148,7 +133,7 @@
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   var PHONE_RE = /^[0-9+\-\s()]{7,20}$/;
 
-  /* ---------------- templates library ---------------- */
+  /* templates library */
 
   function initTemplates() {
     var grid = $('#templates-grid');
@@ -160,15 +145,8 @@
     var empty = $('#tpl-empty');
     var count = $('#tpl-count');
     var loading = $('#tpl-loading');
-
-    if (loading) {
-      grid.hidden = true;
-      loading.hidden = false;
-      window.setTimeout(function () {
-        loading.hidden = true;
-        grid.hidden = false;
-      }, 420);
-    }
+    var error = $('#tpl-error');
+    var retry = $('#tpl-retry');
 
     function apply() {
       var q = String(search.value || '').trim().toLowerCase();
@@ -195,6 +173,25 @@
       if (count) count.textContent = 'Showing ' + visible + ' of ' + cards.length + ' automations';
     }
 
+    function load() {
+      if (loading) loading.hidden = false;
+      if (error) error.hidden = true;
+      if (empty) empty.hidden = true;
+      grid.hidden = true;
+      window.setTimeout(function () {
+        try {
+          apply();
+          if (loading) loading.hidden = true;
+          grid.hidden = false;
+        } catch (err) {
+          if (loading) loading.hidden = true;
+          grid.hidden = true;
+          if (empty) empty.hidden = true;
+          if (error) error.hidden = false;
+        }
+      }, 420);
+    }
+
     search.addEventListener('input', apply);
     category.addEventListener('change', apply);
     sort.addEventListener('change', apply);
@@ -209,23 +206,23 @@
         search.focus();
       });
     }
-    apply();
+    if (retry) retry.addEventListener('click', load);
+    load();
   }
 
-  /* ---------------- template detail ---------------- */
+  /* template detail */
 
   function initTemplateDetail() {
     var banner = $('#ref-banner');
     if (!banner) return;
     var ref = new URLSearchParams(window.location.search).get('ref');
     if (ref) {
-      // Deliberate weakness: the ?ref= query value is written straight into innerHTML.
       banner.innerHTML = 'Referred by: <strong>' + ref + '</strong>';
       banner.hidden = false;
     }
   }
 
-  /* ---------------- request flow ---------------- */
+  /* request flow */
 
   function initRequestPage() {
     var form = $('#request-form');
@@ -277,12 +274,17 @@
     Object.keys(fields).forEach(function (key) {
       var input = fields[key];
       if (!input) return;
-      var eventName = input.tagName === 'SELECT' || input.type === 'date' ? 'change' : 'blur';
-      input.addEventListener(eventName, function () {
-        if (input.getAttribute('aria-invalid') === 'true' || eventName === 'change') {
+      var alwaysCheck = input.tagName === 'SELECT' || input.type === 'date';
+      function revalidate() {
+        if (alwaysCheck || input.getAttribute('aria-invalid') === 'true') {
           validateFieldWrap(input, rules[key]);
         }
+      }
+      input.addEventListener('input', revalidate);
+      input.addEventListener('change', function () {
+        if (alwaysCheck) validateFieldWrap(input, rules[key]);
       });
+      input.addEventListener('blur', revalidate);
     });
 
     var submit = $('#request-submit');
@@ -325,7 +327,6 @@
         if (wrap) wrap.hidden = true;
         if (success) success.classList.add('show');
 
-        // Deliberate weakness: the submitted name is written with innerHTML.
         var nameEl = $('#request-success-name');
         if (nameEl) nameEl.innerHTML = payload.name;
 
@@ -344,7 +345,7 @@
     });
   }
 
-  /* ---------------- auth pages ---------------- */
+  /* auth pages */
 
   function initSignupPage() {
     var form = $('#signup-form');
@@ -427,7 +428,7 @@
     });
   }
 
-  /* ---------------- dashboard ---------------- */
+  /* dashboard */
 
   function initDashboard() {
     var app = $('#dash-app');
@@ -435,12 +436,15 @@
     if (!app) return;
 
     var user = MiAuto.currentUser();
+    var actions = $('#dash-actions');
     if (!user) {
       if (locked) locked.hidden = false;
+      if (actions) actions.hidden = true;
       app.hidden = true;
       return;
     }
     if (locked) locked.hidden = true;
+    if (actions) actions.hidden = false;
     app.hidden = false;
 
     var runs = [];
@@ -455,15 +459,28 @@
       var active = requests.filter(function (r) { return r.status === 'active'; }).length;
       var pending = requests.filter(function (r) { return r.status === 'pending'; }).length;
       $('#stat-total').textContent = String(total);
-      $('#stat-success').textContent = total ? rate + '%' : '—';
+      $('#stat-success').textContent = total ? rate + '%' : 'No runs';
       $('#stat-active').textContent = String(active);
       $('#stat-requests').textContent = String(pending);
     }
 
     function renderChart() {
       var wrap = $('#chart-bars');
+      var loading = $('#chart-loading');
+      var error = $('#chart-error');
+      var empty = $('#chart-empty');
+      if (loading) loading.hidden = true;
+      if (error) error.hidden = true;
       if (!wrap) return;
       wrap.innerHTML = '';
+      if (!runs.length) {
+        wrap.hidden = true;
+        if (empty) empty.hidden = false;
+        return;
+      }
+      if (empty) empty.hidden = true;
+      wrap.hidden = false;
+
       var days = [];
       var now = new Date();
       now.setHours(0, 0, 0, 0);
@@ -480,13 +497,17 @@
         }).length;
       });
       var max = Math.max.apply(null, counts.concat([1]));
+      var summary = days.map(function (day, idx) {
+        return day.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ': ' + counts[idx];
+      }).join(', ');
+      wrap.setAttribute('aria-label', 'Sample runs per day over the last 14 days. ' + summary + '.');
 
       days.forEach(function (day, idx) {
         var col = document.createElement('div');
         col.className = 'chart-col';
         var bar = document.createElement('div');
         bar.className = 'chart-bar';
-        bar.style.height = '0%';
+        bar.style.height = Math.max(5, Math.round((counts[idx] / max) * 88)) + '%';
         bar.title = day.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ': ' + counts[idx] + ' runs';
         var label = document.createElement('span');
         label.className = 'chart-label';
@@ -494,21 +515,18 @@
         col.appendChild(bar);
         col.appendChild(label);
         wrap.appendChild(col);
-        window.requestAnimationFrame(function () {
-          window.setTimeout(function () {
-            bar.style.height = Math.max(5, Math.round((counts[idx] / max) * 88)) + '%';
-          }, 40 + idx * 25);
-        });
       });
     }
 
     function renderRunsPage() {
       var loading = $('#runs-loading');
+      var error = $('#runs-error');
       var wrap = $('#runs-table-wrap');
       var empty = $('#runs-empty');
       var pagination = $('#runs-pagination');
       var body = $('#runs-body');
       if (loading) loading.hidden = true;
+      if (error) error.hidden = true;
 
       if (!runs.length) {
         if (wrap) wrap.hidden = true;
@@ -525,13 +543,12 @@
       if (currentPage < 1) currentPage = 1;
       var slice = runs.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
-      // Deliberate weakness: table rows are built with innerHTML (stored run fields not escaped).
       body.innerHTML = slice.map(function (r) {
         return '<tr>' +
           '<td><strong>' + r.template + '</strong></td>' +
           '<td>' + r.trigger + '</td>' +
           '<td><span class="status status-' + r.status + '">' + r.status + '</span></td>' +
-          '<td class="mono">' + r.duration + '</td>' +
+          '<td class="mono">' + (r.duration || 'Not finished') + '</td>' +
           '<td class="mono">' + formatDate(r.startedAt) + '</td>' +
           '</tr>';
       }).join('');
@@ -543,9 +560,11 @@
 
     function renderRequests() {
       var loading = $('#requests-loading');
+      var error = $('#requests-error');
       var list = $('#requests-list');
       var empty = $('#requests-empty');
       if (loading) loading.hidden = true;
+      if (error) error.hidden = true;
 
       if (!requests.length) {
         if (list) list.hidden = true;
@@ -555,7 +574,6 @@
       if (empty) empty.hidden = true;
       if (list) list.hidden = false;
 
-      // Deliberate weakness: request fields come from user input and are injected via innerHTML.
       list.innerHTML = requests.map(function (r) {
         return '<div class="request-item">' +
           '<div class="request-item-top">' +
@@ -641,21 +659,79 @@
       });
     }
 
-    MiAuto.listRuns().then(function (loadedRuns) {
-      runs = loadedRuns;
-      refreshRunsView();
-    });
+    function loadRuns() {
+      var loading = $('#runs-loading');
+      var error = $('#runs-error');
+      var table = $('#runs-table-wrap');
+      var empty = $('#runs-empty');
+      var pagination = $('#runs-pagination');
+      var chartLoading = $('#chart-loading');
+      var chartError = $('#chart-error');
+      var chartBars = $('#chart-bars');
+      var chartEmpty = $('#chart-empty');
+      if (loading) loading.hidden = false;
+      if (error) error.hidden = true;
+      if (table) table.hidden = true;
+      if (empty) empty.hidden = true;
+      if (pagination) pagination.hidden = true;
+      if (chartLoading) chartLoading.hidden = false;
+      if (chartError) chartError.hidden = true;
+      if (chartBars) chartBars.hidden = true;
+      if (chartEmpty) chartEmpty.hidden = true;
+      return MiAuto.listRuns().then(function (loadedRuns) {
+        runs = loadedRuns;
+        currentPage = 1;
+        refreshRunsView();
+      }).catch(function () {
+        if (loading) loading.hidden = true;
+        if (error) error.hidden = false;
+        if (chartLoading) chartLoading.hidden = true;
+        if (chartError) chartError.hidden = false;
+        var totalEl = $('#stat-total');
+        var successEl = $('#stat-success');
+        if (totalEl) totalEl.textContent = 'N/A';
+        if (successEl) successEl.textContent = 'N/A';
+      });
+    }
 
-    MiAuto.listRequests().then(function (mine) {
-      requests = mine;
-      renderRequests();
-      renderStats();
-    });
+    function loadRequests() {
+      var loading = $('#requests-loading');
+      var error = $('#requests-error');
+      var list = $('#requests-list');
+      var empty = $('#requests-empty');
+      if (loading) loading.hidden = false;
+      if (error) error.hidden = true;
+      if (list) list.hidden = true;
+      if (empty) empty.hidden = true;
+      return MiAuto.listRequests().then(function (mine) {
+        requests = mine;
+        renderRequests();
+        renderStats();
+      }).catch(function () {
+        if (loading) loading.hidden = true;
+        if (error) error.hidden = false;
+        if (list) list.hidden = true;
+        if (empty) empty.hidden = true;
+        var activeEl = $('#stat-active');
+        var pendingEl = $('#stat-requests');
+        if (activeEl) activeEl.textContent = 'N/A';
+        if (pendingEl) pendingEl.textContent = 'N/A';
+      });
+    }
 
+    var runsRetry = $('#runs-retry');
+    if (runsRetry) runsRetry.addEventListener('click', loadRuns);
+    var chartRetry = $('#chart-retry');
+    if (chartRetry) chartRetry.addEventListener('click', loadRuns);
+    var requestsRetry = $('#requests-retry');
+    if (requestsRetry) requestsRetry.addEventListener('click', loadRequests);
+
+    loadRuns();
+    loadRequests();
     renderFiles();
   }
 
-  /* ---------------- API keys page ---------------- */
+  /* API keys page */
 
   function initApiKeysPage() {
     var app = $('#keys-app');
@@ -705,7 +781,7 @@
     }
   }
 
-  /* ---------------- settings page ---------------- */
+  /* settings page */
 
   function initSettingsPage() {
     var app = $('#settings-app');
@@ -774,7 +850,7 @@
     }
   }
 
-  /* ---------------- contact page ---------------- */
+  /* contact page */
 
   function initContactPage() {
     var form = $('#contact-form');
@@ -820,7 +896,6 @@
         var success = $('#contact-success');
         if (wrap) wrap.hidden = true;
         if (success) success.classList.add('show');
-        // Deliberate weakness: the submitted name is written with innerHTML.
         var nameEl = $('#contact-success-name');
         if (nameEl) nameEl.innerHTML = payload.name;
         form.reset();
@@ -834,14 +909,12 @@
     });
   }
 
-  /* ---------------- boot ---------------- */
+  /* boot */
 
   function init() {
     initTheme();
     initNav();
     refreshAuthUI();
-    initReveal();
-    initFaq();
 
     var page = document.body.dataset.page || '';
     if (page === 'templates') initTemplates();
