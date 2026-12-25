@@ -135,7 +135,7 @@ const faqs = [
         </p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="/templates">Browse templates</a>
-          <a class="btn btn-secondary" href="#how-it-works">See how it works</a>
+          <a class="btn btn-link" href="#how-it-works">See how it works</a>
         </div>
         <div class="hero-meta">
           <span>✓ No code required</span>
@@ -172,13 +172,12 @@ const faqs = [
           popular.map((t) => (
             <a
               href={`/templates/${t.slug}`}
-              class="card feature-card reveal"
-              style="text-decoration: none; color: inherit; display: block;"
+              class="card feature-card reveal tpl-preview-card"
             >
               <span class="feature-icon" aria-hidden="true">{t.icon}</span>
               <h3>{t.name}</h3>
               <p>{t.tagline}</p>
-              <p style="margin-top: 12px; font-weight: 700; color: var(--purple);">
+              <p class="tpl-preview-price">
                 ${t.price} {t.billing} →
               </p>
             </a>
@@ -192,7 +191,7 @@ const faqs = [
   </section>
 
   <!-- How it works -->
-  <section class="section section-soft" id="how-it-works">
+  <section class="section section-linen" id="how-it-works">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">How it works</span>
@@ -236,7 +235,7 @@ const faqs = [
   </section>
 
   <!-- Testimonials -->
-  <section class="section section-soft">
+  <section class="section section-dark">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Testimonials</span>
@@ -344,12 +343,12 @@ const faqs = [
   <!-- Closing CTA -->
   <section class="section-tight">
     <div class="container">
-      <div class="card" style="text-align: center; padding: 40px 24px; background: var(--grad); color: #fff; border: 0;">
-        <h2 style="font-size: clamp(24px, 3.4vw, 34px); color: #fff;">Ready to reclaim your time?</h2>
-        <p style="max-width: 520px; margin: 0 auto 20px; opacity: 0.92;">
+      <div class="cta-panel">
+        <h2>Ready to reclaim your time?</h2>
+        <p>
           Pick an automation from the library and send us a request today. Your future self will thank you.
         </p>
-        <a class="btn" href="/templates" style="background: #fff; color: #4c1d95;">Find your automation</a>
+        <a class="btn btn-primary" href="/templates">Find your automation</a>
       </div>
     </div>
   </section>
