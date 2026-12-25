@@ -59,12 +59,10 @@
     function close() {
       header.classList.remove('nav-open');
       toggle.setAttribute('aria-expanded', 'false');
-      toggle.textContent = '☰';
     }
     toggle.addEventListener('click', function () {
       var open = header.classList.toggle('nav-open');
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      toggle.textContent = open ? '✕' : '☰';
     });
     $all('#nav-links a').forEach(function (a) { a.addEventListener('click', close); });
     window.addEventListener('resize', function () { if (window.innerWidth > 860) close(); });
@@ -113,9 +111,12 @@
 
   function initFaq() {
     $all('.faq-q').forEach(function (q) {
+      var item = q.closest('.faq-item');
+      q.setAttribute('aria-expanded', item && item.classList.contains('open') ? 'true' : 'false');
       q.addEventListener('click', function () {
-        var item = q.closest('.faq-item');
-        if (item) item.classList.toggle('open');
+        if (!item) return;
+        var open = item.classList.toggle('open');
+        q.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
     });
   }
@@ -126,7 +127,10 @@
     if (wrap) {
       wrap.classList.toggle('invalid', !!message);
       var err = wrap.querySelector('.error-msg');
-      if (err) err.textContent = message || '';
+      if (err) {
+        err.textContent = message || '';
+        if (message && !err.hasAttribute('role')) err.setAttribute('role', 'alert');
+      }
     }
     if (input) input.setAttribute('aria-invalid', message ? 'true' : 'false');
   }

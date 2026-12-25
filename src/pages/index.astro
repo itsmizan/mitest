@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import TemplateIcon from '../components/TemplateIcon.astro';
 import templates from '../data/templates.json';
 
 const popular = [...templates].sort((a, b) => b.popularity - a.popularity).slice(0, 3);
@@ -21,17 +23,17 @@ const steps = [
 
 const features = [
   {
-    icon: '⚡',
+    icon: 'bolt',
     title: 'Set up in minutes',
     text: 'No code, no complicated setup. Most automations are live within one working day of your request.',
   },
   {
-    icon: '🧩',
+    icon: 'blocks',
     title: 'Works with your tools',
     text: 'Connect the sheets, inbox and messaging apps you already use. No new software for your team to learn.',
   },
   {
-    icon: '🛡️',
+    icon: 'shield-check',
     title: 'Always on, 24/7',
     text: 'Your automations keep running in the background while you focus on customers, not copy-paste.',
   },
@@ -127,32 +129,34 @@ const faqs = [
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <span class="hero-badge">✨ AI-powered automation for small businesses</span>
+        <span class="hero-badge">AI-powered automation for small businesses</span>
         <h1>Automate the busywork. <span class="gradient-text">Grow your business on autopilot.</span></h1>
         <p class="hero-sub">
           miAuto gives small businesses ready-made automations for WhatsApp replies, invoices, order updates
           and reports. Pick a template, send a request, and watch it run.
         </p>
         <div class="hero-ctas">
-          <a class="btn btn-primary" href="/templates">Browse templates</a>
+          <a class="btn btn-primary" href="/templates">Browse templates <Icon name="arrow-right" size={18} /></a>
           <a class="btn btn-secondary" href="#how-it-works">See how it works</a>
         </div>
         <div class="hero-meta">
-          <span>✓ No code required</span>
-          <span>✓ Live in a day</span>
-          <span>✓ Cancel anytime</span>
+          <span><Icon name="check" size={16} /> No code required</span>
+          <span><Icon name="check" size={16} /> Live in a day</span>
+          <span><Icon name="check" size={16} /> Cancel anytime</span>
         </div>
       </div>
 
       <div class="hero-image">
-        <!-- Deliberate weakness: large remote image, empty alt, no width/height, eager loading. -->
         <img
-          src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=2400&q=90"
-          alt=""
-          loading="eager"
+          src="/images/hero-dashboard.jpg"
+          alt="Analytics dashboard showing automation runs, success rates and daily activity"
+          width="1200"
+          height="900"
+          fetchpriority="high"
+          decoding="async"
         />
         <div class="hero-float">
-          128 runs today
+          <strong>128 runs today</strong>
           <span>All systems operational</span>
         </div>
       </div>
@@ -172,14 +176,13 @@ const faqs = [
           popular.map((t) => (
             <a
               href={`/templates/${t.slug}`}
-              class="card feature-card reveal"
-              style="text-decoration: none; color: inherit; display: block;"
+              class="card feature-card popular-card reveal"
             >
-              <span class="feature-icon" aria-hidden="true">{t.icon}</span>
+              <span class="feature-icon" aria-hidden="true"><TemplateIcon slug={t.slug} size={24} /></span>
               <h3>{t.name}</h3>
               <p>{t.tagline}</p>
-              <p style="margin-top: 12px; font-weight: 700; color: var(--purple);">
-                ${t.price} {t.billing} →
+              <p class="popular-cta">
+                ${t.price} {t.billing} <Icon name="arrow-right" size={16} />
               </p>
             </a>
           ))
@@ -225,7 +228,7 @@ const faqs = [
         {
           features.map((f) => (
             <div class="card feature-card reveal">
-              <span class="feature-icon" aria-hidden="true">{f.icon}</span>
+              <span class="feature-icon" aria-hidden="true"><Icon name={f.icon} size={24} /></span>
               <h3>{f.title}</h3>
               <p>{f.text}</p>
             </div>
@@ -247,7 +250,9 @@ const faqs = [
         {
           testimonials.map((t) => (
             <div class="card testimonial reveal">
-              <div class="stars" aria-hidden="true">★★★★★</div>
+              <div class="stars" aria-hidden="true">
+                {Array.from({ length: 5 }).map(() => <Icon name="star-filled" size={15} />)}
+              </div>
               <blockquote>“{t.quote}”</blockquote>
               <div class="testimonial-person">
                 <span class={`avatar ${t.avatarClass}`} aria-hidden="true">{t.initials}</span>
@@ -282,7 +287,7 @@ const faqs = [
               <div class="price">{plan.price} <small>{plan.period}</small></div>
               <ul>
                 {plan.features.map((feat) => (
-                  <li><span class="tick" aria-hidden="true">✓</span> {feat}</li>
+                  <li><span class="tick" aria-hidden="true"><Icon name="check" size={16} /></span> {feat}</li>
                 ))}
               </ul>
               <a class={`btn ${plan.featured ? 'btn-primary' : 'btn-secondary'}`} href={plan.href}>{plan.cta}</a>
@@ -306,7 +311,7 @@ const faqs = [
             <tr><td>Runs per month</td><td>100</td><td>5,000</td><td>50,000</td></tr>
             <tr><td>Team members</td><td>1</td><td>3</td><td>10</td></tr>
             <tr><td>Support</td><td>Email</td><td>Priority email</td><td>Priority + onboarding call</td></tr>
-            <tr><td>API access and webhooks</td><td>—</td><td>—</td><td>✓</td></tr>
+            <tr><td>API access and webhooks</td><td>—</td><td>—</td><td><span class="table-tick" role="img" aria-label="Included"><Icon name="check" size={16} /></span></td></tr>
           </tbody>
         </table>
       </div>
@@ -325,13 +330,18 @@ const faqs = [
       <div class="faq-list">
         {
           faqs.map((item, i) => (
-            /* Deliberate a11y gap: the question is a clickable div, not a button, so it is not keyboard focusable. */
             <div class={`faq-item ${i === 0 ? 'open' : ''}`}>
-              <div class="faq-q">
+              <button
+                class="faq-q"
+                type="button"
+                id={`faq-button-${i}`}
+                aria-expanded={i === 0 ? 'true' : 'false'}
+                aria-controls={`faq-panel-${i}`}
+              >
                 <span>{item.q}</span>
-                <span class="chev" aria-hidden="true">▾</span>
-              </div>
-              <div class="faq-a">
+                <span class="chev" aria-hidden="true"><Icon name="chevron-down" size={18} /></span>
+              </button>
+              <div class="faq-a" id={`faq-panel-${i}`} role="region" aria-labelledby={`faq-button-${i}`}>
                 <p style="margin: 0;">{item.a}</p>
               </div>
             </div>
@@ -344,12 +354,14 @@ const faqs = [
   <!-- Closing CTA -->
   <section class="section-tight">
     <div class="container">
-      <div class="card" style="text-align: center; padding: 40px 24px; background: var(--grad); color: #fff; border: 0;">
-        <h2 style="font-size: clamp(24px, 3.4vw, 34px); color: #fff;">Ready to reclaim your time?</h2>
-        <p style="max-width: 520px; margin: 0 auto 20px; opacity: 0.92;">
-          Pick an automation from the library and send us a request today. Your future self will thank you.
-        </p>
-        <a class="btn" href="/templates" style="background: #fff; color: #4c1d95;">Find your automation</a>
+      <div class="cta-band">
+        <div>
+          <h2>Ready to reclaim your time?</h2>
+          <p>
+            Pick an automation from the library and send us a request today. Your future self will thank you.
+          </p>
+        </div>
+        <a class="btn btn-primary" href="/templates">Find your automation <Icon name="arrow-right" size={18} /></a>
       </div>
     </div>
   </section>

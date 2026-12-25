@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  slug: string;
+  size?: number;
+  class?: string;
+}
+
+const { slug, size = 24, class: className } = Astro.props;
+
+const iconBySlug: Record<string, string> = {
+  'whatsapp-auto-reply': 'message-circle',
+  'invoice-reminder-chaser': 'receipt-text',
+  'order-tracking-updates': 'package',
+  'daily-report-digest': 'bar-chart-3',
+  'abandoned-cart-nudge': 'shopping-cart',
+  'appointment-confirmation': 'calendar-check',
+  'low-stock-alert': 'alert-triangle',
+  'payment-receipt-sender': 'credit-card',
+  'review-request-follow-up': 'star-filled',
+  'weekly-sales-summary': 'trending-up',
+  'supplier-po-follow-up': 'truck',
+  'new-lead-router': 'inbox',
+};
+
+const name = iconBySlug[slug] ?? 'bolt';
+---
+
+<Icon name={name} size={size} class={className} />

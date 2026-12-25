@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
 ---
 
 <Base
@@ -17,17 +18,17 @@ import Base from '../layouts/Base.astro';
 
     <div class="loop-diagram" aria-label="Planned agent loop">
       <div class="loop-step">
-        <div style="font-size: 24px;" aria-hidden="true">🛠️</div>
+        <div class="loop-icon" aria-hidden="true"><Icon name="wrench" size={22} /></div>
         <strong>Builder</strong>
         <span>Implements the requested change from the brief</span>
       </div>
       <div class="loop-step">
-        <div style="font-size: 24px;" aria-hidden="true">🔍</div>
+        <div class="loop-icon" aria-hidden="true"><Icon name="scan-search" size={22} /></div>
         <strong>Reviewer</strong>
         <span>Checks design quality, copy and accessibility</span>
       </div>
       <div class="loop-step">
-        <div style="font-size: 24px;" aria-hidden="true">🔐</div>
+        <div class="loop-icon" aria-hidden="true"><Icon name="shield-alert" size={22} /></div>
         <strong>Security checker</strong>
         <span>Looks for the planted weaknesses and new ones</span>
       </div>

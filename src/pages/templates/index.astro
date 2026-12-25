@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
 import TemplateCard from '../../components/TemplateCard.astro';
 import templates from '../../data/templates.json';
 
@@ -61,7 +62,7 @@ const categories = [...new Set(templates.map((t) => t.category))].sort();
     </div>
 
     <div id="tpl-empty" class="empty-state" hidden>
-      <span class="empty-icon" aria-hidden="true">🔍</span>
+      <span class="empty-icon" aria-hidden="true"><Icon name="search" size={28} /></span>
       <h3>No automations match your search</h3>
       <p>Try a different keyword or clear the filters to see all 12 templates.</p>
       <button class="btn btn-secondary btn-sm" id="tpl-reset" type="button">Clear filters</button>

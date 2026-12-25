@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
 ---
 
 <Base
@@ -36,8 +37,8 @@ import Base from '../layouts/Base.astro';
           </div>
 
           <div class="field">
-            <!-- Deliberate a11y gap: this input has no label, only a placeholder. -->
-            <input id="contact-phone" name="phone" type="tel" autocomplete="tel" placeholder="Phone number (optional)" />
+            <label for="contact-phone">Phone number (optional)</label>
+            <input id="contact-phone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. 012-555 0123" />
             <span class="error-msg"></span>
           </div>
 
@@ -57,28 +58,28 @@ import Base from '../layouts/Base.astro';
       <aside class="card contact-info">
         <h2 style="font-size: 20px;">Other ways to reach us</h2>
         <div class="info-row">
-          <span class="info-icon" aria-hidden="true">📧</span>
+          <span class="info-icon" aria-hidden="true"><Icon name="mail" size={20} /></span>
           <div>
             <strong>Email</strong>
             <span>hello@miauto.test</span>
           </div>
         </div>
         <div class="info-row">
-          <span class="info-icon" aria-hidden="true">💬</span>
+          <span class="info-icon" aria-hidden="true"><Icon name="message-circle" size={20} /></span>
           <div>
             <strong>WhatsApp</strong>
             <span>+60 12-555 0100 (fictional)</span>
           </div>
         </div>
         <div class="info-row">
-          <span class="info-icon" aria-hidden="true">📍</span>
+          <span class="info-icon" aria-hidden="true"><Icon name="map-pin" size={20} /></span>
           <div>
             <strong>Office</strong>
             <span>Level 4, Menara Contoh, Jalan Ampang, 50450 Kuala Lumpur</span>
           </div>
         </div>
         <div class="info-row">
-          <span class="info-icon" aria-hidden="true">🕘</span>
+          <span class="info-icon" aria-hidden="true"><Icon name="clock" size={20} /></span>
           <div>
             <strong>Support hours</strong>
             <span>Monday to Friday, 9am–6pm (GMT+8)</span>
@@ -91,7 +92,7 @@ import Base from '../layouts/Base.astro';
     </div>
 
     <div id="contact-success" class="card success-panel" role="status" style="max-width: 640px; margin: -30px auto 70px;">
-      <div class="big-tick" aria-hidden="true">✓</div>
+      <div class="big-tick" aria-hidden="true"><Icon name="check" size={28} /></div>
       <h2>Thanks, <span id="contact-success-name">there</span>!</h2>
       <p>Your message has been sent. We will reply to the email address you gave us within one working day.</p>
       <a class="btn btn-primary" href="/">Back to home</a>

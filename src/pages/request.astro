@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
 import templates from '../data/templates.json';
 ---
 
@@ -74,7 +75,7 @@ import templates from '../data/templates.json';
     </div>
 
     <div id="request-success" class="card success-panel" role="status">
-      <div class="big-tick" aria-hidden="true">✓</div>
+      <div class="big-tick" aria-hidden="true"><Icon name="check" size={28} /></div>
       <h2>Thanks, <span id="request-success-name">there</span>!</h2>
       <p>
         Your request for <strong id="request-success-template">an automation</strong> has been received. We will

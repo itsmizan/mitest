@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import TemplateIcon from '../../components/TemplateIcon.astro';
 import TemplateCard from '../../components/TemplateCard.astro';
 import templates from '../../data/templates.json';
 
@@ -41,18 +42,14 @@ const related = templates
     <p id="ref-banner" class="notice-banner" hidden></p>
 
     <header class="detail-hero">
-      <span class="detail-icon" aria-hidden="true">{template.icon}</span>
+      <span class="detail-icon" aria-hidden="true"><TemplateIcon slug={template.slug} size={32} /></span>
       <div>
         <h1>{template.name}</h1>
         <p>{template.tagline}</p>
         <div class="detail-meta">
           <span class="badge">{template.category}</span>
-          <span class="badge" style="background: rgba(16, 185, 129, 0.12); color: #047857;">
-            Popularity {template.popularity}/100
-          </span>
-          <span class="badge" style="background: rgba(245, 158, 11, 0.14); color: #92400e;">
-            Setup {template.setupTime}
-          </span>
+          <span class="badge badge-neutral">Popularity {template.popularity}/100</span>
+          <span class="badge badge-warn">Setup {template.setupTime}</span>
         </div>
       </div>
     </header>

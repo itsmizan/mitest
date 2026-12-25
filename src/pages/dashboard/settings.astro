@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
 import templates from '../../data/templates.json';
 ---
 
@@ -11,7 +12,7 @@ import templates from '../../data/templates.json';
 >
   <div class="container dash-shell">
     <div id="settings-locked" class="empty-state" hidden>
-      <span class="empty-icon" aria-hidden="true">🔒</span>
+      <span class="empty-icon" aria-hidden="true"><Icon name="lock" size={28} /></span>
       <h3>Please log in to view your settings</h3>
       <p>Settings are saved per account in your browser.</p>
       <a class="btn btn-primary btn-sm" href="/login?next=/dashboard/settings">Log in</a>

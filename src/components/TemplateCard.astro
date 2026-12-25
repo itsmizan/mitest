@@ -1,4 +1,6 @@
 ---
+import TemplateIcon from './TemplateIcon.astro';
+
 interface Template {
   slug: string;
   name: string;
@@ -26,11 +28,11 @@ const { template, filterable = false } = Astro.props;
   data-search={`${template.name} ${template.category} ${template.tagline}`.toLowerCase()}
 >
   <div class="template-top">
-    <span class="template-icon" aria-hidden="true">{template.icon}</span>
+    <span class="template-icon" aria-hidden="true"><TemplateIcon slug={template.slug} size={24} /></span>
     <span class="badge">{template.category}</span>
   </div>
   <h3>
-    <a href={`/templates/${template.slug}`} style="color: inherit; text-decoration: none;">{template.name}</a>
+    <a href={`/templates/${template.slug}`}>{template.name}</a>
   </h3>
   <p>{template.tagline}</p>
   <div class="template-foot">
