@@ -11,8 +11,8 @@ import Base from '../../layouts/Base.astro';
   <div class="container dash-shell">
     <div id="dash-locked" class="empty-state" hidden>
       <span class="empty-icon" aria-hidden="true">🔒</span>
-      <h3>Please log in to view your dashboard</h3>
-      <p>Your runs, requests and settings are only visible when you are logged in.</p>
+      <h3>Log in to view your dashboard</h3>
+      <p>Log in to see your runs, requests and settings.</p>
       <a class="btn btn-primary btn-sm" href="/login?next=/dashboard">Log in</a>
       <a class="btn btn-secondary btn-sm" href="/signup">Create an account</a>
     </div>
@@ -21,8 +21,8 @@ import Base from '../../layouts/Base.astro';
       <div class="dash-top">
         <div>
           <span class="eyebrow">Dashboard</span>
-          <h1>Welcome back, <span data-user-firstname>there</span> 👋</h1>
-          <p>Here is what your automations have been up to.</p>
+          <h1>Your automations</h1>
+          <p>Signed in as <span data-user-firstname>there</span>. Here are your runs, requests and usage.</p>
         </div>
         <div class="dash-actions">
           <button class="btn btn-secondary btn-sm" id="test-webhook-btn" type="button">Send test webhook</button>
@@ -93,7 +93,7 @@ import Base from '../../layouts/Base.astro';
             <div id="runs-empty" class="empty-state" hidden>
               <span class="empty-icon" aria-hidden="true">⚙️</span>
               <h3>No runs yet</h3>
-              <p>When your automations start running, every run will show up here.</p>
+              <p>Runs will show up here once your automations start.</p>
             </div>
 
             <div id="runs-pagination" class="pagination" hidden>
@@ -120,7 +120,7 @@ import Base from '../../layouts/Base.astro';
             <div id="requests-empty" class="empty-state" hidden>
               <span class="empty-icon" aria-hidden="true">📭</span>
               <h3>No requests yet</h3>
-              <p>You have not requested an automation yet. Browse the templates and send your first request.</p>
+              <p>You have not requested an automation yet. Pick a template and send a request.</p>
               <a class="btn btn-primary btn-sm" href="/templates">Browse templates</a>
             </div>
           </section>
@@ -150,7 +150,7 @@ import Base from '../../layouts/Base.astro';
             <div class="quick-links">
               <a class="quick-link" href="/dashboard/api-keys">
                 <strong>API keys</strong>
-                <span>View and manage your key</span>
+                <span>View or regenerate your key</span>
               </a>
               <a class="quick-link" href="/dashboard/settings">
                 <strong>Settings</strong>

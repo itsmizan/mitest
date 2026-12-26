@@ -9,15 +9,15 @@ import templates from '../data/templates.json';
   page="request"
 >
   <section class="page-head container">
-    <span class="eyebrow">Request flow</span>
+    <span class="eyebrow">New request</span>
     <h1>Request your automation</h1>
-    <p>Tell us a little about your business and what you want to automate. We usually reply within one working day.</p>
+    <p>Tell us about your business and the task you want to automate. We usually reply within one working day.</p>
   </section>
 
   <section class="container" style="max-width: 780px; padding-bottom: 70px;">
     <div id="request-form-wrap" class="card form-card">
       <h2>Automation request form</h2>
-      <p class="sub">Fields marked with * are required. All data you enter stays in your browser in this demo.</p>
+      <p class="sub">Fields marked * are required. In this demo, your data stays in your browser.</p>
 
       <div id="request-form-error" class="form-error" role="alert"></div>
 
@@ -75,10 +75,10 @@ import templates from '../data/templates.json';
 
     <div id="request-success" class="card success-panel" role="status">
       <div class="big-tick" aria-hidden="true">✓</div>
-      <h2>Thanks, <span id="request-success-name">there</span>!</h2>
+      <h2>Request received, <span id="request-success-name">there</span></h2>
       <p>
         Your request for <strong id="request-success-template">an automation</strong> has been received. We will
-        review it and get back to you at the email address you provided, usually within one working day.
+        review it and reply at the email address you gave us, usually within one working day.
       </p>
       <p style="font-size: 13.5px; color: var(--muted);">Your request reference is saved in your browser for this demo.</p>
       <div class="form-actions" style="justify-content: center;">

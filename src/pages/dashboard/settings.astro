@@ -12,7 +12,7 @@ import templates from '../../data/templates.json';
   <div class="container dash-shell">
     <div id="settings-locked" class="empty-state" hidden>
       <span class="empty-icon" aria-hidden="true">🔒</span>
-      <h3>Please log in to view your settings</h3>
+      <h3>Log in to view your settings</h3>
       <p>Settings are saved per account in your browser.</p>
       <a class="btn btn-primary btn-sm" href="/login?next=/dashboard/settings">Log in</a>
       <a class="btn btn-secondary btn-sm" href="/signup">Create an account</a>
@@ -39,7 +39,7 @@ import templates from '../../data/templates.json';
       <div class="settings-grid">
         <section class="card form-card" aria-labelledby="settings-heading">
           <h2 id="settings-heading">Business profile</h2>
-          <p class="sub">These details are used in your automation messages and reports.</p>
+          <p class="sub">We use these details in your automation messages and reports.</p>
 
           <div id="settings-error" class="form-error" role="alert"></div>
 
@@ -76,13 +76,13 @@ import templates from '../../data/templates.json';
                 <option value="">No default</option>
                 {templates.map((t) => <option value={t.slug}>{t.name}</option>)}
               </select>
-              <span class="hint">Pre-selected when you open a new request form.</span>
+              <span class="hint">Pre-fills the template field on a new request.</span>
             </div>
 
             <div class="toggle-row">
               <div>
                 <label for="set-notify">Email notifications</label>
-                <span class="hint">Get a summary when a run fails or a request is approved.</span>
+                <span class="hint">We email you when a run fails or a request is approved.</span>
               </div>
               <input id="set-notify" name="notifyEmail" type="checkbox" />
             </div>
@@ -99,8 +99,8 @@ import templates from '../../data/templates.json';
               <h2 id="danger-heading">Demo data</h2>
             </div>
             <p style="font-size: 14px; color: var(--muted);">
-              miTest keeps accounts, requests, runs and settings in this browser's local storage. Clearing the
-              demo data signs you out and restores the original sample records.
+              miTest keeps accounts, requests, runs and settings in this browser's local storage. Clear the demo
+              data to sign out and restore the original sample records.
             </p>
             <button class="btn btn-danger btn-sm" id="clear-data-btn" type="button">Clear local demo data</button>
           </section>
@@ -111,8 +111,8 @@ import templates from '../../data/templates.json';
               <span class="badge">Growth</span>
             </div>
             <p style="font-size: 14px; color: var(--muted); margin-bottom: 0;">
-              You are on the fictional Growth plan: 5 active automations, 5,000 runs per month. Billing is not
-              implemented in this demo.
+              You are on the fictional Growth plan: 5 active automations and 5,000 runs per month. This demo has
+              no billing.
             </p>
           </section>
         </div>

@@ -1,16 +1,16 @@
 ---
 title: "How to chase late invoices without annoying your customers"
-description: "A simple reminder schedule that gets small businesses paid faster while keeping customers on your side."
+description: "A three-step reminder schedule that gets small businesses paid faster without upsetting customers."
 pubDate: 2026-11-26
 author: "miAuto Team"
 tag: "Invoicing"
 ---
 
-Late payments are one of the most common headaches for small businesses. Most customers are not trying to avoid you — they simply forgot, misplaced the invoice, or need a gentle nudge. A steady, polite reminder schedule works better than an angry email three weeks late.
+Late payments are a common problem for small businesses. Most customers are not trying to avoid you. They forgot, misplaced the invoice or need a reminder. A steady, polite reminder schedule works better than an angry email three weeks late.
 
 ## Before the due date
 
-Send a reminder three days before the invoice is due. Keep it short: the invoice number, the amount, and the due date. This one message prevents a large share of late payments because it arrives before the customer gets busy.
+Send a reminder three days before the invoice is due. Keep it short: the invoice number, the amount, and the due date. This message prevents many late payments because it arrives before the due date.
 
 ## On the due date
 
@@ -20,7 +20,7 @@ If the invoice is still unpaid, send a second note on the due date. Friendly, no
 
 ## A week later
 
-Seven days after the due date, send a firmer but still professional follow-up. Ask whether anything is holding up payment and offer to resend the invoice. Most customers pay right after this second nudge.
+Seven days after the due date, send a firmer but still professional follow-up. Ask whether anything is holding up payment and offer to resend the invoice. Most customers pay after this reminder.
 
 ## What makes reminders work
 
@@ -31,4 +31,4 @@ Seven days after the due date, send a firmer but still professional follow-up. A
 
 ## Let the automation do the chasing
 
-The [Invoice Reminder Chaser](/templates/invoice-reminder-chaser) handles all three reminders automatically and sends you a weekly list of what is still outstanding. You just keep an eye on the summary.
+The [Invoice Reminder Chaser](/templates/invoice-reminder-chaser) handles all three reminders automatically and sends you a weekly list of what is still unpaid. Check the summary each week.

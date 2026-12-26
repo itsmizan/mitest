@@ -82,7 +82,7 @@
       logout.dataset.bound = '1';
       logout.addEventListener('click', function () {
         MiAuto.logout().then(function () {
-          toast('You have been logged out.');
+          toast('You are logged out.');
           window.setTimeout(function () { window.location.href = '/'; }, 300);
         });
       });
@@ -334,7 +334,7 @@
         if (tplEl) tplEl.textContent = chosen ? chosen.textContent : 'automation';
 
         form.reset();
-        toast('Request received. We will be in touch.');
+        toast('Request received. We will reply within one working day.');
       }).catch(function (err) {
         setFormError(formError, (err && err.message) || 'Something went wrong. Please try again.');
       }).finally(function () {
@@ -386,7 +386,7 @@
         email: fields.email.value,
         password: fields.password.value
       }).then(function (user) {
-        toast('Welcome, ' + user.name.split(' ')[0] + '!');
+        toast('Account created.');
         window.setTimeout(function () { window.location.href = '/dashboard'; }, 300);
       }).catch(function (err) {
         setFormError(errorBox, (err && err.message) || 'Could not create your account.');

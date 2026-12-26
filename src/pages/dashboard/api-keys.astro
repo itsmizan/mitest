@@ -11,8 +11,8 @@ import Base from '../../layouts/Base.astro';
   <div class="container dash-shell">
     <div id="keys-locked" class="empty-state" hidden>
       <span class="empty-icon" aria-hidden="true">🔒</span>
-      <h3>Please log in to view your API keys</h3>
-      <p>API keys are only shown to logged-in accounts.</p>
+      <h3>Log in to view your API keys</h3>
+      <p>Only logged-in accounts can see API keys.</p>
       <a class="btn btn-primary btn-sm" href="/login?next=/dashboard/api-keys">Log in</a>
       <a class="btn btn-secondary btn-sm" href="/signup">Create an account</a>
     </div>
@@ -37,8 +37,8 @@ import Base from '../../layouts/Base.astro';
 
       <section class="card panel" aria-labelledby="key-heading">
         <div class="panel-head">
-          <h2 id="key-heading">Your live API key</h2>
-          <span class="badge">Default key</span>
+          <h2 id="key-heading">Your API key</h2>
+          <span class="badge">Demo key</span>
         </div>
         <div class="key-box">
           <code id="api-key-value">miauto_live_sk_test_...</code>

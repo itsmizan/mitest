@@ -4,18 +4,18 @@
     "name": "WhatsApp Auto-Reply",
     "category": "Messaging",
     "icon": "💬",
-    "tagline": "Instantly answer common customer questions on WhatsApp.",
-    "description": "Customers message at all hours and expect a quick answer. This automation listens for new WhatsApp messages, checks them against your FAQ list, and replies instantly with the right answer. Anything it cannot answer is passed to you with a friendly summary so nothing gets lost.",
+    "tagline": "Answer common customer questions on WhatsApp from your FAQ list.",
+    "description": "Customers message at all hours and expect a quick answer. This automation reads each new WhatsApp message, checks it against your FAQ list, and replies with the right answer. Messages it cannot answer go to you with a short summary, so nothing gets lost.",
     "steps": [
-      "Watch your connected WhatsApp Business number for new messages",
+      "Check your connected WhatsApp Business number for new messages",
       "Match the message against your saved FAQ keywords",
-      "Send the best matching answer automatically",
+      "Send the best matching answer",
       "Forward unmatched conversations to your inbox with a summary",
       "Log every conversation in your weekly report"
     ],
     "requirements": [
       "A WhatsApp Business account",
-      "Your top 10 frequently asked questions and answers",
+      "Your top 10 questions and answers",
       "About 15 minutes to review the welcome message"
     ],
     "price": 99,
@@ -28,14 +28,14 @@
     "name": "Invoice Reminder Chaser",
     "category": "Invoicing",
     "icon": "🧾",
-    "tagline": "Politely chase unpaid invoices so you don't have to.",
-    "description": "Late payments hurt small businesses. This automation keeps an eye on your invoice list and sends friendly reminders before, on, and after the due date. You can pause reminders for any customer and get a weekly list of everything still outstanding.",
+    "tagline": "Send polite reminders for unpaid invoices.",
+    "description": "Late payments hurt small businesses. This automation watches your invoice list and sends friendly reminders before, on and after the due date. You can pause reminders for any customer, and you get a weekly list of what is still unpaid.",
     "steps": [
       "Import your open invoices from a spreadsheet or your accounting tool",
       "Send a friendly reminder 3 days before the due date",
       "Send a follow-up on the due date if still unpaid",
       "Send a firmer final notice 7 days after the due date",
-      "Email you a weekly outstanding payments summary"
+      "Email you a weekly summary of unpaid invoices"
     ],
     "requirements": [
       "A list of invoices with customer emails and due dates",
@@ -52,14 +52,14 @@
     "name": "Order Tracking Updates",
     "category": "Orders",
     "icon": "📦",
-    "tagline": "Keep customers posted from checkout to doorstep.",
-    "description": "Stop answering \"where is my order?\" all day. Connect your order sheet and this automation sends customers a heads-up when their order is packed, shipped, and delivered, with tracking details included automatically.",
+    "tagline": "Tell customers when their order is packed, shipped and delivered.",
+    "description": "Stop answering \"where is my order?\" all day. Connect your order sheet and this automation tells customers when their order is packed, shipped and delivered, with tracking details.",
     "steps": [
       "Read new orders from your order sheet or store export",
       "Send a confirmation message when the order is packed",
-      "Send tracking details when the parcel is handed to the courier",
+      "Send tracking details when the courier picks up the parcel",
       "Send a delivery confirmation and a thank-you note",
-      "Flag delayed parcels to you for a manual follow-up"
+      "Flag delayed parcels for you to follow up"
     ],
     "requirements": [
       "An order list with customer phone numbers or emails",
@@ -76,10 +76,10 @@
     "name": "Daily Report Digest",
     "category": "Reporting",
     "icon": "📊",
-    "tagline": "A quick summary of the numbers that matter, every morning.",
-    "description": "You do not need another dashboard login. This automation pulls yesterday's sales, orders, and enquiries into one short digest and sends it to your inbox or WhatsApp at 8am, so you start the day knowing exactly where things stand.",
+    "tagline": "Yesterday's sales and orders in one short message every morning.",
+    "description": "You do not need another dashboard login. This automation collects yesterday's sales, orders and enquiries into one short summary and sends it to your email or WhatsApp at 8am. Start the day knowing where things stand.",
     "steps": [
-      "Collect yesterday's sales and order numbers from your sheet",
+      "Read yesterday's sales and order numbers from your sheet",
       "Count new enquiries and open requests",
       "Highlight anything unusual compared with the last 30 days",
       "Write a short plain-English summary",
@@ -100,8 +100,8 @@
     "name": "Abandoned Cart Nudge",
     "category": "Marketing",
     "icon": "🛒",
-    "tagline": "Turn window shoppers into paying customers.",
-    "description": "When someone adds a product to their cart and leaves, this automation waits a little and sends a gentle reminder with a link back to their cart. If they still do not check out, a second nudge can offer a small discount code you control.",
+    "tagline": "Remind customers who leave items in their cart.",
+    "description": "When someone adds a product to their cart and leaves, this automation waits an hour and sends a reminder with a link back to the cart. If they still do not check out, a second email can offer a small discount code you control.",
     "steps": [
       "Detect a cart that has been idle for 60 minutes",
       "Send a friendly reminder email with a checkout link",
@@ -125,9 +125,9 @@
     "category": "Messaging",
     "icon": "📅",
     "tagline": "Cut no-shows with automatic reminders and confirmations.",
-    "description": "Salons, clinics, and tutors lose time to no-shows. This automation confirms every booking instantly, reminds customers the day before, and lets you know straight away when someone needs to reschedule.",
+    "description": "Salons, clinics and tutors lose time to no-shows. This automation confirms every booking as soon as a customer books, reminds them the day before, and tells you when someone needs to reschedule.",
     "steps": [
-      "Send a confirmation message as soon as a booking is made",
+      "Send a confirmation message as soon as a customer books",
       "Remind the customer 24 hours before the appointment",
       "Ask them to reply YES to confirm or RESCHEDULE to change",
       "Update your booking sheet with the reply",
@@ -149,7 +149,7 @@
     "category": "Operations",
     "icon": "⚠️",
     "tagline": "Know what is running out before you sell out.",
-    "description": "Keep your best sellers on the shelf. This automation checks your inventory sheet every evening and messages you when any item drops below its reorder point, with a ready-to-send restock request for your supplier.",
+    "description": "Keep your best sellers on the shelf. This automation checks your inventory sheet every evening and messages you when any item drops below its reorder point. It can also draft a restock request for your supplier.",
     "steps": [
       "Check inventory levels every evening",
       "Compare each item against its reorder point",
@@ -172,10 +172,10 @@
     "name": "Payment Receipt Sender",
     "category": "Invoicing",
     "icon": "💳",
-    "tagline": "Send receipts automatically the moment a payment lands.",
-    "description": "As soon as a payment is marked as received, this automation sends the customer a clean receipt with your business details and a thank-you note. No more copying and pasting receipt numbers by hand.",
+    "tagline": "Send a receipt as soon as a payment arrives.",
+    "description": "When a payment arrives in your payment sheet, this automation emails the customer a numbered receipt with your business details and a thank-you note. No more copying receipt numbers by hand.",
     "steps": [
-      "Watch for new paid entries in your payment sheet",
+      "Check your payment sheet for new paid entries",
       "Generate a numbered receipt for each payment",
       "Email the receipt to the customer",
       "Save a copy of the receipt to your records folder",
@@ -197,12 +197,12 @@
     "category": "Marketing",
     "icon": "⭐",
     "tagline": "Collect more Google reviews from happy customers.",
-    "description": "Ask for reviews at the right moment. Two days after an order is marked delivered, this automation sends a friendly request linking straight to your review page. Customers who leave 4 or 5 stars get a small thank-you message.",
+    "description": "Ask for reviews at the right moment. Two days after an order is marked delivered, this automation sends a request with a link to your review page. Customers who leave 4 or 5 stars get a short thank-you message.",
     "steps": [
       "Wait 2 days after an order is marked delivered",
       "Send a short review request with your review link",
       "Thank customers who leave a positive review",
-      "Route unhappy replies to you for a personal response",
+      "Send unhappy replies to you so you can respond yourself",
       "Send you a monthly review summary"
     ],
     "requirements": [
@@ -220,8 +220,8 @@
     "name": "Weekly Sales Summary",
     "category": "Reporting",
     "icon": "📈",
-    "tagline": "A clear weekly overview for you and your team.",
-    "description": "Every Monday morning this automation compiles last week's sales, top products, and busiest days into a one-page summary, then sends it to you and up to five team members. Perfect for a quick weekly huddle.",
+    "tagline": "A weekly summary of sales, top products and busiest days for your team.",
+    "description": "Every Monday morning this automation gathers last week's sales, top products and busiest days into a one-page summary and sends it to you and up to five team members.",
     "steps": [
       "Gather last week's orders and revenue",
       "Rank your top 5 products and slowest movers",
@@ -245,7 +245,7 @@
     "category": "Operations",
     "icon": "🚚",
     "tagline": "Make sure supplier orders arrive on time.",
-    "description": "Chasing suppliers eats up afternoons. This automation tracks open purchase orders, sends suppliers a polite reminder when an order is close to or past its promised date, and keeps you posted on every reply.",
+    "description": "Chasing suppliers eats up afternoons. This automation tracks open purchase orders, sends suppliers a polite reminder when an order is close to or past its promised date, and forwards every reply to you.",
     "steps": [
       "Read open purchase orders and promised delivery dates",
       "Send a reminder 2 days before the promised date",
@@ -269,17 +269,17 @@
     "category": "Operations",
     "icon": "📥",
     "tagline": "Make sure every new enquiry reaches the right person.",
-    "description": "New enquiries should never sit in a shared inbox. This automation picks up new leads from your form or WhatsApp, tags them by service and location, and sends each one to the right team member with a short summary.",
+    "description": "New enquiries should not sit in a shared inbox. This automation picks up new leads from your form or WhatsApp, tags them by service and location, and sends each one to the right team member with a short summary.",
     "steps": [
       "Collect new leads from your website form and WhatsApp",
       "Tag each lead by service type and location",
       "Assign the lead to the right team member",
       "Send them a message with the lead summary",
-      "Remind the owner if a lead has no reply in 24 hours"
+      "Remind the owner when a lead has had no reply for 24 hours"
     ],
     "requirements": [
       "A website form or WhatsApp Business number",
-      "A list of team members and their specialities",
+      "A list of team members and what they handle",
       "Your lead routing rules"
     ],
     "price": 109,

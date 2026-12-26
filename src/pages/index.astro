@@ -7,33 +7,33 @@ const popular = [...templates].sort((a, b) => b.popularity - a.popularity).slice
 const steps = [
   {
     title: 'Pick a template',
-    text: 'Browse our library of ready-made automations and choose the one that fits your business.',
+    text: 'Choose a ready-made automation from the library.',
   },
   {
     title: 'Send a request',
-    text: 'Tell us a little about your business and what you want to automate. It takes about two minutes.',
+    text: 'Tell us about your business and the task you want to automate. The form takes about two minutes.',
   },
   {
     title: 'Watch it run',
-    text: 'Once it is set up you can follow every run, check results, and download reports from your dashboard.',
+    text: 'Once we set it up, follow every run, check results and download reports from your dashboard.',
   },
 ];
 
 const features = [
   {
     icon: '⚡',
-    title: 'Set up in minutes',
-    text: 'No code, no complicated setup. Most automations are live within one working day of your request.',
+    title: 'No code to write',
+    text: 'No code and no setup work. Most automations go live within one working day of your request.',
   },
   {
     icon: '🧩',
     title: 'Works with your tools',
-    text: 'Connect the sheets, inbox and messaging apps you already use. No new software for your team to learn.',
+    text: 'Connect the sheets, inbox and messaging apps you already use. Your team does not need to learn new software.',
   },
   {
     icon: '🛡️',
     title: 'Always on, 24/7',
-    text: 'Your automations keep running in the background while you focus on customers, not copy-paste.',
+    text: 'Your automations run in the background, so you can serve customers instead of copying and pasting.',
   },
 ];
 
@@ -109,7 +109,7 @@ const faqs = [
   },
   {
     q: 'What happens if something goes wrong?',
-    a: 'Every run is logged with its status. If a run fails, it is flagged on your dashboard so you can see what happened. Our support team is happy to help you sort it out.',
+    a: 'Every run is logged with its status. If a run fails, it shows on your dashboard so you can see what happened. Our support team will help you sort it out.',
   },
   {
     q: 'Is my business data safe?',
@@ -119,19 +119,19 @@ const faqs = [
 ---
 
 <Base
-  title="miAuto — Automate the busywork. Grow your business on autopilot."
-  description="miAuto offers ready-made automations for small businesses: WhatsApp auto-replies, invoice reminders, order tracking updates and report digests. Pick a template and watch it run."
+  title="miAuto — Ready-made automations for small businesses"
+  description="miAuto sets up ready-made automations for small businesses: WhatsApp auto-replies, invoice reminders, order tracking updates and report digests. Pick a template, send a request, and track every run."
   page="landing"
 >
   <!-- Hero -->
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <span class="hero-badge">✨ AI-powered automation for small businesses</span>
-        <h1>Automate the busywork. <span class="gradient-text">Grow your business on autopilot.</span></h1>
+        <span class="hero-badge">✨ Ready-made automations for small businesses</span>
+        <h1>Pick a template. <span class="gradient-text">We set it up for you.</span></h1>
         <p class="hero-sub">
-          miAuto gives small businesses ready-made automations for WhatsApp replies, invoices, order updates
-          and reports. Pick a template, send a request, and watch it run.
+          miAuto sets up ready-made automations for small businesses: WhatsApp replies, invoice reminders,
+          order updates and report digests. Pick a template, send a request, and track every run.
         </p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="/templates">Browse templates</a>
@@ -164,8 +164,8 @@ const faqs = [
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Popular right now</span>
-        <h2>Start with a proven automation</h2>
-        <p>These are the templates small businesses request most often.</p>
+        <h2>Start with the most requested automations</h2>
+        <p>These three templates are the ones small businesses request most often.</p>
       </div>
       <div class="grid-3">
         {
@@ -196,8 +196,8 @@ const faqs = [
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">How it works</span>
-        <h2>Three simple steps to automation</h2>
-        <p>From browsing to running in less time than it takes to drink your coffee.</p>
+        <h2>From template to running automation in three steps</h2>
+        <p>Most requests are reviewed within one working day.</p>
       </div>
       <div class="steps">
         {
@@ -218,8 +218,8 @@ const faqs = [
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Why miAuto</span>
-        <h2>Everything you need to automate with confidence</h2>
-        <p>Built for busy owners who want results without a technical team.</p>
+        <h2>What you get with every automation</h2>
+        <p>Built for owners without a technical team.</p>
       </div>
       <div class="grid-3">
         {
@@ -240,8 +240,8 @@ const faqs = [
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Testimonials</span>
-        <h2>Loved by small businesses everywhere</h2>
-        <p>Trusted by 2,000+ business owners (in this fictional universe).</p>
+        <h2>What owners stopped doing by hand</h2>
+        <p>Three of the 2,000+ fictional business owners in this demo.</p>
       </div>
       <div class="grid-3">
         {
@@ -268,8 +268,8 @@ const faqs = [
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Pricing</span>
-        <h2>Simple, transparent pricing</h2>
-        <p>Start free, upgrade when your automations start paying for themselves.</p>
+        <h2>Start free, upgrade when you need more</h2>
+        <p>Three monthly plans. Starter costs $0; Growth and Scale cost $29 and $79 a month.</p>
       </div>
 
       <div class="pricing-grid">
@@ -318,8 +318,8 @@ const faqs = [
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">FAQ</span>
-        <h2>Frequently asked questions</h2>
-        <p>Still have questions? <a href="/contact">Get in touch</a> and we will help.</p>
+        <h2>Questions owners ask before they start</h2>
+        <p>Still have questions? <a href="/contact">Send us a message</a> and we will help.</p>
       </div>
 
       <div class="faq-list">
@@ -345,11 +345,11 @@ const faqs = [
   <section class="section-tight">
     <div class="container">
       <div class="card" style="text-align: center; padding: 40px 24px; background: var(--grad); color: #fff; border: 0;">
-        <h2 style="font-size: clamp(24px, 3.4vw, 34px); color: #fff;">Ready to reclaim your time?</h2>
+        <h2 style="font-size: clamp(24px, 3.4vw, 34px); color: #fff;">Pick your first automation</h2>
         <p style="max-width: 520px; margin: 0 auto 20px; opacity: 0.92;">
-          Pick an automation from the library and send us a request today. Your future self will thank you.
+          Browse the template library and send a request. We review most requests within one working day.
         </p>
-        <a class="btn" href="/templates" style="background: #fff; color: #4c1d95;">Find your automation</a>
+        <a class="btn" href="/templates" style="background: #fff; color: #4c1d95;">Browse templates</a>
       </div>
     </div>
   </section>
