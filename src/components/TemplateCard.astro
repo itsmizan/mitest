@@ -30,7 +30,7 @@ const { template, filterable = false } = Astro.props;
     <span class="badge">{template.category}</span>
   </div>
   <h3>
-    <a href={`/templates/${template.slug}`} style="color: inherit; text-decoration: none;">{template.name}</a>
+    <a href={`/templates/${template.slug}`}>{template.name}</a>
   </h3>
   <p>{template.tagline}</p>
   <div class="template-foot">

@@ -1,39 +1,100 @@
 ---
 import Base from '../layouts/Base.astro';
+import TemplateCard from '../components/TemplateCard.astro';
 import templates from '../data/templates.json';
 
 const popular = [...templates].sort((a, b) => b.popularity - a.popularity).slice(0, 3);
 
-const steps = [
+const heroStats = [
   {
-    title: 'Pick a template',
-    text: 'Browse our library of ready-made automations and choose the one that fits your business.',
+    icon: '/images/trial-18/cloud-fill.svg',
+    text: 'Faster replies to customer questions on WhatsApp.',
+    value: '42',
+    unit: '%',
   },
   {
-    title: 'Send a request',
-    text: 'Tell us a little about your business and what you want to automate. It takes about two minutes.',
+    icon: '/images/trial-18/icons-6.svg',
+    text: 'Automations run for small businesses this quarter.',
+    value: '1.8',
+    unit: 'k',
   },
   {
-    title: 'Watch it run',
-    text: 'Once it is set up you can follow every run, check results, and download reports from your dashboard.',
+    icon: '/images/trial-18/icons-4.svg',
+    text: 'Less time spent on admin work every week.',
+    value: '-42',
+    unit: '%',
   },
 ];
 
-const features = [
+const whyPoints = [
   {
-    icon: '⚡',
-    title: 'Set up in minutes',
-    text: 'No code, no complicated setup. Most automations are live within one working day of your request.',
+    icon: '/images/trial-18/coin-1.svg',
+    title: 'Missed messages –',
+    text: 'Customers message after hours and move on to the next shop before you reply.',
   },
   {
-    icon: '🧩',
-    title: 'Works with your tools',
-    text: 'Connect the sheets, inbox and messaging apps you already use. No new software for your team to learn.',
+    icon: '/images/trial-18/warning-diamond-1.svg',
+    title: 'Late payments –',
+    text: 'Invoice reminders slip through the cracks, and cash flow feels it first.',
   },
   {
-    icon: '🛡️',
-    title: 'Always on, 24/7',
-    text: 'Your automations keep running in the background while you focus on customers, not copy-paste.',
+    icon: '/images/trial-18/chart-scatter-1.svg',
+    title: 'Scattered updates –',
+    text: 'Orders, bookings and reports live in five different places, so nobody has the full picture.',
+  },
+];
+
+const featureTiles = [
+  {
+    image: 'section-image-5.jpg',
+    alt: 'A small team planning their week around one table',
+    title: 'Give your team back hours every week',
+    wide: true,
+  },
+  {
+    image: 'section-image-1.jpg',
+    alt: 'A shop owner replying to customers from her desk',
+    title: 'Never miss another customer message',
+    wide: false,
+  },
+  {
+    image: 'section-image-4.jpg',
+    alt: 'Two colleagues reviewing invoices together',
+    title: 'Get paid on time, every time',
+    wide: false,
+  },
+  {
+    image: 'section-image-2.jpg',
+    alt: 'A busy team walking through the office',
+    title: 'Keep orders and updates in one place',
+    wide: false,
+  },
+  {
+    image: 'section-image-3.jpg',
+    alt: 'A founder working on a laptop at a tidy desk',
+    title: 'See clear reports without the spreadsheet',
+    wide: false,
+  },
+];
+
+const steps = [
+  {
+    icon: '/images/trial-18/icon-small-1.svg',
+    title: 'Pick a template',
+    text: 'Browse the library and choose an automation that fits how your business already works.',
+    bullets: ['12 ready-made automations', 'Filter by category or goal', 'Setup time and price upfront'],
+  },
+  {
+    icon: '/images/trial-18/icon-small-2.svg',
+    title: 'Send a request',
+    text: 'Tell us a little about your business and what you want to automate. It takes about two minutes.',
+    bullets: ['Short, plain-language form', 'Choose your preferred start date', 'We reply within one working day'],
+  },
+  {
+    icon: '/images/trial-18/icon-small-3.svg',
+    title: 'Watch it run',
+    text: 'We set everything up for you, and you follow every run from one simple dashboard.',
+    bullets: ['Live run history and status', 'Usage chart and weekly stats', 'Pause or change anything, anytime'],
   },
 ];
 
@@ -53,7 +114,7 @@ const testimonials = [
     avatarClass: 'alt',
   },
   {
-    quote: 'I get yesterday\'s sales summary on my phone before I open the shop. It is a small thing but it changed my mornings.',
+    quote: "I get yesterday's sales summary on my phone before I open the shop. It is a small thing but it changed my mornings.",
     name: 'Priya Nair',
     role: 'Nair Tutoring Centre',
     initials: 'PN',
@@ -64,31 +125,34 @@ const testimonials = [
 const pricing = [
   {
     name: 'Starter',
+    note: 'For trying things out.',
     price: '$0',
     period: '/month',
-    note: 'For trying things out',
     featured: false,
-    features: ['1 active automation', '100 runs per month', 'Email support', 'Basic run history'],
+    limits: ['1 active automation', '100 runs per month', 'Basic run history'],
+    features: ['Email support', 'Full template library', 'Request form and dashboard'],
     cta: 'Start free',
     href: '/signup',
   },
   {
     name: 'Growth',
+    note: 'For growing businesses.',
     price: '$29',
     period: '/month',
-    note: 'For growing businesses',
     featured: true,
-    features: ['5 active automations', '5,000 runs per month', 'Priority email support', 'Usage dashboard and reports'],
+    limits: ['5 active automations', '5,000 runs per month', 'Usage dashboard and reports'],
+    features: ['Priority email support', 'API access and webhooks', 'Default automation and settings', 'Pause or change anytime'],
     cta: 'Get Growth',
     href: '/signup',
   },
   {
     name: 'Scale',
+    note: 'For busy teams.',
     price: '$79',
     period: '/month',
-    note: 'For busy teams',
     featured: false,
-    features: ['Unlimited automations', '50,000 runs per month', 'Dedicated onboarding call', 'API access and webhooks'],
+    limits: ['Unlimited automations', '50,000 runs per month', '10 team members'],
+    features: ['Dedicated onboarding call', 'Custom automations', 'API access and webhooks', 'Priority support'],
     cta: 'Talk to us',
     href: '/contact',
   },
@@ -124,129 +188,241 @@ const faqs = [
   page="landing"
 >
   <!-- Hero -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <span class="hero-badge">✨ AI-powered automation for small businesses</span>
-        <h1>Automate the busywork. <span class="gradient-text">Grow your business on autopilot.</span></h1>
-        <p class="hero-sub">
-          miAuto gives small businesses ready-made automations for WhatsApp replies, invoices, order updates
-          and reports. Pick a template, send a request, and watch it run.
-        </p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="/templates">Browse templates</a>
-          <a class="btn btn-secondary" href="#how-it-works">See how it works</a>
+  <div class="eghero-section">
+    <div class="eghero-container eghero-100-height">
+      <div class="eghero-hero-section-holder">
+        <div class="eghero-hero-section">
+          <div class="eghero-animate-on-load">
+            <img class="eghero-stars" src="/images/trial-18/stars.svg" alt="Rated 5 out of 5 by small businesses" width="130" height="26" />
+          </div>
+          <div class="eghero-animate-on-load">
+            <div class="eghero-tag">
+              <div class="eghero-dot"></div>
+              <div>AI-powered automation for small businesses ✨</div>
+            </div>
+          </div>
         </div>
-        <div class="hero-meta">
-          <span>✓ No code required</span>
-          <span>✓ Live in a day</span>
-          <span>✓ Cancel anytime</span>
+        <div class="eghero-hero-title-holder">
+          <div class="eghero-hero-title">
+            <div class="eghero-animate-on-load">
+              <h1 class="eghero-title">Automate the busywork. Grow your business on autopilot.</h1>
+            </div>
+          </div>
+          <div class="eghero-hero-paragraph-holder eghero-medium-length">
+            <div class="eghero-animate-on-load">
+              <p>
+                miAuto gives small businesses ready-made automations for WhatsApp replies, invoices, order updates and
+                reports. Pick a template, send a request, and watch it run.
+              </p>
+            </div>
+          </div>
+          <div class="eghero-animate-on-load">
+            <div class="hero-cta-row">
+              <a class="eghero-fancy-button" href="/templates">
+                <div class="eghero-button-wrap-arrows">
+                  <div class="eghero-button-icon-holder">
+                    <img class="eghero-button-icon-small" src="/images/trial-18/arrow-green.svg" alt="" width="14" height="12" />
+                  </div>
+                  <div class="eghero-overlay"></div>
+                </div>
+                <div class="eghero-fancy-text">
+                  <div class="eghero-fancy-button-text">Browse templates</div>
+                  <div class="eghero-fancy-button-text eghero-top">Browse templates</div>
+                </div>
+                <div class="eghero-button-icon-holder eghero-second">
+                  <img class="eghero-button-icon-small" src="/images/trial-18/arrow-green.svg" alt="" width="14" height="12" />
+                </div>
+              </a>
+              <a class="hero-alt-link" href="#how-it-works">See how it works <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="hero-image">
-        <!-- Deliberate weakness: large remote image, empty alt, no width/height, eager loading. -->
-        <img
-          src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=2400&q=90"
-          alt=""
-          loading="eager"
-        />
-        <div class="hero-float">
-          128 runs today
-          <span>All systems operational</span>
+      <div class="eghero-animate-on-load">
+        <div class="eghero-hero-dashboard-holder">
+          <div class="eghero-hero-dashboard-wrapper">
+            <div class="eghero-hero-dashboard-container">
+              <img
+                class="eghero-hero-dashboard"
+                src="/images/trial-18/dashboard.jpg"
+                alt="miAuto dashboard preview with usage, active automations and run status"
+                width="1678"
+                height="1434"
+                loading="eager"
+              />
+            </div>
+            <div class="eghero-hero-card-holder">
+              <div class="eghero-card-wrapper">
+                {
+                  heroStats.map((stat) => (
+                    <div class="eghero-hero-card-container">
+                      <div class="eghero-hero-card-heading">
+                        <img class="eghero-hero-card-icon" src={stat.icon} alt="" width="32" height="32" />
+                        <p class="eghero-white-text">{stat.text}</p>
+                      </div>
+                      <div class="eghero-hero-card-number-holder">
+                        <div class="eghero-hero-card-number-big">{stat.value}</div>
+                        <div class="eghero-hero-card-number-secondary">{stat.unit}</div>
+                      </div>
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
+          </div>
+          <div class="eghero-hero-dashboard-image-holder eghero-g1">
+            <img class="eghero-hero-dashboard-image" src="/images/trial-18/hero.jpg" alt="" width="1800" height="771" />
+            <div class="eghero-hero-dashboard-overlay"></div>
+          </div>
         </div>
       </div>
     </div>
-  </section>
+  </div>
 
-  <!-- Popular templates preview -->
-  <section class="section-tight">
+  <!-- Why automate -->
+  <div class="egf1-section" id="features">
+    <div class="egf1-container">
+      <div class="egf1-section-spacing">
+        <div class="egf1-section-inside">
+          <div class="egf1-magage-section">
+            <div class="egf1-left-text-wapper">
+              <div class="egf1-left-title-holder">
+                <div class="egf1-fade-in-on-scroll">
+                  <h2 class="egf1-h3-style">Running a business shouldn't mean drowning in admin. Manual work is a liability.</h2>
+                  <div class="egf1-feature-paragraph-holder">
+                    <p>Stop copying orders into spreadsheets, chasing late invoices by hand, and answering the same questions all day.</p>
+                  </div>
+                </div>
+                <div class="egf1-list-with-icons egf1-short">
+                  {
+                    whyPoints.map((point) => (
+                      <div class="egf1-list-with-icon">
+                        <div class="egf1-list-icon-small">
+                          <img class="egf1-list-icon" src={point.icon} alt="" width="24" height="24" />
+                        </div>
+                        <p class="egf1-paragraph egf1-black-text">
+                          <strong>{point.title}</strong> <span class="egf1-grey-text">{point.text}</span>
+                        </p>
+                      </div>
+                    ))
+                  }
+                </div>
+                <div class="egf1-fade-in-on-scroll">
+                  <p>Small errors add up to lost sales and long evenings. It's time to put your routine work on autopilot.</p>
+                </div>
+              </div>
+            </div>
+            <div class="egf1-image-holder-seciton">
+              {
+                featureTiles.map((tile, i) => (
+                  <div class:list={['egf1-image-holder-container', { 'egf1-01': i === 0, 'egf1-02': i === 2, 'egf1-03': i === 4 }]}>
+                    <div class="egf1-image-item">
+                      <img
+                        class="egf1-item-image-full"
+                        src={`/images/trial-18/${tile.image}`}
+                        alt={tile.alt}
+                        width={tile.wide ? 1094 : 600}
+                        height={594}
+                       
+                      />
+                      <div class="egf1-image-item-overlay">
+                        {i === 0 ? (
+                          <h2 class="egf1-h4-style egf1-white-text-2">{tile.title}</h2>
+                        ) : (
+                          <h3 class="egf1-h4-style egf1-white-text-2">{tile.title}</h3>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- How it works -->
+  <div class="eghow-section" id="how-it-works">
+    <div class="eghow-container">
+      <div class="eghow-section-inside eghow-section-spacing">
+        <div class="eghow-new-features-holder">
+          <div class="eghow-center-text">
+            <div class="eghow-heading-holder">
+              <div class="eghow-fade-in-on-scroll">
+                <span class="eyebrow eghow-eyebrow">How it works</span>
+                <h2>Three simple steps to automation</h2>
+              </div>
+            </div>
+          </div>
+          <div class="eghow-feature-gird-wrapper">
+            <div class="eghow-steps-container">
+              <div class="eghow-steps-holder">
+                {steps.map((_, i) => <div class="eghow-step-number"><div>{i + 1}</div></div>)}
+                <div class="eghow-line-absulote"></div>
+              </div>
+            </div>
+            <div class="eghow-grid-cards">
+              {
+                steps.map((step, i) => (
+                  <div class:list={['eghow-timeline-cards', `eghow-g${i + 1}`]}>
+                    <div class="eghow-cards-heading">
+                      <img class="eghow-cards-icon" src={step.icon} alt="" width="38" height="38" />
+                      <div class="eghow-cards-content">
+                        <div class="eghow-cards-title">{step.title}</div>
+                        <p class="eghow-white-text-2 eghow-no-margins-2">{step.text}</p>
+                      </div>
+                    </div>
+                    <div class="eghow-cards-list-holder">
+                      <ul class="eghow-list">
+                        {step.bullets.map((bullet) => (
+                          <li class="eghow-white-list">
+                            <p class="eghow-white-text-2">{bullet}</p>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popular templates -->
+  <section class="section" aria-labelledby="popular-heading">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Popular right now</span>
-        <h2>Start with a proven automation</h2>
+        <h2 id="popular-heading">Start with a proven automation</h2>
         <p>These are the templates small businesses request most often.</p>
       </div>
-      <div class="grid-3">
-        {
-          popular.map((t) => (
-            <a
-              href={`/templates/${t.slug}`}
-              class="card feature-card reveal"
-              style="text-decoration: none; color: inherit; display: block;"
-            >
-              <span class="feature-icon" aria-hidden="true">{t.icon}</span>
-              <h3>{t.name}</h3>
-              <p>{t.tagline}</p>
-              <p style="margin-top: 12px; font-weight: 700; color: var(--purple);">
-                ${t.price} {t.billing} →
-              </p>
-            </a>
-          ))
-        }
+      <div class="templates-grid">
+        {popular.map((template) => <TemplateCard template={template} />)}
       </div>
-      <p style="text-align: center; margin-top: 22px;">
-        <a class="btn btn-secondary" href="/templates">View all 12 automations</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- How it works -->
-  <section class="section section-soft" id="how-it-works">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">How it works</span>
-        <h2>Three simple steps to automation</h2>
-        <p>From browsing to running in less time than it takes to drink your coffee.</p>
-      </div>
-      <div class="steps">
-        {
-          steps.map((step, i) => (
-            <div class="card step reveal">
-              <div class="step-num">{i + 1}</div>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- Features -->
-  <section class="section section-loose" id="features">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Why miAuto</span>
-        <h2>Everything you need to automate with confidence</h2>
-        <p>Built for busy owners who want results without a technical team.</p>
-      </div>
-      <div class="grid-3">
-        {
-          features.map((f) => (
-            <div class="card feature-card reveal">
-              <span class="feature-icon" aria-hidden="true">{f.icon}</span>
-              <h3>{f.title}</h3>
-              <p>{f.text}</p>
-            </div>
-          ))
-        }
+      <div class="center-cta">
+        <a class="btn btn-primary" href="/templates">View all 12 automations</a>
       </div>
     </div>
   </section>
 
   <!-- Testimonials -->
-  <section class="section section-soft">
+  <section class="section section-soft" aria-labelledby="testimonials-heading">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Testimonials</span>
-        <h2>Loved by small businesses everywhere</h2>
+        <h2 id="testimonials-heading">Loved by small businesses everywhere</h2>
         <p>Trusted by 2,000+ business owners (in this fictional universe).</p>
       </div>
-      <div class="grid-3">
+      <div class="testimonial-grid">
         {
           testimonials.map((t) => (
-            <div class="card testimonial reveal">
+            <div class="testimonial">
               <div class="stars" aria-hidden="true">★★★★★</div>
               <blockquote>“{t.quote}”</blockquote>
               <div class="testimonial-person">
@@ -264,93 +440,232 @@ const faqs = [
   </section>
 
   <!-- Pricing -->
-  <section class="section" id="pricing">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Pricing</span>
-        <h2>Simple, transparent pricing</h2>
-        <p>Start free, upgrade when your automations start paying for themselves.</p>
+  <div class="egprice-section egprice-relative" id="pricing">
+    <div class="egprice-container egprice-no-padding-bot">
+      <div class="egprice-about-hero-content">
+        <div class="egprice-about-hero-heading-holder">
+          <div class="egprice-animate-on-load">
+            <span class="eyebrow">Pricing</span>
+            <h2 class="egprice-big-title">Simple, transparent pricing</h2>
+          </div>
+        </div>
+        <div class="egprice-about-hero-paragraph-holder">
+          <div class="egprice-animate-on-load">
+            <p class="egprice-paragraph">
+              Start free, upgrade when your automations start paying for themselves. Every plan includes the full
+              template library and a real person to help you set things up.
+            </p>
+          </div>
+        </div>
       </div>
 
-      <div class="pricing-grid">
-        {
-          pricing.map((plan) => (
-            <div class={`card price-card reveal ${plan.featured ? 'featured' : ''}`}>
-              {plan.featured && <span class="price-badge">Most popular</span>}
-              <h3>{plan.name}</h3>
-              <p class="plan-note">{plan.note}</p>
-              <div class="price">{plan.price} <small>{plan.period}</small></div>
-              <ul>
-                {plan.features.map((feat) => (
-                  <li><span class="tick" aria-hidden="true">✓</span> {feat}</li>
-                ))}
-              </ul>
-              <a class={`btn ${plan.featured ? 'btn-primary' : 'btn-secondary'}`} href={plan.href}>{plan.cta}</a>
+      <div class="egprice-pricing-holder">
+        <div class="egprice-pricing-grid">
+          {
+            pricing.map((plan) => {
+              const tab = (
+                <div class:list={['egprice-pricing-tab', 'egprice-g1']}>
+                  <div class="egprice-pricing-content">
+                    <div class="egprice-pricing-heading">
+                      <div class="egprice-pricing-heading-content">
+                        <div class="egprice-pricing-heading-text">{plan.name}</div>
+                        <p class="egprice-white-text-2">{plan.note}</p>
+                      </div>
+                      <div class="egprice-price">
+                        <div class="egprice-h2-style-2 egprice-white-text">{plan.price}</div>
+                        <p class="egprice-grey-text-3 egprice-no-margins">{plan.period}</p>
+                      </div>
+                    </div>
+                    <a class="egprice-fancy-button egprice-white" href={plan.href}>
+                      <div class="egprice-button-wrap-arrows">
+                        <div class="egprice-button-icon-holder egprice-inverted-2">
+                          <img class="egprice-button-icon-small" src="/images/trial-18/right-arrow.svg" alt="" width="13" height="13" />
+                        </div>
+                        <div class="egprice-overlay egprice-white-overlay"></div>
+                      </div>
+                      <div class="egprice-fancy-text">
+                        <div class="egprice-fancy-button-text egprice-dark-text">{plan.cta}</div>
+                        <div class="egprice-fancy-button-text egprice-top egprice-dark-text-2">{plan.cta}</div>
+                      </div>
+                      <div class="egprice-button-icon-holder egprice-second egprice-inverted">
+                        <img class="egprice-button-icon-small" src="/images/trial-18/right-arrow.svg" alt="" width="13" height="13" />
+                      </div>
+                    </a>
+                    <div class="egprice-list-wrapper">
+                      <div class="egprice-list-title-wrapper"><div class="egprice-list-title">Usage limits</div></div>
+                      <div class="egprice-list-holder">
+                        {plan.limits.map((item) => (
+                          <div class="egprice-check">
+                            <img class="egprice-check-icon" src="/images/trial-18/check.svg" alt="" width="9" height="7" />
+                            <div class="egprice-list-slots"><div class="egprice-list-text">{item}</div></div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                    <div class="egprice-list-wrapper">
+                      <div class="egprice-list-title-wrapper"><div class="egprice-list-title">Features</div></div>
+                      <div class="egprice-list-holder">
+                        {plan.features.map((item) => (
+                          <div class="egprice-check">
+                            <img class="egprice-check-icon" src="/images/trial-18/check.svg" alt="" width="9" height="7" />
+                            <div class="egprice-list-slots"><div class="egprice-list-text">{item}</div></div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+              return plan.featured ? (
+                <div class="egprice-animate-on-load egprice-g2">
+                  <div class="egprice-pricing-wrapper egprice-g1">
+                    <div class="egprice-recommended-box-small">
+                      <div class="egprice-red-dot"></div>
+                      <div>Most popular</div>
+                    </div>
+                    {tab}
+                  </div>
+                </div>
+              ) : (
+                <div class="egprice-animate-on-load egprice-g1">{tab}</div>
+              );
+            })
+          }
+        </div>
+
+        <div class="egprice-contact-us-box-small">
+          <div class="egprice-contact-wrapper">
+            <div class="egprice-people-holder">
+              <img class="egprice-people-image" src="/images/trial-18/team-5.jpg" alt="" width="46" height="46" />
+              <img class="egprice-people-image egprice-middle" src="/images/trial-18/team-2.jpg" alt="" width="46" height="46" />
+              <img class="egprice-people-image" src="/images/trial-18/team-4.jpg" alt="" width="46" height="46" />
             </div>
-          ))
-        }
+            <div class="egprice-contact-holder">
+              <div class="egprice-name egprice-white-text-3">Not sure which plan fits?</div>
+              <p class="egprice-no-margins egprice-white-text-2">
+                Tell us what you want to automate and we'll recommend the right plan for your business.
+              </p>
+            </div>
+          </div>
+          <a class="egprice-arrow-testimonial-2 egprice-white-arrow" href="/contact" aria-label="Ask miAuto which plan fits">
+            <img class="egprice-arrow egprice-big" src="/images/trial-18/arrow.svg" alt="" width="18" height="15" />
+          </a>
+        </div>
       </div>
 
-      <div class="card table-wrap" style="margin-top: 26px; padding: 10px 20px;">
-        <table class="data-table" aria-label="Plan comparison">
-          <thead>
-            <tr>
-              <th>Feature</th>
-              <th>Starter</th>
-              <th>Growth</th>
-              <th>Scale</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Active automations</td><td>1</td><td>5</td><td>Unlimited</td></tr>
-            <tr><td>Runs per month</td><td>100</td><td>5,000</td><td>50,000</td></tr>
-            <tr><td>Team members</td><td>1</td><td>3</td><td>10</td></tr>
-            <tr><td>Support</td><td>Email</td><td>Priority email</td><td>Priority + onboarding call</td></tr>
-            <tr><td>API access and webhooks</td><td>—</td><td>—</td><td>✓</td></tr>
-          </tbody>
-        </table>
+      <div class="price-compare card">
+        <div class="table-wrap">
+          <table class="data-table" aria-label="Plan comparison">
+            <thead>
+              <tr>
+                <th scope="col">Feature</th>
+                <th scope="col">Starter</th>
+                <th scope="col">Growth</th>
+                <th scope="col">Scale</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Active automations</td><td>1</td><td>5</td><td>Unlimited</td></tr>
+              <tr><td>Runs per month</td><td>100</td><td>5,000</td><td>50,000</td></tr>
+              <tr><td>Team members</td><td>1</td><td>3</td><td>10</td></tr>
+              <tr><td>Support</td><td>Email</td><td>Priority email</td><td>Priority + onboarding call</td></tr>
+              <tr><td>API access and webhooks</td><td>—</td><td>✓</td><td>✓</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
-  </section>
+  </div>
 
   <!-- FAQ -->
-  <section class="section section-soft" id="faq">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">FAQ</span>
-        <h2>Frequently asked questions</h2>
-        <p>Still have questions? <a href="/contact">Get in touch</a> and we will help.</p>
-      </div>
-
-      <div class="faq-list">
-        {
-          faqs.map((item, i) => (
-            /* Deliberate a11y gap: the question is a clickable div, not a button, so it is not keyboard focusable. */
-            <div class={`faq-item ${i === 0 ? 'open' : ''}`}>
-              <div class="faq-q">
-                <span>{item.q}</span>
-                <span class="chev" aria-hidden="true">▾</span>
-              </div>
-              <div class="faq-a">
-                <p style="margin: 0;">{item.a}</p>
-              </div>
+  <div class="egfaq-section" id="faq">
+    <div class="egfaq-container">
+      <div class="egfaq-section-inside">
+        <div class="egfaq-left-title">
+          <div class="egfaq-fade-in-on-scroll">
+            <span class="eyebrow">FAQ</span>
+            <h2 class="egfaq-title">Questions? We've got answers.</h2>
+          </div>
+          <div class="egfaq-fade-in-on-scroll">
+            <div class="egfaq-feature-paragraph-holder">
+              <p>
+                Whether you're new to automation or comparing plans, here are the questions small business owners ask
+                us most. Still unsure? <a href="/contact">Talk to us</a>.
+              </p>
             </div>
-          ))
-        }
+          </div>
+        </div>
+        <div class="egfaq-questions-holder">
+          <div class="faq-list">
+            {
+              faqs.map((item, i) => (
+                <div class={`faq-item ${i === 0 ? 'open' : ''}`}>
+                  <button class="faq-q" type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`faq-a-${i + 1}`}>
+                    <span>{item.q}</span>
+                    <span class="chev" aria-hidden="true">+</span>
+                  </button>
+                  <div class="faq-a" id={`faq-a-${i + 1}`}>
+                    <p>{item.a}</p>
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+          <div class="egfaq-questions-cta">
+            <div class="egfaq-heading-and-supporting-text">
+              <div class="egfaq-question-text">Still have questions?</div>
+              <p class="egfaq-answer-text">Can't find the answer you're looking for? We usually reply within one working day.</p>
+            </div>
+            <div class="egfaq-content">
+              <a class="btn btn-secondary btn-sm" href="/contact">Get in touch with us</a>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-  </section>
+  </div>
 
   <!-- Closing CTA -->
-  <section class="section-tight">
-    <div class="container">
-      <div class="card" style="text-align: center; padding: 40px 24px; background: var(--grad); color: #fff; border: 0;">
-        <h2 style="font-size: clamp(24px, 3.4vw, 34px); color: #fff;">Ready to reclaim your time?</h2>
-        <p style="max-width: 520px; margin: 0 auto 20px; opacity: 0.92;">
-          Pick an automation from the library and send us a request today. Your future self will thank you.
-        </p>
-        <a class="btn" href="/templates" style="background: #fff; color: #4c1d95;">Find your automation</a>
+  <div class="egcta-section egcta-dark-section">
+    <div class="egcta-container">
+      <div class="egcta-cta-holder">
+        <div class="egcta-cta-content">
+          <div class="egcta-fade-in-on-scroll">
+            <h2 class="egcta-white-text egcta-no-margins">Ready to reclaim your time?</h2>
+          </div>
+          <div class="egcta-fade-in-on-scroll">
+            <div class="egcta-paragraph-holder egcta-medium">
+              <p class="egcta-white-text">
+                Pick an automation from the library and send us a request today. Your future self will thank you.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="egcta-fade-in-on-scroll">
+          <div class="egcta-button-holder egcta-cta-buttons">
+            <a class="egcta-fancy-button egcta-white" href="/templates">
+              <div class="egcta-button-wrap-arrows">
+                <div class="egcta-button-icon-holder egcta-inverted-2">
+                  <img class="egcta-button-icon-small" src="/images/trial-18/right-arrow.svg" alt="" width="13" height="13" />
+                </div>
+                <div class="egcta-overlay egcta-white-overlay"></div>
+              </div>
+              <div class="egcta-fancy-text">
+                <div class="egcta-fancy-button-text egcta-dark-text">Find your automation</div>
+                <div class="egcta-fancy-button-text egcta-top egcta-dark-text-2">Find your automation</div>
+              </div>
+              <div class="egcta-button-icon-holder egcta-second egcta-inverted">
+                <img class="egcta-button-icon-small" src="/images/trial-18/right-arrow.svg" alt="" width="13" height="13" />
+              </div>
+            </a>
+            <p class="egcta-white-text">No code. Live in a day. Cancel anytime.</p>
+          </div>
+        </div>
       </div>
     </div>
-  </section>
+    <div class="egcta-cta-bg-holder">
+      <img class="egcta-cta-bg" src="/images/trial-18/hero.jpg" alt="" width="1800" height="771" />
+      <div class="egcta-cta-dashboard-overlay"></div>
+    </div>
+  </div>
 </Base>

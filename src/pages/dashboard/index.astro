@@ -13,8 +13,10 @@ import Base from '../../layouts/Base.astro';
       <span class="empty-icon" aria-hidden="true">🔒</span>
       <h3>Please log in to view your dashboard</h3>
       <p>Your runs, requests and settings are only visible when you are logged in.</p>
-      <a class="btn btn-primary btn-sm" href="/login?next=/dashboard">Log in</a>
-      <a class="btn btn-secondary btn-sm" href="/signup">Create an account</a>
+      <div class="form-actions" style="justify-content: center;">
+        <a class="btn btn-primary btn-sm" href="/login?next=/dashboard">Log in</a>
+        <a class="btn btn-secondary btn-sm" href="/signup">Create an account</a>
+      </div>
     </div>
 
     <div id="dash-app" hidden>
@@ -39,7 +41,7 @@ import Base from '../../layouts/Base.astro';
         <div class="card stat-card">
           <div class="stat-label">Success rate</div>
           <div class="stat-value" id="stat-success">—</div>
-          <div class="stat-delta" style="color: var(--muted);">Across all recorded runs</div>
+          <div class="stat-delta">Across all recorded runs</div>
         </div>
         <div class="card stat-card">
           <div class="stat-label">Active automations</div>
@@ -49,13 +51,13 @@ import Base from '../../layouts/Base.astro';
         <div class="card stat-card">
           <div class="stat-label">Pending requests</div>
           <div class="stat-value" id="stat-requests">—</div>
-          <div class="stat-delta" style="color: var(--warn);">Waiting for setup</div>
+          <div class="stat-delta warn">Waiting for setup</div>
         </div>
       </div>
 
       <div class="dash-cols">
         <div>
-          <section class="card panel" aria-labelledby="chart-heading">
+          <section class="panel" aria-labelledby="chart-heading">
             <div class="panel-head">
               <h2 id="chart-heading">Usage — last 14 days</h2>
               <span class="muted">Hover a bar to see the daily count</span>
@@ -65,7 +67,7 @@ import Base from '../../layouts/Base.astro';
             </div>
           </section>
 
-          <section class="card panel" aria-labelledby="runs-heading">
+          <section class="panel" aria-labelledby="runs-heading">
             <div class="panel-head">
               <h2 id="runs-heading">Recent runs</h2>
               <span class="muted">Newest first</span>
@@ -105,7 +107,7 @@ import Base from '../../layouts/Base.astro';
         </div>
 
         <div>
-          <section class="card panel" aria-labelledby="requests-heading">
+          <section class="panel" aria-labelledby="requests-heading">
             <div class="panel-head">
               <h2 id="requests-heading">My requests</h2>
               <span class="muted">From this browser</span>
@@ -125,25 +127,23 @@ import Base from '../../layouts/Base.astro';
             </div>
           </section>
 
-          <section class="card panel" aria-labelledby="upload-heading">
+          <section class="panel" aria-labelledby="upload-heading">
             <div class="panel-head">
               <h2 id="upload-heading">Sample data upload</h2>
               <span class="muted">Demo only</span>
             </div>
             <div class="upload-zone">
-              <label for="sample-file" style="display: block; font-weight: 700; font-size: 14px; margin-bottom: 8px;">
-                Upload a CSV, Excel or JSON sample
-              </label>
+              <label for="sample-file">Upload a CSV, Excel or JSON sample</label>
               <input id="sample-file" name="sampleFile" type="file" accept=".csv,.xlsx,.xls,.json,.txt" multiple />
-              <p class="hint" style="margin: 8px 0 0; font-size: 12px; color: var(--muted);">
+              <p class="upload-hint">
                 Files are not uploaded anywhere. Only the file name and size are remembered in this browser.
               </p>
             </div>
-            <p id="file-empty" style="font-size: 13px; color: var(--muted); margin: 12px 0 0;">No sample files added yet.</p>
+            <p id="file-empty" class="file-empty">No sample files added yet.</p>
             <ul id="file-list" class="file-list"></ul>
           </section>
 
-          <section class="card panel" aria-labelledby="quick-heading">
+          <section class="panel" aria-labelledby="quick-heading">
             <div class="panel-head">
               <h2 id="quick-heading">Quick links</h2>
             </div>

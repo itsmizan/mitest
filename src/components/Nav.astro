@@ -13,26 +13,24 @@ const isActive = (href: string) =>
 ---
 
 <header class="site-header" id="site-header">
-  <div class="container nav">
+  <div class="nav-inner">
     <a class="brand" href="/" aria-label="miAuto home">
       <span class="brand-mark" aria-hidden="true">m</span>
       <span>mi<em>Auto</em></span>
     </a>
 
-    <ul class="nav-links" id="nav-links">
-      {
-        links.map((link) => (
-          <li>
-            <a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>
-              {link.label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-
-    <div class="nav-actions">
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode"></button>
+    <div class="nav-collapsible" id="nav-collapsible">
+      <ul class="nav-links" id="nav-links">
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
 
       <div class="nav-auth">
         <a class="btn btn-ghost btn-sm auth-out" href="/login">Log in</a>
@@ -40,7 +38,10 @@ const isActive = (href: string) =>
         <a class="btn btn-secondary btn-sm auth-in" href="/dashboard">Dashboard</a>
         <button class="btn btn-ghost btn-sm auth-in" id="logout-btn" type="button">Log out</button>
       </div>
+    </div>
 
+    <div class="nav-tools">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode"></button>
       <button
         class="nav-toggle"
         id="nav-toggle"

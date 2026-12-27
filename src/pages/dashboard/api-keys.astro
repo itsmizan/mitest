@@ -13,8 +13,10 @@ import Base from '../../layouts/Base.astro';
       <span class="empty-icon" aria-hidden="true">🔒</span>
       <h3>Please log in to view your API keys</h3>
       <p>API keys are only shown to logged-in accounts.</p>
-      <a class="btn btn-primary btn-sm" href="/login?next=/dashboard/api-keys">Log in</a>
-      <a class="btn btn-secondary btn-sm" href="/signup">Create an account</a>
+      <div class="form-actions" style="justify-content: center;">
+        <a class="btn btn-primary btn-sm" href="/login?next=/dashboard/api-keys">Log in</a>
+        <a class="btn btn-secondary btn-sm" href="/signup">Create an account</a>
+      </div>
     </div>
 
     <div id="keys-app" hidden>
@@ -31,11 +33,11 @@ import Base from '../../layouts/Base.astro';
           <p>Use your key to call the miAuto API from your own scripts and tools.</p>
         </div>
         <div class="dash-actions">
-          <a class="btn btn-secondary btn-sm" href="/dashboard">← Back to dashboard</a>
+          <a class="btn btn-ghost btn-sm" href="/dashboard">← Back to dashboard</a>
         </div>
       </div>
 
-      <section class="card panel" aria-labelledby="key-heading">
+      <section class="panel" aria-labelledby="key-heading">
         <div class="panel-head">
           <h2 id="key-heading">Your live API key</h2>
           <span class="badge">Default key</span>
@@ -45,13 +47,13 @@ import Base from '../../layouts/Base.astro';
           <button class="btn btn-secondary btn-sm" id="copy-key-btn" type="button">Copy key</button>
           <button class="btn btn-secondary btn-sm" id="regen-key-btn" type="button">Regenerate</button>
         </div>
-        <p style="font-size: 13.5px; color: var(--muted); margin: 12px 0 0;">
+        <p class="key-note">
           Treat this key like a password. Anyone with it can trigger your automations. All keys on this demo site
           are fake and stored only in your browser.
         </p>
       </section>
 
-      <section class="card panel" aria-labelledby="endpoints-heading">
+      <section class="panel" aria-labelledby="endpoints-heading">
         <div class="panel-head">
           <h2 id="endpoints-heading">Available endpoints</h2>
           <span class="muted">JSON over HTTPS</span>
@@ -95,8 +97,8 @@ import Base from '../../layouts/Base.astro';
           </table>
         </div>
 
-        <h3 style="font-size: 16px; margin-top: 20px;">Example webhook call</h3>
-        <pre style="background: var(--bg-soft); border: 1px solid var(--border); border-radius: 10px; padding: 14px; overflow-x: auto; font-size: 13px; margin: 0;"><code>curl -X POST https://mitest.hamizan.my.id/api/webhook \
+        <h3 class="endpoint-example-title">Example webhook call</h3>
+        <pre><code>curl -X POST https://mitest.hamizan.my.id/api/webhook \
   -H "Content-Type: application/json" \
   -d '&#123;"template":"whatsapp-auto-reply","source":"curl"&#125;'</code></pre>
       </section>

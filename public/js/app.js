@@ -115,7 +115,10 @@
     $all('.faq-q').forEach(function (q) {
       q.addEventListener('click', function () {
         var item = q.closest('.faq-item');
-        if (item) item.classList.toggle('open');
+        if (item) {
+          var open = item.classList.toggle('open');
+          q.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
       });
     });
   }
